@@ -478,7 +478,6 @@
               <div class="flex items-center gap-1">
                 <button type="button" data-mkt="ALL" data-tip-title="All Watchlist Stocks" data-tip="Shows both Indian (NSE/BSE) and US (NYSE/NASDAQ) stocks together." class="mkt-filter tap-pill active px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">All</button>
                 <button type="button" data-mkt="INDIA" data-tip-title="India Equities (NSE/BSE)" data-tip="Filters your watchlist to Indian stocks priced in ₹ (INR)." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">India</button>
-                <button type="button" data-mkt="IN_MOVERS" data-tip-title="India Gainers → Losers" data-tip="Sorts Indian NSE/BSE watchlist stocks from top session gainer to top loser so you can study sector rotation without chasing hype." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">IN Movers</button>
                 <button type="button" data-mkt="US" data-tip-title="US Equities (NYSE/NASDAQ)" data-tip="Filters your watchlist to US stocks priced in $ (USD)." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">US</button>
               </div>
             </div>
@@ -854,28 +853,17 @@
 
     function renderWatchlist() {
       const q = document.getElementById('stockSearchInput').value.trim().toLowerCase();
-      const isInMovers = marketState.filter === 'IN_MOVERS';
-      let rows = marketState.stocks.filter(st => {
-        if (isInMovers) {
-          if (st.region !== 'INDIA') return false;
-        } else if (marketState.filter !== 'ALL' && st.region !== marketState.filter) {
-          return false;
-        }
+      const rows = marketState.stocks.filter(st => {
+        if (marketState.filter !== 'ALL' && st.region !== marketState.filter) return false;
         if (q && !st.symbol.toLowerCase().includes(q) && !st.name.toLowerCase().includes(q)) return false;
         return true;
       });
-      if (isInMovers) {
-        rows = [...rows].sort((a, b) => (b.pct || 0) - (a.pct || 0));
-      }
       const body = document.getElementById('watchlistBody');
       if (!rows.length) {
         body.innerHTML = `<div class="p-6 text-xs text-[#525b6a] dark:text-slate-400">No local match. Tap <strong>Search</strong> to query all NSE, BSE &amp; US companies.</div>`;
         return;
       }
-      const moversBanner = isInMovers
-        ? `<div class="px-5 py-2 text-[11px] bg-[#f6f3ec] dark:bg-[#172234] text-[#525b6a] dark:text-slate-400 flex items-center justify-between"><span>Indian Gainers → Losers (NSE/BSE)</span><span class="font-num">${rows.length} stocks</span></div>`
-        : '';
-      body.innerHTML = moversBanner + rows.map(st => {
+      body.innerHTML = rows.map(st => {
         const up = st.pct >= 0;
         const sign = up ? '+' : '';
         const isSel = st.symbol.toUpperCase() === marketState.selectedSymbol.toUpperCase();

@@ -689,6 +689,37 @@
             <span class="text-lg opacity-60">↗</span>
           </a>
         </div>
+
+        <!-- Quiet Editorial Feedback Card -->
+        <div class="paper-panel rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="space-y-1">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8c6723] dark:text-[#d8b878]">Open Desk Feedback</p>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium">Markets Correct Us Daily. So Can You.</h3>
+            <p class="text-xs sm:text-sm text-[#525b6a] dark:text-slate-400">Tell me what to add, sharpen, or fix next.</p>
+          </div>
+
+          <form id="abhilinkFeedbackForm" class="space-y-3.5">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-5">
+                <label for="fbEmail" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Your Email</label>
+                <input id="fbEmail" type="email" required placeholder="you@example.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none focus:border-[#13294b] dark:focus:border-[#d8b878]" />
+              </div>
+              <div class="sm:col-span-7">
+                <label for="fbMessage" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">What should we add, change, or improve?</label>
+                <input id="fbMessage" type="text" required placeholder="A missing index, metric, or clearer explanation..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none focus:border-[#13294b] dark:focus:border-[#d8b878]" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span id="fbStatus" class="text-xs text-[#525b6a] dark:text-slate-400">Sent directly to Abhishek—no spam, no mailing list.</span>
+              <button id="fbSubmitBtn" type="submit" data-tip-title="Send Desk Feedback" data-tip="Sends your note straight to Abhishek so AbhiLINK keeps getting sharper." class="tap-pill px-5 py-2.5 rounded-full text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c] hover:opacity-90">
+                Send Note →
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -1707,6 +1738,51 @@
     if ('serviceWorker' in navigator && canCallNetlify()) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
+
+    // ---------- OPEN DESK FEEDBACK (WEB3FORMS) ----------
+    (function () {
+      const form = document.getElementById('abhilinkFeedbackForm');
+      if (!form) return;
+      const statusEl = document.getElementById('fbStatus');
+      const btn = document.getElementById('fbSubmitBtn');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = (document.getElementById('fbEmail').value || '').trim();
+        const message = (document.getElementById('fbMessage').value || '').trim();
+        if (!email || !message) return;
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        statusEl.className = 'text-xs text-[#525b6a] dark:text-slate-400';
+        statusEl.textContent = 'Delivering your note…';
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: 'a1ce53af-0037-4bda-b50d-c3067420a591',
+              subject: 'AbhiLINK Feedback — Markets Correct Us Daily',
+              from_name: 'AbhiLINK Visitor',
+              email,
+              message
+            })
+          });
+          const data = await res.json();
+          if (data && data.success) {
+            statusEl.className = 'text-xs font-medium text-[#0f764a] dark:text-emerald-400';
+            statusEl.textContent = 'Received — thank you for helping sharpen this desk.';
+            form.reset();
+          } else {
+            throw new Error((data && data.message) || 'Submission failed');
+          }
+        } catch (err) {
+          statusEl.className = 'text-xs font-medium text-[#b42318] dark:text-red-400';
+          statusEl.textContent = 'Could not send right now—please try again in a moment.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Send Note →';
+        }
+      });
+    })();
 
     // ---------- BOOT ----------
     renderIndexTape();

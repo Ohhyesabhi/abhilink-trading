@@ -501,29 +501,34 @@
 
           <!-- Interactive Add Trade Form -->
           <form id="addReconForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 p-4 rounded-xl bg-[#f6f3ec] dark:bg-[#172234] items-end">
-            <div class="col-span-2 sm:col-span-4">
+            <div class="col-span-2 sm:col-span-3">
               <label for="reconSymInput" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Stock Symbol</label>
               <input id="reconSymInput" type="text" value="MRF.NS" placeholder="e.g. KOTAKBANK.NS, AAPL"
                 class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none focus:border-[#13294b]" />
             </div>
             <div class="col-span-1 sm:col-span-2">
+              <label for="reconPriceInput" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Price</label>
+              <input id="reconPriceInput" type="number" step="0.01" min="0.01" value="131825"
+                class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none" />
+            </div>
+            <div class="col-span-1 sm:col-span-1">
               <label for="reconSideInput" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Side</label>
-              <select id="reconSideInput" class="w-full px-2.5 py-2 rounded-lg text-xs bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none">
+              <select id="reconSideInput" class="w-full px-2 py-2 rounded-lg text-xs bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none">
                 <option value="Buy">Buy</option>
                 <option value="Sell">Sell</option>
               </select>
             </div>
             <div class="col-span-1 sm:col-span-2">
               <label for="reconDeskQty" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Desk Qty</label>
-              <input id="reconDeskQty" type="number" min="1" value="50"
+              <input id="reconDeskQty" type="number" min="1" value="10"
                 class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none" />
             </div>
             <div class="col-span-1 sm:col-span-2">
               <label for="reconClearQty" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Clearing Qty</label>
-              <input id="reconClearQty" type="number" min="0" value="45"
+              <input id="reconClearQty" type="number" min="0" value="8"
                 class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none" />
             </div>
-            <div class="col-span-1 sm:col-span-2">
+            <div class="col-span-2 sm:col-span-2">
               <button type="submit" class="tap-pill w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">+ Add Trade</button>
             </div>
           </form>
@@ -537,6 +542,7 @@
                   <th class="py-3 px-2 font-medium">Side</th>
                   <th class="py-3 px-2 font-medium">Desk Qty</th>
                   <th class="py-3 px-2 font-medium">Clearing Qty</th>
+                  <th class="py-3 px-2 font-medium">Amount</th>
                   <th class="py-3 px-2 font-medium">Clearing Check</th>
                   <th class="py-3 pl-2 text-right font-medium">Status</th>
                 </tr>
@@ -877,6 +883,7 @@
 
       const priceEl = document.getElementById('chartStockPrice');
       priceEl.textContent = `${curr}${close.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const rPxLive = document.getElementById('reconPriceInput'); if (rPxLive && document.getElementById('reconSymInput')?.value?.toUpperCase() === data.symbol.toUpperCase()) rPxLive.value = close.toFixed(2);
       priceEl.classList.remove('price-pulse');
       void priceEl.offsetWidth;
       priceEl.classList.add('price-pulse');
@@ -1024,6 +1031,7 @@
       const rng = (range || marketState.selectedRange || '1y').toLowerCase();
       marketState.selectedSymbol = sym;
       const rSym = document.getElementById('reconSymInput'); if (rSym) rSym.value = sym;
+      const rPx = document.getElementById('reconPriceInput'); const instPx = findInstrument(sym).price; if (rPx && instPx) rPx.value = Number(instPx).toFixed(2);
       marketState.selectedRange = rng;
       renderWatchlist();
 
@@ -1297,30 +1305,37 @@
       updateVaR();
     }));
 
-    // ---------- T+1 RECONCILIATION (EDITABLE & DYNAMIC) ----------
+    // ---------- T+1 RECONCILIATION (EDITABLE & DYNAMIC WITH AMOUNTS) ----------
     let reconSeq = 9045;
     const reconTrades = [
-      { id: 'TRD-9041', sym: 'MRF.NS', side: 'Buy', deskQty: 5, clearQty: 5, resolved: false },
-      { id: 'TRD-9042', sym: 'TCS.NS', side: 'Buy', deskQty: 120, clearQty: 120, resolved: false },
-      { id: 'TRD-9043', sym: 'HDFCBANK.NS', side: 'Buy', deskQty: 250, clearQty: 240, resolved: false },
-      { id: 'TRD-9044', sym: 'AAPL', side: 'Sell', deskQty: 40, clearQty: 40, resolved: false }
+      { id: 'TRD-9041', sym: 'MRF.NS', side: 'Buy', price: 131825, deskQty: 5, clearQty: 5, resolved: false },
+      { id: 'TRD-9042', sym: 'TCS.NS', side: 'Buy', price: 4168.40, deskQty: 120, clearQty: 120, resolved: false },
+      { id: 'TRD-9043', sym: 'HDFCBANK.NS', side: 'Buy', price: 1794.20, deskQty: 250, clearQty: 240, resolved: false },
+      { id: 'TRD-9044', sym: 'AAPL', side: 'Sell', price: 251.80, deskQty: 40, clearQty: 40, resolved: false }
     ];
 
+    function fmtReconMoney(val, isIn) {
+      const curr = isIn ? '₹' : '$';
+      return curr + Number(val || 0).toLocaleString(isIn ? 'en-IN' : 'en-US', { maximumFractionDigits: 2 });
+    }
+
     function evalReconRow(t) {
+      const isIn = /\.(NS|BO)$/i.test(t.sym);
+      const unitPrice = Number(t.price) || findInstrument(t.sym).price || 0;
       const diff = Number(t.deskQty) - Number(t.clearQty);
-      const house = /\.(NS|BO)$/i.test(t.sym) ? 'NSE/BSE Clearing' : 'DTCC Clearing';
+      const tradeAmt = Number(t.deskQty) * unitPrice;
+      const breakAmt = Math.abs(diff) * unitPrice;
+      const house = isIn ? 'NSE/BSE Clearing' : 'DTCC Clearing';
       if (diff === 0) {
         return {
-          ok: true,
-          diff: 0,
+          ok: true, isIn, unitPrice, diff: 0, tradeAmt, breakAmt: 0,
           check: t.resolved ? `Amended & Matched (${house})` : `${house} Matched`,
           status: t.resolved ? 'Resolved' : 'Settled T+1'
         };
       }
       return {
-        ok: false,
-        diff,
-        check: `${house} reports ${t.clearQty} (${Math.abs(diff)} sh break)`,
+        ok: false, isIn, unitPrice, diff, tradeAmt, breakAmt,
+        check: `${Math.abs(diff)} sh break (${fmtReconMoney(breakAmt, isIn)} exposure)`,
         status: 'Flagged'
       };
     }
@@ -1337,7 +1352,10 @@
       document.getElementById('reconTableBody').innerHTML = evaluated.map((t, i) => `
         <tr>
           <td class="py-3 pr-3 font-num font-medium whitespace-nowrap">${t.id}</td>
-          <td class="py-3 px-2 font-num font-semibold whitespace-nowrap">${t.sym}</td>
+          <td class="py-3 px-2 whitespace-nowrap">
+            <div class="font-num font-semibold">${t.sym}</div>
+            <div class="font-num text-[11px] text-[#525b6a] dark:text-slate-400">@ ${fmtReconMoney(t.unitPrice, t.isIn)}</div>
+          </td>
           <td class="py-3 px-2">
             <select onchange="updateReconField(${i}, 'side', this.value)" class="px-2 py-1 rounded-md text-xs bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]">
               <option value="Buy" ${t.side === 'Buy' ? 'selected' : ''}>Buy</option>
@@ -1346,13 +1364,14 @@
           </td>
           <td class="py-3 px-2">
             <input type="number" min="1" value="${t.deskQty}" onchange="updateReconField(${i}, 'deskQty', this.value)"
-              class="w-20 px-2 py-1 rounded-md text-xs font-num bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]" />
+              class="w-16 px-2 py-1 rounded-md text-xs font-num bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]" />
           </td>
           <td class="py-3 px-2">
             <input type="number" min="0" value="${t.clearQty}" onchange="updateReconField(${i}, 'clearQty', this.value)"
-              class="w-20 px-2 py-1 rounded-md text-xs font-num bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]" />
+              class="w-16 px-2 py-1 rounded-md text-xs font-num bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]" />
           </td>
-          <td class="py-3 px-2 text-xs text-[#525b6a] dark:text-slate-400">${t.check}</td>
+          <td class="py-3 px-2 font-num font-semibold whitespace-nowrap">${fmtReconMoney(t.tradeAmt, t.isIn)}</td>
+          <td class="py-3 px-2 text-xs ${t.ok ? 'text-[#525b6a] dark:text-slate-400' : 'text-[#b42318] dark:text-red-400 font-medium'}">${t.check}</td>
           <td class="py-3 pl-2 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-2">
               ${t.ok
@@ -1393,17 +1412,18 @@
       const sym = (document.getElementById('reconSymInput').value || '').trim().toUpperCase();
       if (!sym) return;
       const side = document.getElementById('reconSideInput').value;
+      const price = Math.max(0.01, Number(document.getElementById('reconPriceInput').value) || findInstrument(sym).price || 100);
       const deskQty = Math.max(1, Math.round(Number(document.getElementById('reconDeskQty').value) || 1));
       const clearQty = Math.max(0, Math.round(Number(document.getElementById('reconClearQty').value) || 0));
-      reconTrades.unshift({ id: `TRD-${reconSeq++}`, sym, side, deskQty, clearQty, resolved: false });
+      reconTrades.unshift({ id: `TRD-${reconSeq++}`, sym, side, price, deskQty, clearQty, resolved: false });
       renderRecon();
     });
 
     document.getElementById('exportReconCsvBtn').addEventListener('click', () => {
-      const header = 'TradeID,Symbol,Side,DeskQty,ClearingQty,BreakQty,ClearingCheck,Status';
+      const header = 'TradeID,Symbol,Side,UnitPrice,DeskQty,ClearingQty,TradeAmount,BreakQty,BreakAmount,ClearingCheck,Status';
       const rows = reconTrades.map(t => {
         const ev = evalReconRow(t);
-        return `${t.id},"${t.sym}",${t.side},${t.deskQty},${t.clearQty},${ev.diff},"${ev.check}","${ev.status}"`;
+        return `${t.id},"${t.sym}",${t.side},${ev.unitPrice.toFixed(2)},${t.deskQty},${t.clearQty},${ev.tradeAmt.toFixed(2)},${ev.diff},${ev.breakAmt.toFixed(2)},"${ev.check}","${ev.status}"`;
       });
       const csv = [header, ...rows].join('\n');
       const a = document.createElement('a');

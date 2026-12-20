@@ -798,7 +798,7 @@
         {
           symbol: '^NSEI', name: 'NIFTY 50', exchange: 'NSE India', region: 'India',
           price: 25728.55, change: 61.85, pct: 0.24, currency: '',
-          founded: 'Launched Apr 22, 1996 (Base: Nov 1995 = 1,000)',
+          founded: 'Launched 1996',
           what: 'Tracks India’s 50 largest, most liquid companies across key sectors on the National Stock Exchange (NSE).',
           why: 'India’s primary institutional benchmark—measures overall equity health, fund performance, and foreign (FII) flows.',
           tip: 'India’s top 50 NSE companies (founded 1996). Click for full breakdown & live chart.'
@@ -806,7 +806,7 @@
         {
           symbol: '^BSESN', name: 'BSE SENSEX', exchange: 'BSE India', region: 'India',
           price: 83654.40, change: 117.10, pct: 0.14, currency: '',
-          founded: 'Launched Jan 1986 (Base: 1978–79 = 100)',
+          founded: 'Launched 1986',
           what: 'Tracks 30 flagship, financially sound companies listed on the Bombay Stock Exchange (Asia’s oldest exchange).',
           why: 'India’s oldest market barometer—shows long-term blue-chip corporate strength and domestic market confidence.',
           tip: '30 flagship BSE companies (founded 1986). Click for full breakdown & live chart.'
@@ -814,7 +814,7 @@
         {
           symbol: '^NSEBANK', name: 'NIFTY BANK', exchange: 'NSE India', region: 'India',
           price: 53420.00, change: 215.40, pct: 0.40, currency: '',
-          founded: 'Launched 2003 (NSE Indices)',
+          founded: 'Launched 2003',
           what: 'Tracks India’s 12 largest, most liquid banking stocks—including HDFC Bank, ICICI Bank, SBI, and Kotak.',
           why: 'Banks are the credit engine of India’s economy—NIFTY BANK reacts fastest to RBI rate moves, liquidity, and FII flows.',
           tip: 'India’s 12 leading banks (founded 2003). Click for full breakdown & live chart.'
@@ -822,7 +822,7 @@
         {
           symbol: '^GSPC', name: 'S&P 500', exchange: 'US Benchmark', region: 'US',
           price: 7301.33, change: 105.12, pct: 1.46, currency: '',
-          founded: 'Launched 1957 (Standard & Poor’s)',
+          founded: 'Launched 1957',
           what: 'Tracks 500 of the largest publicly traded US companies across technology, finance, healthcare, and industry.',
           why: 'The world’s #1 risk barometer—overnight moves here set the opening mood for Indian markets at 9:15 AM IST.',
           tip: '500 largest US companies (founded 1957). Click for full breakdown & live chart.'
@@ -830,8 +830,8 @@
         {
           symbol: '^IXIC', name: 'NASDAQ', exchange: 'US Tech & Growth', region: 'US',
           price: 24888.18, change: 468.90, pct: 1.92, currency: '',
-          founded: 'Launched 1971 (First Electronic Exchange)',
-          what: 'Tracks companies on the Nasdaq exchange, heavily weighted toward global technology, AI, and high-growth leaders.',
+          founded: 'Launched 1971',
+          what: 'Stands for National Association of Securities Dealers Automated Quotations—the world’s first electronic stock exchange, heavily weighted toward global technology, AI, and high-growth leaders.',
           why: 'Signals global tech and interest-rate appetite—sharp moves here ripple directly into Indian IT stocks like TCS and Infosys.',
           tip: 'US tech-heavy benchmark (founded 1971). Click for full breakdown & live chart.'
         }
@@ -1047,7 +1047,7 @@
       const sign = up ? '+' : '-';
       const lineColor = up ? (isDark ? '#34d399' : '#0f764a') : (isDark ? '#f87171' : '#b42318');
 
-      document.getElementById('chartStockName').textContent = data.name || inst.name;
+      document.getElementById('chartStockName').textContent = String(data.symbol || '').startsWith('^') ? inst.name : (data.name || inst.name);
       document.getElementById('chartStockSymbol').textContent = data.symbol;
       document.getElementById('chartStockExchange').textContent = data.symbol.endsWith('.BO') ? 'BSE India' : (data.symbol.endsWith('.NS') ? 'NSE India' : (data.symbol.startsWith('^') ? 'Index' : 'US Market'));
       document.getElementById('chartStockLogo').innerHTML = getLogoHtml(data.symbol, 40);

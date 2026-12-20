@@ -8,139 +8,156 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
     :root {
-      --bg-base: #060913;
-      --bg-card: #0c1222;
-      --bg-elevated: #11192e;
-      --accent-cyan: #00e5ff;
-      --accent-blue: #3b82f6;
-      --accent-gold: #f5b942;
-      --accent-emerald: #10b981;
+      --bg-base: #f6f6f3;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8f9fb;
+      --border-hairline: #e2e4e9;
+      --ink-primary: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --brand-navy: #1b365d;
+      --brand-navy-soft: #eef3f9;
+      --up-green: #0d7a4b;
+      --down-red: #c22d2d;
     }
     * { box-sizing: border-box; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
-      color: #e2e8f0;
+      color: var(--ink-primary);
       margin: 0;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     .font-mono-num {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
       font-variant-numeric: tabular-nums;
     }
     .glass-panel {
-      background: linear-gradient(180deg, rgba(16, 24, 44, 0.92) 0%, rgba(10, 15, 29, 0.95) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.14);
-      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+      background: #ffffff;
+      border: 1px solid #e2e4e9;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .glass-panel-glow {
-      border-color: rgba(0, 229, 255, 0.35);
-      box-shadow: 0 0 28px -8px rgba(0, 229, 255, 0.25), 0 12px 32px -12px rgba(0, 0, 0, 0.8);
+      border-color: #c5d5e8;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
     }
     .nav-tab {
-      transition: all 0.18s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .nav-tab.active {
-      background: rgba(0, 229, 255, 0.14);
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.4);
+      background: #eef3f9;
+      color: #1b365d;
+      border-color: #c5d5e8;
+      font-weight: 600;
+    }
+    .tf-btn {
+      transition: all 0.14s ease;
+    }
+    .tf-btn.active {
+      background: #1b365d;
+      color: #ffffff;
+      border-color: #1b365d;
     }
     .pulse-dot {
-      animation: pulseGlow 2s infinite;
+      animation: pulseGlow 2.4s infinite;
     }
     @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    input[type="range"] {
+      accent-color: #1b365d;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070b16; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    ::-webkit-scrollbar-track { background: #f1f2f5; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Top AbhiLINK Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/95 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-[#e2e4e9] bg-white/95 backdrop-blur-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
-          <i data-lucide="cpu" class="w-5 h-5 text-slate-950"></i>
+        <div class="w-9 h-9 rounded-lg bg-[#1b365d] flex items-center justify-center shrink-0">
+          <i data-lucide="landmark" class="w-4 h-4 text-white"></i>
         </div>
         <div class="leading-tight truncate">
           <div class="flex items-center gap-2">
-            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">AbhiLINK</span>
-            <span class="hidden xl:inline-block text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 shrink-0">Simulated Feed</span>
+            <span class="font-extrabold tracking-tight text-[#111827] text-base sm:text-lg">AbhiLINK</span>
+            <span id="headerFeedBadge" class="hidden xl:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#eef3f9] text-[#1b365d] border border-[#c5d5e8] shrink-0">Simulated Feed</span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate">Institutional Trading &amp; Control Suite</p>
+          <p class="text-[11px] text-[#64748b] truncate">Institutional Trading &amp; Control Suite</p>
         </div>
       </div>
 
       <!-- Desktop Tabs -->
       <nav class="hidden lg:flex items-center gap-1 shrink-0" aria-label="Main navigation">
-        <button data-tab="hub" class="nav-tab active px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1 whitespace-nowrap">
+        <button data-tab="hub" class="nav-tab active px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-[#374151] hover:text-[#111827] flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i> Hub
         </button>
-        <button data-tab="markets" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1 whitespace-nowrap">
+        <button data-tab="markets" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-[#374151] hover:text-[#111827] flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="globe" class="w-3.5 h-3.5"></i> India &amp; US
         </button>
-        <button data-tab="trading" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1 whitespace-nowrap">
+        <button data-tab="trading" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-[#374151] hover:text-[#111827] flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="activity" class="w-3.5 h-3.5"></i> Execution
         </button>
-        <button data-tab="lifecycle" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1 whitespace-nowrap">
+        <button data-tab="lifecycle" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-[#374151] hover:text-[#111827] flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Recon
-          <span id="navBreakBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">2</span>
+          <span id="navBreakBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#fdf0f0] text-[#c22d2d] border border-[#f2c6c6]">2</span>
         </button>
-        <button data-tab="financing" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1 whitespace-nowrap">
+        <button data-tab="financing" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-[#374151] hover:text-[#111827] flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i> Financing
         </button>
-        <button data-tab="alpha" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-slate-300 hover:text-white flex items-center gap-1 whitespace-nowrap">
+        <button data-tab="alpha" class="nav-tab px-2 py-1.5 rounded-lg text-xs font-medium border border-transparent text-[#374151] hover:text-[#111827] flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="line-chart" class="w-3.5 h-3.5"></i> Alpha
         </button>
       </nav>
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0">
-        <select id="strategySelect" aria-label="Adaptive Strategy Mode" class="bg-slate-900 border border-slate-700/80 text-xs sm:text-sm text-cyan-300 font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-cyan-400 max-w-[165px] sm:max-w-none">
+        <select id="strategySelect" aria-label="Adaptive Strategy Mode" class="bg-[#f8f9fb] border border-[#d5d9e2] text-xs sm:text-sm text-[#1b365d] font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#1b365d] max-w-[165px] sm:max-w-none">
           <option value="alpha">Strategy: Alpha Execution</option>
           <option value="liquidity">Strategy: Liquidity Sweep</option>
           <option value="neutral">Strategy: Delta Neutral</option>
           <option value="shield">Strategy: Risk Shield</option>
         </select>
 
-        <button id="aboutModalBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs font-medium text-slate-200 hover:border-cyan-400 hover:text-white flex items-center gap-1.5 transition" aria-label="About AbhiLINK">
-          <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-400"></i>
+        <button id="aboutModalBtn" class="px-2.5 py-1.5 rounded-lg bg-[#f8f9fb] border border-[#d5d9e2] text-xs font-medium text-[#1f2937] hover:border-[#1b365d] hover:text-[#111827] flex items-center gap-1.5 transition" aria-label="About AbhiLINK">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-[#1b365d]"></i>
           <span class="hidden sm:inline">About</span>
         </button>
 
-        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-[#f8f9fb] border border-[#e2e4e9] text-[#374151] hover:text-[#111827]" aria-label="Toggle Menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-[#080d1a] px-4 py-3">
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#e2e4e9] bg-white px-4 py-3">
       <div class="grid grid-cols-2 gap-2">
-        <button data-tab="hub" class="nav-tab active px-3 py-2 rounded-lg text-xs font-medium border border-slate-800 text-slate-300 flex items-center gap-2">
+        <button data-tab="hub" class="nav-tab active px-3 py-2 rounded-lg text-xs font-medium border border-[#e2e4e9] text-[#374151] flex items-center gap-2">
           <i data-lucide="brain-circuit" class="w-4 h-4"></i> Neural Hub
         </button>
-        <button data-tab="trading" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-slate-800 text-slate-300 flex items-center gap-2">
+        <button data-tab="trading" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-[#e2e4e9] text-[#374151] flex items-center gap-2">
           <i data-lucide="activity" class="w-4 h-4"></i> Liquidity &amp; Execution
         </button>
-        <button data-tab="lifecycle" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-slate-800 text-slate-300 flex items-center gap-2">
+        <button data-tab="lifecycle" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-[#e2e4e9] text-[#374151] flex items-center gap-2">
           <i data-lucide="git-branch" class="w-4 h-4"></i> Lifecycle &amp; Recon
         </button>
-        <button data-tab="financing" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-slate-800 text-slate-300 flex items-center gap-2">
+        <button data-tab="financing" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-[#e2e4e9] text-[#374151] flex items-center gap-2">
           <i data-lucide="layers" class="w-4 h-4"></i> Financing &amp; Tech
         </button>
-        <button data-tab="markets" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-slate-800 text-slate-300 flex items-center gap-2">
+        <button data-tab="markets" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-[#e2e4e9] text-[#374151] flex items-center gap-2">
           <i data-lucide="globe" class="w-4 h-4"></i> India &amp; US Markets
         </button>
-        <button data-tab="alpha" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-slate-800 text-slate-300 flex items-center gap-2">
+        <button data-tab="alpha" class="nav-tab px-3 py-2 rounded-lg text-xs font-medium border border-[#e2e4e9] text-[#374151] flex items-center gap-2">
           <i data-lucide="line-chart" class="w-4 h-4"></i> Quant Alpha
         </button>
       </div>
@@ -153,43 +170,43 @@
     <!-- Top Live KPI Strip -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="glass-panel rounded-xl p-4">
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+        <div class="flex items-center justify-between text-xs text-[#64748b] mb-1">
           <span>Routing Latency</span>
-          <i data-lucide="zap" class="w-4 h-4 text-cyan-400"></i>
+          <i data-lucide="zap" class="w-4 h-4 text-[#1b365d]"></i>
         </div>
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span id="kpiLatency" class="text-xl sm:text-2xl font-bold text-white font-mono-num">1.5 ms</span>
-          <span id="kpiLatencyDelta" class="text-[11px] font-semibold text-emerald-400">-98.7% vs legacy</span>
+          <span id="kpiLatency" class="text-xl sm:text-2xl font-bold text-[#111827] font-mono-num">1.5 ms</span>
+          <span id="kpiLatencyDelta" class="text-[11px] font-semibold text-[#0d7a4b]">-98.7% vs legacy</span>
         </div>
       </div>
       <div class="glass-panel rounded-xl p-4">
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+        <div class="flex items-center justify-between text-xs text-[#64748b] mb-1">
           <span>1-Day 95% Modeled VaR</span>
-          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
+          <i data-lucide="shield-alert" class="w-4 h-4 text-[#a15c07]"></i>
         </div>
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span id="kpiVar" class="text-xl sm:text-2xl font-bold text-white font-mono-num">$1.42M</span>
-          <span id="kpiVarPct" class="text-[11px] font-semibold text-cyan-300">0.60% of gross</span>
+          <span id="kpiVar" class="text-xl sm:text-2xl font-bold text-[#111827] font-mono-num">$1.42M</span>
+          <span id="kpiVarPct" class="text-[11px] font-semibold text-[#1b365d]">0.60% of gross</span>
         </div>
       </div>
       <div class="glass-panel rounded-xl p-4">
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+        <div class="flex items-center justify-between text-xs text-[#64748b] mb-1">
           <span>Quantifiable Execution Edge</span>
-          <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+          <i data-lucide="trending-up" class="w-4 h-4 text-[#0d7a4b]"></i>
         </div>
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span id="kpiEdge" class="text-xl sm:text-2xl font-bold text-white font-mono-num">+2.81 bps</span>
-          <span id="kpiSaved" class="text-[11px] font-semibold text-amber-300">$412K saved</span>
+          <span id="kpiEdge" class="text-xl sm:text-2xl font-bold text-[#111827] font-mono-num">+2.81 bps</span>
+          <span id="kpiSaved" class="text-[11px] font-semibold text-[#9a4d0e]">$412K saved</span>
         </div>
       </div>
       <div class="glass-panel rounded-xl p-4">
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+        <div class="flex items-center justify-between text-xs text-[#64748b] mb-1">
           <span>STP &amp; Recon Control</span>
-          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <i data-lucide="shield-check" class="w-4 h-4 text-[#0d7a4b]"></i>
         </div>
         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span id="kpiStp" class="text-xl sm:text-2xl font-bold text-white font-mono-num">99.94%</span>
-          <span id="kpiBreaksSummary" class="text-[11px] font-semibold text-rose-400">2 open breaks</span>
+          <span id="kpiStp" class="text-xl sm:text-2xl font-bold text-[#111827] font-mono-num">99.94%</span>
+          <span id="kpiBreaksSummary" class="text-[11px] font-semibold text-[#c22d2d]">2 open breaks</span>
         </div>
       </div>
     </section>
@@ -201,51 +218,51 @@
         <div class="lg:col-span-7 glass-panel glass-panel-glow rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-widest text-cyan-400">Interoperable Ecosystem</span>
-              <h1 class="text-lg sm:text-xl font-bold text-white">AbhiLINK Neural Execution Core</h1>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-[#1b365d]">Interoperable Ecosystem</span>
+              <h1 class="text-lg sm:text-xl font-bold text-[#111827]">AbhiLINK Neural Execution Core</h1>
             </div>
-            <button id="boostToggleBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 hover:from-cyan-400 hover:to-blue-500 transition shadow-md shadow-cyan-500/20 flex items-center gap-1.5">
+            <button id="boostToggleBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#1b365d] to-[#152a45] text-white hover:from-[#152a45] hover:to-[#0f1f35] transition shadow-md shadow-slate-900/10 flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               <span id="boostToggleLabel">AbhiLINK Supercharged: ON</span>
             </button>
           </div>
 
           <!-- Clean Canvas (No Floating Overlays to Prevent Mobile Overlap) -->
-          <div class="relative w-full h-64 sm:h-72 rounded-xl bg-[#050811] border border-slate-800/90 overflow-hidden">
+          <div class="relative w-full h-64 sm:h-72 rounded-xl bg-white border border-[#e2e4e9]/90 overflow-hidden">
             <canvas id="neuralCanvas" class="w-full h-full block"></canvas>
           </div>
 
           <!-- Quick Jump & Sync Bar Placed Cleanly Below Canvas -->
           <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5">
-              <button data-jump="markets" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/35 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition">India &amp; US Markets →</button>
-              <button data-jump="trading" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/30 text-[11px] font-medium text-cyan-300 hover:bg-cyan-500/20 transition">Liquidity Tools →</button>
-              <button data-jump="lifecycle" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-blue-500/30 text-[11px] font-medium text-blue-300 hover:bg-blue-500/20 transition">Lifecycle &amp; Recon →</button>
-              <button data-jump="financing" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-amber-500/30 text-[11px] font-medium text-amber-300 hover:bg-amber-500/20 transition">Financing &amp; Tech →</button>
-              <button data-jump="alpha" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-purple-500/35 text-[11px] font-medium text-purple-300 hover:bg-purple-500/20 transition">Quant Alpha →</button>
+              <button data-jump="markets" class="px-2.5 py-1.5 rounded-lg bg-[#f8f9fb] border border-[#bbe5ce] text-[11px] font-medium text-[#0d7a4b] hover:bg-[#eaf7f0] transition">India &amp; US Markets →</button>
+              <button data-jump="trading" class="px-2.5 py-1.5 rounded-lg bg-[#f8f9fb] border border-[#c5d5e8] text-[11px] font-medium text-[#1b365d] hover:bg-[#eef3f9] transition">Liquidity Tools →</button>
+              <button data-jump="lifecycle" class="px-2.5 py-1.5 rounded-lg bg-[#f8f9fb] border border-[#c5d5e8] text-[11px] font-medium text-[#1e40af] hover:bg-[#eef3f9] transition">Lifecycle &amp; Recon →</button>
+              <button data-jump="financing" class="px-2.5 py-1.5 rounded-lg bg-[#f8f9fb] border border-[#f4d6b0] text-[11px] font-medium text-[#9a4d0e] hover:bg-[#fef6ec] transition">Financing &amp; Tech →</button>
+              <button data-jump="alpha" class="px-2.5 py-1.5 rounded-lg bg-[#f8f9fb] border border-purple-500/35 text-[11px] font-medium text-[#5b2c82] hover:bg-[#f4f0f8] transition">Quant Alpha →</button>
             </div>
-            <span id="neuralStatusBadge" class="text-[11px] font-mono-num px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">NEURAL SYNC: 100%</span>
+            <span id="neuralStatusBadge" class="text-[11px] font-mono-num px-2.5 py-1 rounded-md bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]">NEURAL SYNC: 100%</span>
           </div>
 
           <!-- Original AbhiLINK Capability Highlight Bar -->
-          <div class="mt-3.5 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="mt-3.5 p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-slate-400 mb-1">
-                <span id="beatCounter" class="font-mono-num text-cyan-400">Module 1 / 5</span>
+              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#64748b] mb-1">
+                <span id="beatCounter" class="font-mono-num text-[#1b365d]">Module 1 / 5</span>
                 <span>•</span>
-                <span id="beatSpeaker" class="text-amber-300 font-semibold">Unified Architecture</span>
+                <span id="beatSpeaker" class="text-[#9a4d0e] font-semibold">Unified Architecture</span>
               </div>
-              <p id="beatQuote" class="text-sm text-slate-100 font-medium leading-snug">Connecting multi-asset execution, real-time VaR risk controls, T+1 reconciliation, and collateral optimization under one desk.</p>
+              <p id="beatQuote" class="text-sm text-[#111827] font-medium leading-snug">Connecting multi-asset execution, real-time VaR risk controls, T+1 reconciliation, and collateral optimization under one desk.</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="prevBeatBtn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" aria-label="Previous highlight">
+              <button id="prevBeatBtn" class="p-2 rounded-lg bg-[#f1f3f6] hover:bg-[#e2e8f0] text-[#1f2937] transition" aria-label="Previous highlight">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
-              <button id="playBeatsBtn" class="px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition">
+              <button id="playBeatsBtn" class="px-3 py-2 rounded-lg bg-[#eef3f9] hover:bg-[#e1eaf5] border border-[#c5d5e8] text-[#1b365d] text-xs font-semibold flex items-center gap-1.5 transition">
                 <i data-lucide="play" class="w-3.5 h-3.5"></i>
                 <span id="playBeatsLabel">Auto-Cycle</span>
               </button>
-              <button id="nextBeatBtn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" aria-label="Next highlight">
+              <button id="nextBeatBtn" class="p-2 rounded-lg bg-[#f1f3f6] hover:bg-[#e2e8f0] text-[#1f2937] transition" aria-label="Next highlight">
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
@@ -257,10 +274,10 @@
           <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-white">Quantifiable Execution Efficiency</h2>
-                <p class="text-xs text-slate-400">Slippage reduction (bps) — Legacy vs. AbhiLINK</p>
+                <h2 class="text-sm font-bold text-[#111827]">Quantifiable Execution Efficiency</h2>
+                <p class="text-xs text-[#64748b]">Slippage reduction (bps) — Legacy vs. AbhiLINK</p>
               </div>
-              <span id="chartStrategyTag" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/25">Alpha Execution</span>
+              <span id="chartStrategyTag" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#eef3f9] text-[#1e40af] border border-blue-400/25">Alpha Execution</span>
             </div>
             <div class="relative h-56 w-full">
               <canvas id="executionChart"></canvas>
@@ -271,10 +288,10 @@
           <div class="glass-panel rounded-2xl p-4 sm:p-5 flex-1">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-bold text-white">Live Net Exposure &amp; 95% VaR</h2>
-                <p class="text-xs text-slate-400">Updates automatically with every routed trade</p>
+                <h2 class="text-sm font-bold text-[#111827]">Live Net Exposure &amp; 95% VaR</h2>
+                <p class="text-xs text-[#64748b]">Updates automatically with every routed trade</p>
               </div>
-              <span id="grossExposureBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-slate-800 text-cyan-300">Gross: $235M</span>
+              <span id="grossExposureBadge" class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-[#f1f3f6] text-[#1b365d]">Gross: $235M</span>
             </div>
             <div id="exposureGrid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
           </div>
@@ -289,10 +306,10 @@
         <div class="lg:col-span-7 glass-panel rounded-2xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h2 class="text-base font-bold text-white">AbhiLINK Multi-Asset Liquidity Feed</h2>
-              <p class="text-xs text-slate-400">Click any instrument to load it into the Smart Order Ticket</p>
+              <h2 class="text-base font-bold text-[#111827]">AbhiLINK Multi-Asset Liquidity Feed</h2>
+              <p class="text-xs text-[#64748b]">Click any instrument to load it into the Smart Order Ticket</p>
             </div>
-            <button id="toggleFeedBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-200 hover:border-cyan-400 flex items-center gap-1.5 transition">
+            <button id="toggleFeedBtn" class="px-3 py-1.5 rounded-lg bg-[#f8f9fb] border border-[#d5d9e2] text-xs font-medium text-[#1f2937] hover:border-[#1b365d] flex items-center gap-1.5 transition">
               <span id="feedDot" class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
               <span id="feedBtnLabel">Live Feed: Running</span>
             </button>
@@ -300,7 +317,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase tracking-wider">
+                <tr class="border-b border-[#e2e4e9] text-[#64748b] text-[11px] uppercase tracking-wider">
                   <th class="py-2.5 px-2">Instrument</th>
                   <th class="py-2.5 px-2">Asset Class</th>
                   <th class="py-2.5 px-2 text-right">Bid</th>
@@ -309,7 +326,7 @@
                   <th class="py-2.5 px-2 text-right">Depth</th>
                 </tr>
               </thead>
-              <tbody id="marketTableBody" class="divide-y divide-slate-800/70 font-mono-num"></tbody>
+              <tbody id="marketTableBody" class="divide-y divide-[#e8eaef] font-mono-num"></tbody>
             </table>
           </div>
         </div>
@@ -318,24 +335,24 @@
         <div class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <h2 class="text-base font-bold text-white">Smart Order Router</h2>
-              <span id="selectedSymbolBadge" class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 font-mono-num text-xs font-semibold border border-cyan-400/30">EUR/USD</span>
+              <h2 class="text-base font-bold text-[#111827]">Smart Order Router</h2>
+              <span id="selectedSymbolBadge" class="px-2.5 py-1 rounded-md bg-[#eef3f9] text-[#1b365d] font-mono-num text-xs font-semibold border border-cyan-400/30">EUR/USD</span>
             </div>
 
             <div class="space-y-4">
-              <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800">
-                <button id="sideBuyBtn" class="py-2 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition">BUY</button>
-                <button id="sideSellBtn" class="py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition">SELL</button>
+              <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9]">
+                <button id="sideBuyBtn" class="py-2 rounded-lg text-sm font-bold bg-[#0d7a4b] text-white transition">BUY</button>
+                <button id="sideSellBtn" class="py-2 rounded-lg text-sm font-bold text-[#64748b] hover:text-[#111827] transition">SELL</button>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label for="orderInstrument" class="block text-xs text-slate-400 mb-1">Instrument</label>
-                  <select id="orderInstrument" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400"></select>
+                  <label for="orderInstrument" class="block text-xs text-[#64748b] mb-1">Instrument</label>
+                  <select id="orderInstrument" class="w-full bg-[#f8f9fb] border border-[#d5d9e2] rounded-lg px-3 py-2 text-sm text-[#111827] focus:outline-none focus:border-[#1b365d]"></select>
                 </div>
                 <div>
-                  <label for="orderAlgo" class="block text-xs text-slate-400 mb-1">Execution Algo</label>
-                  <select id="orderAlgo" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                  <label for="orderAlgo" class="block text-xs text-[#64748b] mb-1">Execution Algo</label>
+                  <select id="orderAlgo" class="w-full bg-[#f8f9fb] border border-[#d5d9e2] rounded-lg px-3 py-2 text-sm text-[#111827] focus:outline-none focus:border-[#1b365d]">
                     <option value="Liquidity Seek">AbhiLINK Liquidity Seek</option>
                     <option value="TWAP Adaptive">TWAP Adaptive</option>
                     <option value="VWAP Dark Sweep">VWAP Dark Sweep</option>
@@ -346,33 +363,33 @@
 
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-400">Notional Size</span>
-                  <span id="notionalDisplay" class="font-mono-num text-cyan-300 font-semibold">$25,000,000</span>
+                  <span class="text-[#64748b]">Notional Size</span>
+                  <span id="notionalDisplay" class="font-mono-num text-[#1b365d] font-semibold">$25,000,000</span>
                 </div>
                 <input id="orderNotional" type="range" min="1" max="100" step="1" value="25" class="w-full accent-cyan-400 cursor-pointer" />
-                <div class="flex justify-between text-[10px] text-slate-500 font-mono-num mt-0.5">
+                <div class="flex justify-between text-[10px] text-[#6b7280] font-mono-num mt-0.5">
                   <span>$1M</span><span>$50M</span><span>$100M</span>
                 </div>
               </div>
 
-              <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9] space-y-2 text-xs">
                 <div class="flex justify-between">
-                  <span class="text-slate-400">Est. Fill Price</span>
-                  <span id="estFillPrice" class="font-mono-num text-white font-semibold">1.08425</span>
+                  <span class="text-[#64748b]">Est. Fill Price</span>
+                  <span id="estFillPrice" class="font-mono-num text-[#111827] font-semibold">1.08425</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-400">Est. AbhiLINK Slippage Edge</span>
-                  <span id="estEdgeSaved" class="font-mono-num text-emerald-400 font-semibold">+$6,125 (2.45 bps)</span>
+                  <span class="text-[#64748b]">Est. AbhiLINK Slippage Edge</span>
+                  <span id="estEdgeSaved" class="font-mono-num text-[#0d7a4b] font-semibold">+$6,125 (2.45 bps)</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-400">Venues Swept</span>
-                  <span id="estVenues" class="font-mono-num text-cyan-300">14 Pools (AbhiFX Core + AbhiPool)</span>
+                  <span class="text-[#64748b]">Venues Swept</span>
+                  <span id="estVenues" class="font-mono-num text-[#1b365d]">14 Pools (AbhiFX Core + AbhiPool)</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <button id="executeOrderBtn" class="mt-5 w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 hover:from-cyan-300 hover:to-blue-400 transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2">
+          <button id="executeOrderBtn" class="mt-5 w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-400 to-blue-500 text-[#111827] hover:from-cyan-300 hover:to-blue-400 transition shadow-lg shadow-slate-900/10 flex items-center justify-center gap-2">
             <i data-lucide="send" class="w-4 h-4"></i>
             Route Order via AbhiLINK
           </button>
@@ -387,21 +404,21 @@
         <div class="lg:col-span-8 glass-panel rounded-2xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2 class="text-base font-bold text-white">Trade Lifecycle &amp; T+1 Reconciliation Blotter</h2>
-              <p class="text-xs text-slate-400">STP tracking, exception break resolution, and Excel/JSON export</p>
+              <h2 class="text-base font-bold text-[#111827]">Trade Lifecycle &amp; T+1 Reconciliation Blotter</h2>
+              <p class="text-xs text-[#64748b]">STP tracking, exception break resolution, and Excel/JSON export</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="stageFilter" aria-label="Filter by lifecycle stage" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
+              <select id="stageFilter" aria-label="Filter by lifecycle stage" class="bg-[#f8f9fb] border border-[#d5d9e2] rounded-lg px-2.5 py-1.5 text-xs text-[#1f2937] focus:outline-none focus:border-[#1b365d]">
                 <option value="ALL">All Trades</option>
                 <option value="BREAKS">Open Recon Breaks</option>
                 <option value="Execution">Execution</option>
                 <option value="Clearing">Allocation &amp; Clearing</option>
                 <option value="Settled">Settled (T+1)</option>
               </select>
-              <button id="exportCsvBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition">
+              <button id="exportCsvBtn" class="px-3 py-1.5 rounded-lg bg-[#eaf7f0] hover:bg-[#0d7a4b]/25 text-xs font-semibold text-[#0d7a4b] border border-[#bbe5ce] flex items-center gap-1.5 transition">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
               </button>
-              <button id="exportBlotterBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-cyan-300 border border-slate-700 flex items-center gap-1.5 transition">
+              <button id="exportBlotterBtn" class="px-3 py-1.5 rounded-lg bg-[#f1f3f6] hover:bg-[#e2e8f0] text-xs font-medium text-[#1b365d] border border-[#d5d9e2] flex items-center gap-1.5 transition">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy JSON
               </button>
             </div>
@@ -410,7 +427,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase tracking-wider">
+                <tr class="border-b border-[#e2e4e9] text-[#64748b] text-[11px] uppercase tracking-wider">
                   <th class="py-2.5 px-2">ID</th>
                   <th class="py-2.5 px-2">Instrument</th>
                   <th class="py-2.5 px-2">Side / Size</th>
@@ -419,7 +436,7 @@
                   <th class="py-2.5 px-2 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="blotterBody" class="divide-y divide-slate-800/70"></tbody>
+              <tbody id="blotterBody" class="divide-y divide-[#e8eaef]"></tbody>
             </table>
           </div>
         </div>
@@ -427,8 +444,8 @@
         <!-- Tailored Adaptive Workflows -->
         <div class="lg:col-span-4 glass-panel rounded-2xl p-4 sm:p-5">
           <div class="mb-4">
-            <h2 class="text-base font-bold text-white">Tailored Adaptive Workflows</h2>
-            <p class="text-xs text-slate-400">Toggle automated risk, liquidity, and reconciliation controls</p>
+            <h2 class="text-base font-bold text-[#111827]">Tailored Adaptive Workflows</h2>
+            <p class="text-xs text-[#64748b]">Toggle automated risk, liquidity, and reconciliation controls</p>
           </div>
           <div id="workflowList" class="space-y-3"></div>
         </div>
@@ -441,50 +458,50 @@
         <!-- Financing & Collateral Optimizer -->
         <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
           <div>
-            <h2 class="text-base font-bold text-white">Financing &amp; Collateral Optimizer</h2>
-            <p class="text-xs text-slate-400">Adjust collateral mix to optimize overnight repo funding &amp; margin efficiency</p>
+            <h2 class="text-base font-bold text-[#111827]">Financing &amp; Collateral Optimizer</h2>
+            <p class="text-xs text-[#64748b]">Adjust collateral mix to optimize overnight repo funding &amp; margin efficiency</p>
           </div>
 
           <div class="space-y-3">
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">US Treasuries (Haircut 2%)</span>
-                <span id="valTreasuries" class="font-mono-num text-cyan-300 font-semibold">$120M</span>
+                <span class="text-[#374151]">US Treasuries (Haircut 2%)</span>
+                <span id="valTreasuries" class="font-mono-num text-[#1b365d] font-semibold">$120M</span>
               </div>
               <input id="sliderTreasuries" type="range" min="0" max="250" value="120" class="w-full accent-cyan-400 cursor-pointer" />
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Cash &amp; Money Market (Haircut 0%)</span>
-                <span id="valCash" class="font-mono-num text-emerald-300 font-semibold">$80M</span>
+                <span class="text-[#374151]">Cash &amp; Money Market (Haircut 0%)</span>
+                <span id="valCash" class="font-mono-num text-[#0d7a4b] font-semibold">$80M</span>
               </div>
               <input id="sliderCash" type="range" min="0" max="250" value="80" class="w-full accent-emerald-400 cursor-pointer" />
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">IG Corporate Bonds (Haircut 7%)</span>
-                <span id="valCorp" class="font-mono-num text-amber-300 font-semibold">$50M</span>
+                <span class="text-[#374151]">IG Corporate Bonds (Haircut 7%)</span>
+                <span id="valCorp" class="font-mono-num text-[#9a4d0e] font-semibold">$50M</span>
               </div>
               <input id="sliderCorp" type="range" min="0" max="250" value="50" class="w-full accent-amber-400 cursor-pointer" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div class="text-[11px] text-slate-400">Effective Liquidity Buffer</div>
-              <div id="finBuffer" class="text-lg font-bold text-white font-mono-num mt-0.5">$244.1M</div>
+            <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9]">
+              <div class="text-[11px] text-[#64748b]">Effective Liquidity Buffer</div>
+              <div id="finBuffer" class="text-lg font-bold text-[#111827] font-mono-num mt-0.5">$244.1M</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div class="text-[11px] text-slate-400">Blended Funding Rate</div>
-              <div id="finRate" class="text-lg font-bold text-cyan-300 font-mono-num mt-0.5">4.32%</div>
+            <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9]">
+              <div class="text-[11px] text-[#64748b]">Blended Funding Rate</div>
+              <div id="finRate" class="text-lg font-bold text-[#1b365d] font-mono-num mt-0.5">4.32%</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div class="text-[11px] text-slate-400">Weighted Haircut</div>
-              <div id="finHaircut" class="text-lg font-bold text-amber-300 font-mono-num mt-0.5">2.36%</div>
+            <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9]">
+              <div class="text-[11px] text-[#64748b]">Weighted Haircut</div>
+              <div id="finHaircut" class="text-lg font-bold text-[#9a4d0e] font-mono-num mt-0.5">2.36%</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div class="text-[11px] text-slate-400">Annualized AbhiLINK Savings</div>
-              <div id="finSavings" class="text-lg font-bold text-emerald-400 font-mono-num mt-0.5">$366,150</div>
+            <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9]">
+              <div class="text-[11px] text-[#64748b]">Annualized AbhiLINK Savings</div>
+              <div id="finSavings" class="text-lg font-bold text-[#0d7a4b] font-mono-num mt-0.5">$366,150</div>
             </div>
           </div>
         </div>
@@ -493,10 +510,10 @@
         <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h2 class="text-base font-bold text-white">Connected Technology Portfolio</h2>
-              <p class="text-xs text-slate-400">Single Sign-On interoperable AbhiLINK modules</p>
+              <h2 class="text-base font-bold text-[#111827]">Connected Technology Portfolio</h2>
+              <p class="text-xs text-[#64748b]">Single Sign-On interoperable AbhiLINK modules</p>
             </div>
-            <span id="connectedCountBadge" class="text-xs font-mono-num px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">6 / 6 Online</span>
+            <span id="connectedCountBadge" class="text-xs font-mono-num px-2.5 py-1 rounded-full bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]">6 / 6 Online</span>
           </div>
           <div id="techPortfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
@@ -510,16 +527,16 @@
         <div class="lg:col-span-5 glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-semibold uppercase tracking-widest text-purple-400">Quantitative Research Lab</span>
-              <h2 class="text-base font-bold text-white">Alpha Signal &amp; Backtest Simulator</h2>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-[#5b2c82]">Quantitative Research Lab</span>
+              <h2 class="text-base font-bold text-[#111827]">Alpha Signal &amp; Backtest Simulator</h2>
             </div>
-            <span id="alphaPassBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">ALL GATES PASS</span>
+            <span id="alphaPassBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]">ALL GATES PASS</span>
           </div>
 
           <!-- Alpha Archetype Selector -->
           <div>
-            <label for="alphaPreset" class="block text-xs text-slate-400 mb-1">Alpha Archetype</label>
-            <select id="alphaPreset" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <label for="alphaPreset" class="block text-xs text-[#64748b] mb-1">Alpha Archetype</label>
+            <select id="alphaPreset" class="w-full bg-[#f8f9fb] border border-[#d5d9e2] rounded-lg px-3 py-2 text-sm text-[#111827] focus:outline-none focus:border-[#1b365d]">
               <option value="statarb">Mean Reversion (StatArb)</option>
               <option value="momentum">Cross-Sectional Momentum</option>
               <option value="volcarry">Volatility Carry &amp; Skew</option>
@@ -527,26 +544,26 @@
           </div>
 
           <!-- Expression Preview -->
-          <div class="p-3 rounded-xl bg-[#050811] border border-slate-800">
-            <div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Signal Expression (Simulated)</div>
-            <code id="alphaExpr" class="text-xs font-mono-num text-cyan-300 break-all">rank(-ts_delta(close, 5) / ts_std_dev(close, 20))</code>
+          <div class="p-3 rounded-xl bg-white border border-[#e2e4e9]">
+            <div class="text-[10px] uppercase tracking-wider text-[#6b7280] mb-1">Signal Expression (Simulated)</div>
+            <code id="alphaExpr" class="text-xs font-mono-num text-[#1b365d] break-all">rank(-ts_delta(close, 5) / ts_std_dev(close, 20))</code>
           </div>
 
           <!-- Sliders -->
           <div class="space-y-3">
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Linear Decay Window</span>
-                <span id="alphaDecayVal" class="font-mono-num text-cyan-300 font-semibold">6 Days</span>
+                <span class="text-[#374151]">Linear Decay Window</span>
+                <span id="alphaDecayVal" class="font-mono-num text-[#1b365d] font-semibold">6 Days</span>
               </div>
               <input id="alphaDecay" type="range" min="1" max="20" value="6" class="w-full accent-cyan-400 cursor-pointer" />
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Neutralization</span>
-                <span id="alphaNeutVal" class="font-mono-num text-purple-300 font-semibold">Sub-Industry</span>
+                <span class="text-[#374151]">Neutralization</span>
+                <span id="alphaNeutVal" class="font-mono-num text-[#5b2c82] font-semibold">Sub-Industry</span>
               </div>
-              <select id="alphaNeutralization" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
+              <select id="alphaNeutralization" class="w-full bg-[#f8f9fb] border border-[#d5d9e2] rounded-lg px-3 py-1.5 text-xs text-[#1f2937] focus:outline-none focus:border-[#1b365d]">
                 <option value="subindustry">Sub-Industry Neutral</option>
                 <option value="sector">Sector Neutral</option>
                 <option value="market">Market Neutral</option>
@@ -554,16 +571,16 @@
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1">
-                <span class="text-slate-300">Transaction Cost Assumption</span>
-                <span id="alphaTcostVal" class="font-mono-num text-amber-300 font-semibold">1.5 bps</span>
+                <span class="text-[#374151]">Transaction Cost Assumption</span>
+                <span id="alphaTcostVal" class="font-mono-num text-[#9a4d0e] font-semibold">1.5 bps</span>
               </div>
               <input id="alphaTcost" type="range" min="0" max="5" step="0.5" value="1.5" class="w-full accent-amber-400 cursor-pointer" />
             </div>
           </div>
 
           <!-- Institutional Submission Quality Gates -->
-          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs">
-            <div class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">Signal Quality Checks</div>
+          <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9] space-y-2 text-xs">
+            <div class="text-[11px] font-semibold text-[#374151] uppercase tracking-wider">Signal Quality Checks</div>
             <div id="alphaGatesList" class="grid grid-cols-2 gap-2"></div>
           </div>
         </div>
@@ -572,30 +589,30 @@
         <div class="lg:col-span-7 flex flex-col gap-5">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="glass-panel rounded-xl p-3.5">
-              <div class="text-[11px] text-slate-400">Sharpe Ratio</div>
-              <div id="alphaSharpe" class="text-xl font-bold text-cyan-300 font-mono-num mt-0.5">2.14</div>
+              <div class="text-[11px] text-[#64748b]">Sharpe Ratio</div>
+              <div id="alphaSharpe" class="text-xl font-bold text-[#1b365d] font-mono-num mt-0.5">2.14</div>
             </div>
             <div class="glass-panel rounded-xl p-3.5">
-              <div class="text-[11px] text-slate-400">Fitness Score</div>
-              <div id="alphaFitness" class="text-xl font-bold text-emerald-400 font-mono-num mt-0.5">1.68</div>
+              <div class="text-[11px] text-[#64748b]">Fitness Score</div>
+              <div id="alphaFitness" class="text-xl font-bold text-[#0d7a4b] font-mono-num mt-0.5">1.68</div>
             </div>
             <div class="glass-panel rounded-xl p-3.5">
-              <div class="text-[11px] text-slate-400">Daily Turnover</div>
-              <div id="alphaTurnover" class="text-xl font-bold text-amber-300 font-mono-num mt-0.5">18.4%</div>
+              <div class="text-[11px] text-[#64748b]">Daily Turnover</div>
+              <div id="alphaTurnover" class="text-xl font-bold text-[#9a4d0e] font-mono-num mt-0.5">18.4%</div>
             </div>
             <div class="glass-panel rounded-xl p-3.5">
-              <div class="text-[11px] text-slate-400">Max Drawdown</div>
-              <div id="alphaDrawdown" class="text-xl font-bold text-rose-400 font-mono-num mt-0.5">-4.8%</div>
+              <div class="text-[11px] text-[#64748b]">Max Drawdown</div>
+              <div id="alphaDrawdown" class="text-xl font-bold text-[#c22d2d] font-mono-num mt-0.5">-4.8%</div>
             </div>
           </div>
 
           <div class="glass-panel rounded-2xl p-4 sm:p-5 flex-1 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h2 class="text-sm font-bold text-white">Simulated 1-Year Cumulative PnL Curve (%)</h2>
-                <p class="text-xs text-slate-400">Net of transaction costs vs. risk-neutral baseline</p>
+                <h2 class="text-sm font-bold text-[#111827]">Simulated 1-Year Cumulative PnL Curve (%)</h2>
+                <p class="text-xs text-[#64748b]">Net of transaction costs vs. risk-neutral baseline</p>
               </div>
-              <span id="alphaAnnualRet" class="text-xs font-mono-num px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ann. Return: +14.2%</span>
+              <span id="alphaAnnualRet" class="text-xs font-mono-num px-2.5 py-1 rounded-full bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]">Ann. Return: +14.2%</span>
             </div>
             <div class="relative h-64 w-full">
               <canvas id="alphaPnlChart"></canvas>
@@ -610,57 +627,123 @@
       <!-- Dual Market Index & Session Status Strip -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- India Market Card -->
-        <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="glass-panel rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🇮🇳 India Market (NSE / BSE)</span>
-              <span id="indiaMarketStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Checking IST...</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#9a4d0e]">India Market (NSE / BSE)</span>
+              <span id="indiaMarketStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#f1f3f6] text-[#4b5563] border border-[#e2e4e9]">Checking IST...</span>
             </div>
-            <span id="indiaClock" class="text-[11px] font-mono-num text-slate-400">IST</span>
+            <span id="indiaClock" class="text-[11px] font-mono-num text-[#64748b]">IST</span>
           </div>
           <div id="indiaIndicesGrid" class="grid grid-cols-2 gap-3"></div>
         </div>
 
         <!-- US Market Card -->
-        <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="glass-panel rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">🇺🇸 US Market (NYSE / NASDAQ)</span>
-              <span id="usMarketStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Checking EST...</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#1b365d]">US Market (NYSE / NASDAQ)</span>
+              <span id="usMarketStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#f1f3f6] text-[#4b5563] border border-[#e2e4e9]">Checking EST...</span>
             </div>
-            <span id="usClock" class="text-[11px] font-mono-num text-slate-400">EST</span>
+            <span id="usClock" class="text-[11px] font-mono-num text-[#64748b]">EST</span>
           </div>
           <div id="usIndicesGrid" class="grid grid-cols-2 gap-3"></div>
         </div>
       </div>
 
+      <!-- Zerodha-Style Interactive Stock Historical Chart (Up to 20 Years & MAX) -->
+      <div id="stockChartPanel" class="glass-panel rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 pb-3 border-b border-[#e8eaef]">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="chartStockSymbol" class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">RELIANCE.NS</h2>
+              <span id="chartStockExchange" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#fef6ec] text-[#9a4d0e] border border-[#f4d6b0]">NSE India</span>
+              <span id="chartDataSourceBadge" class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#f1f3f6] text-[#4b5563] border border-[#e2e4e9]">Historical Chart</span>
+            </div>
+            <p id="chartStockName" class="text-xs sm:text-sm text-[#4b5563]">Reliance Industries</p>
+            <div class="flex flex-wrap items-baseline gap-2.5 pt-1">
+              <span id="chartStockPrice" class="text-2xl sm:text-3xl font-bold text-[#111827] font-mono-num">₹1,298.50</span>
+              <span id="chartStockReturn" class="text-xs sm:text-sm font-semibold font-mono-num text-[#0d7a4b]">+16.40 (+1.28%)</span>
+              <span id="chartPeriodLabel" class="text-[11px] text-[#6b7280]">past 1Y</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start md:items-end gap-2.5">
+            <!-- Zerodha-style Timeframe Selector -->
+            <div id="chartTimeframeBar" class="flex flex-wrap items-center gap-1 bg-[#f8f9fb] p-1 rounded-lg border border-[#e2e4e9]" role="group" aria-label="Chart timeframe selector">
+              <button data-tf="1d" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">1D</button>
+              <button data-tf="5d" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">5D</button>
+              <button data-tf="1w" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">1W</button>
+              <button data-tf="1m" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">1M</button>
+              <button data-tf="6m" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">6M</button>
+              <button data-tf="1y" class="tf-btn active px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent">1Y</button>
+              <button data-tf="5y" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">5Y</button>
+              <button data-tf="20y" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">20Y</button>
+              <button data-tf="max" class="tf-btn px-2.5 py-1 rounded-md text-[11px] font-semibold border border-transparent text-[#4b5563] hover:text-[#111827]">MAX</button>
+            </div>
+            <button id="chartTradeBtn" class="px-3 py-1.5 rounded-lg bg-[#1b365d] hover:bg-[#152a45] text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              Route Order in Execution →
+            </button>
+          </div>
+        </div>
+
+        <!-- Chart Canvas -->
+        <div class="relative h-72 sm:h-80 w-full">
+          <canvas id="stockHistoryChart"></canvas>
+          <div id="chartLoadingOverlay" class="hidden absolute inset-0 bg-white/75 flex items-center justify-center rounded-lg">
+            <span class="text-xs font-semibold text-[#1b365d] px-3 py-1.5 rounded-lg bg-[#eef3f9] border border-[#c5d5e8]">Loading historical data...</span>
+          </div>
+        </div>
+
+        <!-- Period Summary Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#e8eaef]">
+          <div class="p-2.5 rounded-lg bg-[#f8f9fb] border border-[#e8eaef]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">Period Open</div>
+            <div id="chartStatOpen" class="text-sm font-bold text-[#111827] font-mono-num mt-0.5">—</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#f8f9fb] border border-[#e8eaef]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">Period High</div>
+            <div id="chartStatHigh" class="text-sm font-bold text-[#0d7a4b] font-mono-num mt-0.5">—</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#f8f9fb] border border-[#e8eaef]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">Period Low</div>
+            <div id="chartStatLow" class="text-sm font-bold text-[#c22d2d] font-mono-num mt-0.5">—</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[#f8f9fb] border border-[#e8eaef]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">Historical Span</div>
+            <div id="chartStatSpan" class="text-sm font-bold text-[#111827] font-mono-num mt-0.5">—</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Universal Watchlist & On-Demand Ticker Lookup -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="glass-panel rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base font-bold text-white">India &amp; US Equities Watchlist</h2>
-              <span id="marketFeedModeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Simulated / Demo Quotes</span>
+              <h2 class="text-base font-bold text-[#111827]">India (NSE / BSE) &amp; US Equities Watchlist</h2>
+              <span id="marketFeedModeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#fef6ec] text-[#9a4d0e] border border-[#f4d6b0]">Simulated / Demo Quotes</span>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">Search any NSE stock (use <code>.NS</code> e.g. <code>ZOMATO.NS</code>) or US stock (e.g. <code>BRK-B</code>) and click Trade to route</p>
+            <p class="text-xs text-[#64748b] mt-0.5">Click any stock or index to view up to 20 years of historical price charts, or search any Indian (NSE/BSE) or US company</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="refreshLiveQuotesBtn" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-xs font-semibold text-cyan-300 flex items-center gap-1.5 transition">
+            <button id="refreshLiveQuotesBtn" class="px-3 py-1.5 rounded-lg bg-[#eef3f9] hover:bg-[#dde7f4] border border-[#c5d5e8] text-xs font-semibold text-[#1b365d] flex items-center gap-1.5 transition">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Live Quotes
             </button>
           </div>
         </div>
 
         <!-- Filter & Custom Ticker Lookup Bar -->
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button data-mfilter="ALL" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">All</button>
-            <button data-mfilter="IN" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white">India (NSE)</button>
-            <button data-mfilter="US" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white">US Markets</button>
+        <div class="flex flex-col md:flex-row gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button data-mfilter="ALL" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1b365d] text-white border border-[#1b365d]">All</button>
+            <button data-mfilter="NSE" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f8f9fb] text-[#374151] border border-[#d5d9e2] hover:text-[#111827]">NSE India</button>
+            <button data-mfilter="BSE" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f8f9fb] text-[#374151] border border-[#d5d9e2] hover:text-[#111827]">BSE India</button>
+            <button data-mfilter="US" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f8f9fb] text-[#374151] border border-[#d5d9e2] hover:text-[#111827]">US Markets</button>
           </div>
           <div class="flex-1 flex gap-2">
-            <input id="stockSearchInput" type="text" placeholder="Search any Indian or US company name or ticker (e.g., Zomato, Tata Motors, Tesla, DLF)..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
-            <button id="addTickerBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white whitespace-nowrap transition">Search Live</button>
+            <input id="stockSearchInput" type="text" placeholder="Search any Indian (NSE/BSE) or US company name or ticker (e.g., Tata Motors, Infosys, Tesla)..." class="flex-1 bg-white border border-[#d5d9e2] rounded-lg px-3 py-1.5 text-xs text-[#111827] placeholder-[#94a3b8] focus:outline-none focus:border-[#1b365d]" />
+            <button id="addTickerBtn" class="px-3.5 py-1.5 rounded-lg bg-[#1b365d] hover:bg-[#152a45] border border-[#1b365d] text-xs font-semibold text-white whitespace-nowrap transition">Search Live</button>
           </div>
         </div>
 
@@ -668,17 +751,17 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase tracking-wider">
-                <th class="py-2.5 px-2">Symbol</th>
-                <th class="py-2.5 px-2">Company</th>
-                <th class="py-2.5 px-2">Market</th>
-                <th class="py-2.5 px-2 text-right">Last Price</th>
-                <th class="py-2.5 px-2 text-right">Daily Change</th>
-                <th class="py-2.5 px-2 text-right">Daily %</th>
-                <th class="py-2.5 px-2 text-right">Action</th>
+              <tr class="border-b border-[#e2e4e9] bg-[#f8f9fb] text-[#64748b] text-[11px] uppercase tracking-wider">
+                <th class="py-2.5 px-2.5">Symbol</th>
+                <th class="py-2.5 px-2.5">Company</th>
+                <th class="py-2.5 px-2.5">Exchange</th>
+                <th class="py-2.5 px-2.5 text-right">Last Price</th>
+                <th class="py-2.5 px-2.5 text-right">Daily Change</th>
+                <th class="py-2.5 px-2.5 text-right">Daily %</th>
+                <th class="py-2.5 px-2.5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="equitiesTableBody" class="divide-y divide-slate-800/70 font-mono-num"></tbody>
+            <tbody id="equitiesTableBody" class="divide-y divide-[#e8eaef] font-mono-num"></tbody>
           </table>
         </div>
       </div>
@@ -687,48 +770,48 @@
   </main>
 
   <!-- Copyright Footer -->
-  <footer class="border-t border-slate-800/80 bg-[#050811]/95 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+  <footer class="border-t border-[#e2e4e9] bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748b]">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-        <span class="font-semibold text-slate-200">&copy; 2026 Abhishek Khatri</span>
+        <span class="font-semibold text-[#1f2937]">&copy; 2026 Abhishek Khatri</span>
         <span>&bull;</span>
         <span>AbhiLINK Institutional Electronic Trading Prototype. All rights reserved.</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 transition">Research Desk Portfolio</a>
-        <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 transition">LinkedIn</a>
+        <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-[#1b365d] hover:text-[#1b365d] transition">Research Desk Portfolio</a>
+        <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer" class="text-[#1b365d] hover:text-[#1b365d] transition">LinkedIn</a>
       </div>
     </div>
   </footer>
 
   <!-- About & Architecture Modal -->
-  <div id="aboutModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+  <div id="aboutModal" class="hidden fixed inset-0 z-50 bg-[#f8f9fb]/40 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
     <div class="glass-panel glass-panel-glow rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-cyan-400">Architecture &amp; Scope</span>
-          <h2 id="aboutModalTitle" class="text-lg font-bold text-white mt-0.5">About AbhiLINK</h2>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#1b365d]">Architecture &amp; Scope</span>
+          <h2 id="aboutModalTitle" class="text-lg font-bold text-[#111827] mt-0.5">About AbhiLINK</h2>
         </div>
-        <button id="closeAboutBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="Close modal">
+        <button id="closeAboutBtn" class="p-1.5 rounded-lg bg-[#f1f3f6] hover:bg-[#e2e8f0] text-[#374151]" aria-label="Close modal">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <p class="text-xs sm:text-sm text-[#374151] leading-relaxed">
         <strong>AbhiLINK</strong> is an independent institutional electronic trading and financial control prototype built by <strong>Abhishek Khatri</strong> to demonstrate end-to-end capital markets workflows across front-, middle-, and back-office operations.
       </p>
-      <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs text-slate-300">
-        <div><strong class="text-cyan-300">1. Pre-Trade &amp; Liquidity Routing:</strong> Multi-asset simulated order book (FX Spot, Fixed Income, Equities, SOFR Repo) with pre-trade TCA slippage savings.</div>
-        <div><strong class="text-blue-300">2. Risk &amp; Exposure Engine:</strong> Live net notional aggregation and parametric 1-day 95% VaR recalculation on every routed trade.</div>
-        <div><strong class="text-rose-300">3. Trade Lifecycle &amp; Reconciliation:</strong> T+1 settlement progression, automated break flagging, exception resolution, and one-click CSV/JSON export.</div>
-        <div><strong class="text-amber-300">4. Collateral &amp; Financing:</strong> Haircut-adjusted liquidity buffer and blended repo funding optimizer.</div>
-        <div><strong class="text-purple-300">5. Quant Alpha &amp; Backtest Lab:</strong> Interactive Sharpe, Fitness, Turnover, Drawdown, and net-of-cost PnL simulation with signal quality gates.</div>
+      <div class="p-3.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9] space-y-2 text-xs text-[#374151]">
+        <div><strong class="text-[#1b365d]">1. Pre-Trade &amp; Liquidity Routing:</strong> Multi-asset simulated order book (FX Spot, Fixed Income, Equities, SOFR Repo) with pre-trade TCA slippage savings.</div>
+        <div><strong class="text-[#1e40af]">2. Risk &amp; Exposure Engine:</strong> Live net notional aggregation and parametric 1-day 95% VaR recalculation on every routed trade.</div>
+        <div><strong class="text-[#c22d2d]">3. Trade Lifecycle &amp; Reconciliation:</strong> T+1 settlement progression, automated break flagging, exception resolution, and one-click CSV/JSON export.</div>
+        <div><strong class="text-[#9a4d0e]">4. Collateral &amp; Financing:</strong> Haircut-adjusted liquidity buffer and blended repo funding optimizer.</div>
+        <div><strong class="text-[#5b2c82]">5. Quant Alpha &amp; Backtest Lab:</strong> Interactive Sharpe, Fitness, Turnover, Drawdown, and net-of-cost PnL simulation with signal quality gates.</div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div class="flex items-center gap-3 text-xs">
-          <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold">Research Desk Portfolio →</a>
-          <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold">LinkedIn →</a>
+          <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-[#1b365d] hover:text-[#1b365d] font-semibold">Research Desk Portfolio →</a>
+          <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer" class="text-[#1b365d] hover:text-[#1b365d] font-semibold">LinkedIn →</a>
         </div>
-        <button id="closeAboutFooterBtn" class="px-4 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs hover:bg-cyan-400 transition">Got it</button>
+        <button id="closeAboutFooterBtn" class="px-4 py-1.5 rounded-lg bg-[#1b365d] text-white font-semibold text-xs hover:bg-[#152a45] transition">Got it</button>
       </div>
     </div>
   </div>
@@ -806,13 +889,13 @@
     function showToast(title, msg, tone = 'cyan') {
       const container = document.getElementById('toastContainer');
       const colors = {
-        cyan: 'border-cyan-400/40 bg-slate-900/95 text-cyan-300',
-        emerald: 'border-emerald-400/40 bg-slate-900/95 text-emerald-300',
-        amber: 'border-amber-400/40 bg-slate-900/95 text-amber-300'
+        cyan: 'border-[#c5d5e8] bg-[#f8f9fb] text-[#1b365d]',
+        emerald: 'border-emerald-400/40 bg-[#f8f9fb] text-[#0d7a4b]',
+        amber: 'border-amber-400/40 bg-[#f8f9fb] text-[#9a4d0e]'
       };
       const el = document.createElement('div');
       el.className = `px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md transition-all duration-300 ${colors[tone] || colors.cyan}`;
-      el.innerHTML = `<div class="text-xs font-bold">${title}</div><div class="text-xs text-slate-300 mt-0.5">${msg}</div>`;
+      el.innerHTML = `<div class="text-xs font-bold">${title}</div><div class="text-xs text-[#374151] mt-0.5">${msg}</div>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -871,14 +954,14 @@
       grid.innerHTML = '';
       Object.entries(risk.buckets).forEach(([asset, data]) => {
         const sign = data.net > 0 ? '+' : '';
-        const color = data.net >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const color = data.net >= 0 ? 'text-[#0d7a4b]' : 'text-[#c22d2d]';
         const bucketVar = (Math.abs(data.net) * data.vol * 1.645).toFixed(2);
         const card = document.createElement('div');
-        card.className = 'p-2.5 rounded-xl bg-slate-900/80 border border-slate-800';
+        card.className = 'p-2.5 rounded-xl bg-[#f8f9fb] border border-[#e2e4e9]';
         card.innerHTML = `
-          <div class="text-[11px] text-slate-400">${asset}</div>
+          <div class="text-[11px] text-[#64748b]">${asset}</div>
           <div class="font-mono-num font-bold text-sm ${color} mt-0.5">${sign}$${data.net}M</div>
-          <div class="text-[10px] font-mono-num text-slate-500 mt-0.5">VaR: $${bucketVar}M</div>
+          <div class="text-[10px] font-mono-num text-[#6b7280] mt-0.5">VaR: $${bucketVar}M</div>
         `;
         grid.appendChild(card);
       });
@@ -904,8 +987,8 @@
       document.getElementById('kpiLatency').textContent = `${latency} ms`;
       document.getElementById('kpiLatencyDelta').textContent = state.supercharged ? '-98.7% vs legacy' : 'Legacy mode';
       document.getElementById('kpiLatencyDelta').className = state.supercharged
-        ? 'text-[11px] font-semibold text-emerald-400'
-        : 'text-[11px] font-semibold text-amber-400';
+        ? 'text-[11px] font-semibold text-[#0d7a4b]'
+        : 'text-[11px] font-semibold text-[#a15c07]';
 
       document.getElementById('kpiVar').textContent = `$${risk.portfolioVarM.toFixed(2)}M`;
       document.getElementById('kpiVarPct').textContent = `${risk.varPct.toFixed(2)}% of gross`;
@@ -918,8 +1001,8 @@
       const breakEl = document.getElementById('kpiBreaksSummary');
       breakEl.textContent = breakText;
       breakEl.className = openBreaks === 0
-        ? 'text-[11px] font-semibold text-emerald-400'
-        : 'text-[11px] font-semibold text-rose-400';
+        ? 'text-[11px] font-semibold text-[#0d7a4b]'
+        : 'text-[11px] font-semibold text-[#c22d2d]';
 
       const navBadge = document.getElementById('navBreakBadge');
       if (navBadge) {
@@ -952,15 +1035,15 @@
             {
               label: 'AbhiLINK Ecosystem (bps saved)',
               data: state.strategies[state.strategy].chartData,
-              backgroundColor: 'rgba(0, 229, 255, 0.75)',
-              borderColor: '#00e5ff',
+              backgroundColor: 'rgba(27, 54, 93, 0.85)',
+              borderColor: '#1b365d',
               borderWidth: 1,
               borderRadius: 6
             },
             {
               label: 'Legacy Fragmented Desk',
               data: [0.6, 0.5, 0.7, 0.4],
-              backgroundColor: 'rgba(100, 116, 139, 0.45)',
+              backgroundColor: 'rgba(148, 163, 184, 0.45)',
               borderColor: '#64748b',
               borderWidth: 1,
               borderRadius: 6
@@ -972,19 +1055,19 @@
           maintainAspectRatio: false,
           plugins: {
             legend: {
-              labels: { color: '#cbd5e1', font: { size: 11, family: 'Inter' } }
+              labels: { color: '#374151', font: { size: 11, family: 'Inter' } }
             }
           },
           scales: {
             x: {
-              ticks: { color: '#94a3b8', font: { size: 11 } },
-              grid: { color: 'rgba(51, 65, 85, 0.25)' }
+              ticks: { color: '#64748b', font: { size: 11 } },
+              grid: { color: 'rgba(15, 23, 42, 0.06)' }
             },
             y: {
               beginAtZero: true,
               max: 4,
-              ticks: { color: '#94a3b8', font: { size: 11 } },
-              grid: { color: 'rgba(51, 65, 85, 0.25)' }
+              ticks: { color: '#64748b', font: { size: 11 } },
+              grid: { color: 'rgba(15, 23, 42, 0.06)' }
             }
           }
         }
@@ -1025,11 +1108,11 @@
       const labels = [
         { name: 'Tech Portfolio', angle: -Math.PI * 0.78, color: '#38bdf8' },
         { name: 'Lifecycle & Recon', angle: -Math.PI * 0.22, color: '#60a5fa' },
-        { name: 'Liquidity Pools', angle: Math.PI * 0.22, color: '#00e5ff' },
-        { name: 'Financing & VaR', angle: Math.PI * 0.78, color: '#f5b942' }
+        { name: 'Liquidity Pools', angle: Math.PI * 0.22, color: '#1b365d' },
+        { name: 'Financing & VaR', angle: Math.PI * 0.78, color: '#b45309' }
       ];
       nodes = [
-        { x: cx, y: cy, r: 25, label: 'AbhiLINK CORE', color: '#00e5ff', isCore: true },
+        { x: cx, y: cy, r: 25, label: 'AbhiLINK CORE', color: '#1b365d', isCore: true },
         ...labels.map(l => ({
           x: cx + Math.cos(l.angle) * rx,
           y: cy + Math.sin(l.angle) * ry,
@@ -1046,7 +1129,7 @@
           x: cx + Math.cos(a) * dist * 1.15,
           y: cy + Math.sin(a) * dist * 0.78,
           r: 3,
-          color: i % 2 === 0 ? '#00e5ff' : '#f5b942',
+          color: i % 2 === 0 ? '#1b365d' : '#b45309',
           isNeuron: true,
           baseAngle: a,
           baseDist: dist
@@ -1088,7 +1171,7 @@
           cctx.beginPath();
           cctx.moveTo(core.x, core.y);
           cctx.lineTo(nx, ny);
-          cctx.strokeStyle = state.supercharged ? 'rgba(0, 229, 255, 0.14)' : 'rgba(71, 85, 105, 0.1)';
+          cctx.strokeStyle = state.supercharged ? 'rgba(27, 54, 93, 0.12)' : 'rgba(148, 163, 184, 0.15)';
           cctx.lineWidth = 1;
           cctx.stroke();
 
@@ -1113,14 +1196,14 @@
           const n = nodes[i];
           cctx.beginPath();
           cctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          cctx.fillStyle = '#0c1324';
+          cctx.fillStyle = '#ffffff';
           cctx.fill();
           cctx.lineWidth = 2;
           cctx.strokeStyle = state.supercharged ? n.color : '#475569';
           cctx.stroke();
 
           cctx.font = '600 11px Inter, sans-serif';
-          cctx.fillStyle = '#e2e8f0';
+          cctx.fillStyle = '#1f2937';
           cctx.textAlign = 'center';
           cctx.fillText(n.label, n.x, n.y + n.r + 16);
         }
@@ -1128,16 +1211,16 @@
         const pulseR = core.r + (state.supercharged ? Math.sin(t * 2.5) * 3 : 0);
         cctx.beginPath();
         cctx.arc(core.x, core.y, pulseR + 6, 0, Math.PI * 2);
-        cctx.strokeStyle = state.supercharged ? 'rgba(0, 229, 255, 0.35)' : 'rgba(100, 116, 139, 0.2)';
+        cctx.strokeStyle = state.supercharged ? 'rgba(27, 54, 93, 0.22)' : 'rgba(100, 116, 139, 0.18)';
         cctx.lineWidth = 1.5;
         cctx.stroke();
 
         cctx.beginPath();
         cctx.arc(core.x, core.y, pulseR, 0, Math.PI * 2);
-        cctx.fillStyle = state.supercharged ? '#0b1e38' : '#1e293b';
+        cctx.fillStyle = state.supercharged ? '#1b365d' : '#475569';
         cctx.fill();
         cctx.lineWidth = 2.5;
-        cctx.strokeStyle = state.supercharged ? '#00e5ff' : '#64748b';
+        cctx.strokeStyle = state.supercharged ? '#0f2342' : '#94a3b8';
         cctx.stroke();
 
         cctx.font = '800 9.5px Inter, sans-serif';
@@ -1178,14 +1261,14 @@
         const isSel = inst.symbol === state.selectedInstrument;
         const spreadBps = ((inst.ask - inst.bid) / inst.bid * 10000).toFixed(2);
         const tr = document.createElement('tr');
-        tr.className = `cursor-pointer transition ${isSel ? 'bg-cyan-500/15' : 'hover:bg-slate-800/60'}`;
+        tr.className = `cursor-pointer transition ${isSel ? 'bg-[#eef3f9]' : 'hover:bg-[#eef2f7]/60'}`;
         tr.innerHTML = `
-          <td class="py-2.5 px-2 font-sans font-semibold text-white">${inst.symbol}</td>
-          <td class="py-2.5 px-2 font-sans text-slate-400 text-xs">${inst.asset}</td>
-          <td class="py-2.5 px-2 text-right text-emerald-400">${inst.bid.toFixed(inst.decimals)}</td>
-          <td class="py-2.5 px-2 text-right text-rose-400">${inst.ask.toFixed(inst.decimals)}</td>
-          <td class="py-2.5 px-2 text-right text-cyan-300">${spreadBps} bps</td>
-          <td class="py-2.5 px-2 text-right text-slate-300">${inst.depth}</td>
+          <td class="py-2.5 px-2 font-sans font-semibold text-[#111827]">${inst.symbol}</td>
+          <td class="py-2.5 px-2 font-sans text-[#64748b] text-xs">${inst.asset}</td>
+          <td class="py-2.5 px-2 text-right text-[#0d7a4b]">${inst.bid.toFixed(inst.decimals)}</td>
+          <td class="py-2.5 px-2 text-right text-[#c22d2d]">${inst.ask.toFixed(inst.decimals)}</td>
+          <td class="py-2.5 px-2 text-right text-[#1b365d]">${spreadBps} bps</td>
+          <td class="py-2.5 px-2 text-right text-[#374151]">${inst.depth}</td>
         `;
         tr.addEventListener('click', () => {
           state.selectedInstrument = inst.symbol;
@@ -1272,39 +1355,39 @@
 
       tbody.innerHTML = '';
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">No matching trades.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-[#6b7280]">No matching trades.</td></tr>`;
         return;
       }
 
       const stageColors = {
-        Execution: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-        Clearing: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-        Settled: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+        Execution: 'bg-[#eef3f9] text-[#1b365d] border-[#c5d5e8]',
+        Clearing: 'bg-[#fef6ec] text-[#9a4d0e] border-[#f4d6b0]',
+        Settled: 'bg-[#eaf7f0] text-[#0d7a4b] border-[#bbe5ce]'
       };
 
       filtered.forEach(trItem => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/50 transition';
+        tr.className = 'hover:bg-[#f1f5f9] transition';
         const isBreak = trItem.reconStatus === 'Break';
         const canAdvance = trItem.stage !== 'Settled' && !isBreak;
 
         const reconCell = isBreak
-          ? `<div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">BREAK</span><div class="text-[10px] text-rose-300/90 mt-0.5">${trItem.breakNote}</div></div>`
-          : `<span class="text-[11px] text-emerald-400 font-medium">● Matched</span>`;
+          ? `<div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fdf0f0] text-[#c22d2d] border border-[#f2c6c6]">BREAK</span><div class="text-[10px] text-[#c22d2d]/90 mt-0.5">${trItem.breakNote}</div></div>`
+          : `<span class="text-[11px] text-[#0d7a4b] font-medium">● Matched</span>`;
 
-        let actionHtml = `<span class="text-[11px] text-emerald-400 font-medium">Settled</span>`;
+        let actionHtml = `<span class="text-[11px] text-[#0d7a4b] font-medium">Settled</span>`;
         if (isBreak) {
-          actionHtml = `<button data-resolve="${trItem.id}" class="px-2.5 py-1 rounded-md bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/40 text-[11px] font-semibold transition">Resolve Break</button>`;
+          actionHtml = `<button data-resolve="${trItem.id}" class="px-2.5 py-1 rounded-md bg-[#fdf0f0] hover:bg-[#c22d2d]/35 text-rose-200 border border-[#f2c6c6] text-[11px] font-semibold transition">Resolve Break</button>`;
         } else if (canAdvance) {
-          actionHtml = `<button data-advance="${trItem.id}" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 text-[11px] font-medium transition">Advance →</button>`;
+          actionHtml = `<button data-advance="${trItem.id}" class="px-2.5 py-1 rounded-md bg-[#f1f3f6] hover:bg-[#eef3f9] text-[#1b365d] border border-[#d5d9e2] text-[11px] font-medium transition">Advance →</button>`;
         }
 
         tr.innerHTML = `
-          <td class="py-2.5 px-2 font-mono-num text-slate-300">${trItem.id}</td>
-          <td class="py-2.5 px-2"><div class="font-semibold text-white">${trItem.symbol}</div><div class="text-[10px] text-slate-500">${trItem.algo}</div></td>
+          <td class="py-2.5 px-2 font-mono-num text-[#374151]">${trItem.id}</td>
+          <td class="py-2.5 px-2"><div class="font-semibold text-[#111827]">${trItem.symbol}</div><div class="text-[10px] text-[#6b7280]">${trItem.algo}</div></td>
           <td class="py-2.5 px-2 font-mono-num">
-            <span class="${trItem.side === 'BUY' ? 'text-emerald-400' : 'text-rose-400'} font-bold">${trItem.side}</span>
-            <span class="text-slate-300"> $${trItem.sizeM}M</span>
+            <span class="${trItem.side === 'BUY' ? 'text-[#0d7a4b]' : 'text-[#c22d2d]'} font-bold">${trItem.side}</span>
+            <span class="text-[#374151]"> $${trItem.sizeM}M</span>
           </td>
           <td class="py-2.5 px-2">${reconCell}</td>
           <td class="py-2.5 px-2">
@@ -1343,14 +1426,14 @@
       container.innerHTML = '';
       state.workflows.forEach(wf => {
         const card = document.createElement('div');
-        card.className = `p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${wf.active ? 'bg-cyan-500/10 border-cyan-500/35' : 'bg-slate-900/70 border-slate-800'}`;
+        card.className = `p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${wf.active ? 'bg-[#f4f7fb] border-[#c5d5e8]' : 'bg-[#f8f9fb] border-[#e2e4e9]'}`;
         card.innerHTML = `
           <div>
-            <div class="text-xs font-bold text-white">${wf.name}</div>
-            <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${wf.desc}</p>
+            <div class="text-xs font-bold text-[#111827]">${wf.name}</div>
+            <p class="text-[11px] text-[#64748b] mt-0.5 leading-relaxed">${wf.desc}</p>
           </div>
-          <button data-wf="${wf.id}" class="shrink-0 w-10 h-6 rounded-full transition relative ${wf.active ? 'bg-cyan-400' : 'bg-slate-700'}" aria-label="Toggle ${wf.name}">
-            <span class="block w-4 h-4 rounded-full bg-slate-950 transition-transform ${wf.active ? 'translate-x-5' : 'translate-x-1'}"></span>
+          <button data-wf="${wf.id}" class="shrink-0 w-10 h-6 rounded-full transition relative ${wf.active ? 'bg-cyan-400' : 'bg-[#e2e8f0]'}" aria-label="Toggle ${wf.name}">
+            <span class="block w-4 h-4 rounded-full bg-[#f8f9fb] transition-transform ${wf.active ? 'translate-x-5' : 'translate-x-1'}"></span>
           </button>
         `;
         card.querySelector('button').addEventListener('click', () => {
@@ -1393,18 +1476,18 @@
       grid.innerHTML = '';
       state.techModules.forEach(mod => {
         const card = document.createElement('div');
-        card.className = `p-3.5 rounded-xl border transition flex flex-col justify-between gap-2.5 ${mod.connected ? 'bg-slate-900/85 border-slate-700/80' : 'bg-slate-950/70 border-slate-800/60 opacity-65'}`;
+        card.className = `p-3.5 rounded-xl border transition flex flex-col justify-between gap-2.5 ${mod.connected ? 'bg-[#f8f9fb]/85 border-[#d5d9e2]' : 'bg-[#f8f9fb] border-[#e2e4e9]/60 opacity-65'}`;
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-white">${mod.name}</div>
-              <div class="text-[11px] text-slate-400">${mod.category}</div>
+              <div class="text-sm font-bold text-[#111827]">${mod.name}</div>
+              <div class="text-[11px] text-[#64748b]">${mod.category}</div>
             </div>
-            <span class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-slate-800 text-cyan-300">${mod.latency}</span>
+            <span class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-[#f1f3f6] text-[#1b365d]">${mod.latency}</span>
           </div>
           <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] font-medium ${mod.connected ? 'text-emerald-400' : 'text-slate-500'}">${mod.connected ? '● SSO Linked' : '○ Disconnected'}</span>
-            <button data-mod="${mod.id}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${mod.connected ? 'border-slate-700 text-slate-300 hover:bg-slate-800' : 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20'}">
+            <span class="text-[11px] font-medium ${mod.connected ? 'text-[#0d7a4b]' : 'text-[#6b7280]'}">${mod.connected ? '● SSO Linked' : '○ Disconnected'}</span>
+            <button data-mod="${mod.id}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${mod.connected ? 'border-[#d5d9e2] text-[#374151] hover:bg-[#eef2f7]' : 'border-[#c5d5e8] text-[#1b365d] bg-[#f4f7fb] hover:bg-[#eef3f9]'}">
               ${mod.connected ? 'Disconnect' : 'Reconnect'}
             </button>
           </div>
@@ -1503,8 +1586,8 @@
             {
               label: 'Alpha Net PnL (%)',
               data: [],
-              borderColor: '#00e5ff',
-              backgroundColor: 'rgba(0, 229, 255, 0.12)',
+              borderColor: '#1b365d',
+              backgroundColor: 'rgba(27, 54, 93, 0.08)',
               fill: true,
               tension: 0.32,
               borderWidth: 2.2,
@@ -1526,11 +1609,11 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { labels: { color: '#cbd5e1', font: { size: 11, family: 'Inter' } } }
+            legend: { labels: { color: '#374151', font: { size: 11, family: 'Inter' } } }
           },
           scales: {
-            x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(51, 65, 85, 0.25)' } },
-            y: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(51, 65, 85, 0.25)' } }
+            x: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { color: 'rgba(15, 23, 42, 0.06)' } },
+            y: { ticks: { color: '#64748b', font: { size: 11 } }, grid: { color: 'rgba(15, 23, 42, 0.06)' } }
           }
         }
       });
@@ -1576,11 +1659,11 @@
       const passBadge = document.getElementById('alphaPassBadge');
       passBadge.textContent = allPass ? 'ALL GATES PASS' : 'CHECK WARNINGS';
       passBadge.className = allPass
-        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
-        : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35';
+        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]'
+        : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#fef6ec] text-[#9a4d0e] border border-[#f4d6b0]';
 
       document.getElementById('alphaGatesList').innerHTML = gates.map(g => `
-        <div class="px-2.5 py-1.5 rounded-lg border text-[11px] font-medium flex items-center justify-between ${g.pass ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-rose-500/10 border-rose-500/30 text-rose-300'}">
+        <div class="px-2.5 py-1.5 rounded-lg border text-[11px] font-medium flex items-center justify-between ${g.pass ? 'bg-[#f1faf5] border-[#bbe5ce] text-[#0d7a4b]' : 'bg-[#fef6f6] border-[#f2c6c6] text-[#c22d2d]'}">
           <span>${g.label}</span>
           <span>${g.pass ? '✓' : '✕'}</span>
         </div>
@@ -1602,34 +1685,53 @@
 
 
     // ---------- INDIA (NSE/BSE) & US (NYSE/NASDAQ) GLOBAL MARKETS ----------
+    function getExchangeInfo(symbol) {
+      const s = (symbol || '').toUpperCase();
+      if (s.endsWith('.BO') || s === '^BSESN') {
+        return { code: 'BSE', label: 'BSE India', badgeClass: 'bg-[#f4f0f8] text-[#5b2c82] border border-[#dccceb]' };
+      }
+      if (s.endsWith('.NS') || s === '^NSEI') {
+        return { code: 'NSE', label: 'NSE India', badgeClass: 'bg-[#fef6ec] text-[#9a4d0e] border border-[#f4d6b0]' };
+      }
+      return { code: 'US', label: 'US Market', badgeClass: 'bg-[#eef3f9] text-[#1b365d] border border-[#c5d5e8]' };
+    }
+
     const globalMarketsState = {
       filter: 'ALL',
       search: '',
       liveConnected: false,
+      selectedSymbol: 'RELIANCE.NS',
+      selectedRange: '1y',
+      historyCache: {},
       indices: {
         india: [
-          { symbol: '^NSEI', name: 'NIFTY 50', price: 24385.40, change: 142.65, pct: 0.59, currency: '₹' },
-          { symbol: '^BSESN', name: 'SENSEX', price: 80112.85, change: 468.20, pct: 0.59, currency: '₹' }
+          { symbol: '^NSEI', name: 'NIFTY 50', price: 25728.55, change: 61.85, pct: 0.24, currency: '₹' },
+          { symbol: '^BSESN', name: 'SENSEX', price: 83654.40, change: 117.10, pct: 0.14, currency: '₹' }
         ],
         us: [
-          { symbol: '^GSPC', name: 'S&P 500', price: 5948.75, change: 28.40, pct: 0.48, currency: '$' },
-          { symbol: '^IXIC', name: 'NASDAQ', price: 19245.10, change: 118.90, pct: 0.62, currency: '$' }
+          { symbol: '^GSPC', name: 'S&P 500', price: 7301.33, change: 104.73, pct: 1.46, currency: '$' },
+          { symbol: '^IXIC', name: 'NASDAQ', price: 24888.18, change: 467.98, pct: 1.92, currency: '$' }
         ]
       },
       stocks: [
-        { symbol: 'RELIANCE.NS', name: 'Reliance Industries', market: 'IN', currency: '₹', price: 1298.50, change: 16.40, pct: 1.28 },
-        { symbol: 'TCS.NS', name: 'Tata Consultancy Services', market: 'IN', currency: '₹', price: 4142.20, change: -18.75, pct: -0.45 },
-        { symbol: 'HDFCBANK.NS', name: 'HDFC Bank', market: 'IN', currency: '₹', price: 1748.90, change: 22.10, pct: 1.28 },
-        { symbol: 'INFY.NS', name: 'Infosys', market: 'IN', currency: '₹', price: 1894.30, change: 11.20, pct: 0.59 },
-        { symbol: 'ICICIBANK.NS', name: 'ICICI Bank', market: 'IN', currency: '₹', price: 1312.60, change: 9.85, pct: 0.76 },
-        { symbol: 'SBIN.NS', name: 'State Bank of India', market: 'IN', currency: '₹', price: 842.40, change: -4.15, pct: -0.49 },
-        { symbol: 'BHARTIARTL.NS', name: 'Bharti Airtel', market: 'IN', currency: '₹', price: 1645.00, change: 19.30, pct: 1.19 },
-        { symbol: 'ITC.NS', name: 'ITC Limited', market: 'IN', currency: '₹', price: 478.25, change: 3.10, pct: 0.65 },
-        { symbol: 'LT.NS', name: 'Larsen & Toubro', market: 'IN', currency: '₹', price: 3682.50, change: 41.00, pct: 1.13 },
-        { symbol: 'BAJFINANCE.NS', name: 'Bajaj Finance', market: 'IN', currency: '₹', price: 7185.00, change: -52.40, pct: -0.72 },
-        { symbol: 'AAPL', name: 'Apple Inc.', market: 'US', currency: '$', price: 234.80, change: 2.15, pct: 0.92 },
-        { symbol: 'MSFT', name: 'Microsoft Corp.', market: 'US', currency: '$', price: 428.60, change: 3.45, pct: 0.81 },
-        { symbol: 'NVDA', name: 'NVIDIA Corp.', market: 'US', currency: '$', price: 142.35, change: 4.10, pct: 2.97 },
+        { symbol: 'RELIANCE.NS', name: 'Reliance Industries', market: 'NSE', currency: '₹', price: 1246.00, change: 2.00, pct: 0.16 },
+        { symbol: 'TCS.NS', name: 'Tata Consultancy Services', market: 'NSE', currency: '₹', price: 2540.00, change: 44.90, pct: 1.80 },
+        { symbol: 'HDFCBANK.NS', name: 'HDFC Bank', market: 'NSE', currency: '₹', price: 876.45, change: -1.05, pct: -0.12 },
+        { symbol: 'INFY.NS', name: 'Infosys', market: 'NSE', currency: '₹', price: 1894.30, change: 11.20, pct: 0.59 },
+        { symbol: 'ICICIBANK.NS', name: 'ICICI Bank', market: 'NSE', currency: '₹', price: 1312.60, change: 9.85, pct: 0.76 },
+        { symbol: 'SBIN.NS', name: 'State Bank of India', market: 'NSE', currency: '₹', price: 842.40, change: -4.15, pct: -0.49 },
+        { symbol: 'BHARTIARTL.NS', name: 'Bharti Airtel', market: 'NSE', currency: '₹', price: 1645.00, change: 19.30, pct: 1.19 },
+        { symbol: 'ITC.NS', name: 'ITC Limited', market: 'NSE', currency: '₹', price: 478.25, change: 3.10, pct: 0.65 },
+        { symbol: 'LT.NS', name: 'Larsen & Toubro', market: 'NSE', currency: '₹', price: 3682.50, change: 41.00, pct: 1.13 },
+        { symbol: 'BAJFINANCE.NS', name: 'Bajaj Finance', market: 'NSE', currency: '₹', price: 7185.00, change: -52.40, pct: -0.72 },
+        { symbol: 'RELIANCE.BO', name: 'Reliance Industries (BSE)', market: 'BSE', currency: '₹', price: 1246.20, change: 2.15, pct: 0.17 },
+        { symbol: 'TCS.BO', name: 'Tata Consultancy Services (BSE)', market: 'BSE', currency: '₹', price: 2540.50, change: 45.10, pct: 1.81 },
+        { symbol: 'HDFCBANK.BO', name: 'HDFC Bank (BSE)', market: 'BSE', currency: '₹', price: 876.60, change: -0.95, pct: -0.11 },
+        { symbol: 'INFY.BO', name: 'Infosys (BSE)', market: 'BSE', currency: '₹', price: 1894.80, change: 11.40, pct: 0.61 },
+        { symbol: 'ICICIBANK.BO', name: 'ICICI Bank (BSE)', market: 'BSE', currency: '₹', price: 1312.90, change: 9.95, pct: 0.76 },
+        { symbol: 'AAPL', name: 'Apple Inc.', market: 'US', currency: '$', price: 337.76, change: 9.04, pct: 2.75 },
+        { symbol: 'MSFT', name: 'Microsoft Corp.', market: 'US', currency: '$', price: 452.15, change: 12.96, pct: 2.95 },
+        { symbol: 'NVDA', name: 'NVIDIA Corp.', market: 'US', currency: '$', price: 141.22, change: 3.44, pct: 2.50 },
         { symbol: 'GOOGL', name: 'Alphabet Inc.', market: 'US', currency: '$', price: 186.20, change: 1.40, pct: 0.76 },
         { symbol: 'AMZN', name: 'Amazon.com Inc.', market: 'US', currency: '$', price: 214.90, change: -1.15, pct: -0.53 },
         { symbol: 'BLK', name: 'BlackRock Inc.', market: 'US', currency: '$', price: 1028.40, change: 11.80, pct: 1.16 },
@@ -1637,6 +1739,300 @@
         { symbol: 'GS', name: 'Goldman Sachs', market: 'US', currency: '$', price: 586.75, change: -3.20, pct: -0.54 }
       ]
     };
+
+    let stockHistoryChartInstance = null;
+
+    function findAnyMarketInstrument(symbol) {
+      const sym = (symbol || '').toUpperCase();
+      const all = [
+        ...globalMarketsState.indices.india,
+        ...globalMarketsState.indices.us,
+        ...globalMarketsState.stocks
+      ];
+      return all.find(x => x.symbol.toUpperCase() === sym) || globalMarketsState.stocks[0];
+    }
+
+    function generateDemoHistory(inst, range) {
+      const now = Date.now();
+      const rangeCfg = {
+        '1d':  { count: 48,  stepMs: 5 * 60 * 1000,          cagr: 0.008, vol: 0.004 },
+        '5d':  { count: 60,  stepMs: 2 * 3600 * 1000,        cagr: 0.015, vol: 0.008 },
+        '1w':  { count: 56,  stepMs: 3 * 3600 * 1000,        cagr: 0.018, vol: 0.009 },
+        '1m':  { count: 22,  stepMs: 24 * 3600 * 1000,       cagr: 0.035, vol: 0.015 },
+        '6m':  { count: 26,  stepMs: 7 * 24 * 3600 * 1000,   cagr: 0.085, vol: 0.025 },
+        '1y':  { count: 52,  stepMs: 7 * 24 * 3600 * 1000,   cagr: 0.14,  vol: 0.030 },
+        '5y':  { count: 60,  stepMs: 30.4 * 24 * 3600 * 1000, cagr: 0.14, vol: 0.045 },
+        '20y': { count: 240, stepMs: 30.4 * 24 * 3600 * 1000, cagr: 0.135, vol: 0.052 },
+        'max': { count: 240, stepMs: 30.4 * 24 * 3600 * 1000, cagr: 0.138, vol: 0.055 }
+      }[range] || { count: 52, stepMs: 7 * 24 * 3600 * 1000, cagr: 0.14, vol: 0.03 };
+
+      let seed = 0;
+      for (let i = 0; i < inst.symbol.length; i++) seed = (seed * 31 + inst.symbol.charCodeAt(i)) % 9973;
+      const rand = (n) => {
+        const x = Math.sin(seed + n * 12.9898) * 43758.5453;
+        return x - Math.floor(x);
+      };
+
+      const endPrice = inst.price || 1000;
+      const years = (rangeCfg.count * rangeCfg.stepMs) / (365.25 * 86400 * 1000);
+      const startFactor = Math.max(0.06, Math.pow(1 + rangeCfg.cagr, -years));
+      const startPrice = endPrice * startFactor;
+
+      const raw = [1];
+      for (let i = 1; i < rangeCfg.count; i++) {
+        const drift = Math.pow(1 / startFactor, 1 / rangeCfg.count) - 1;
+        const shock = (rand(i * 3.1) - 0.48) * rangeCfg.vol;
+        raw.push(Math.max(0.05, raw[i - 1] * (1 + drift + shock)));
+      }
+      const scale = endPrice / raw[raw.length - 1];
+      const points = [];
+      let high = -Infinity, low = Infinity;
+      for (let i = 0; i < rangeCfg.count; i++) {
+        const ts = now - (rangeCfg.count - 1 - i) * rangeCfg.stepMs;
+        const p = Number((raw[i] * scale).toFixed(2));
+        if (p > high) high = p;
+        if (p < low) low = p;
+        points.push({ t: ts, p });
+      }
+      const open = points[0].p;
+      const close = points[points.length - 1].p;
+      const change = close - open;
+      const pct = open > 0 ? (change / open) * 100 : 0;
+      return {
+        symbol: inst.symbol,
+        name: inst.name,
+        currency: inst.currency === '₹' ? 'INR' : 'USD',
+        exchange: getExchangeInfo(inst.symbol).label,
+        range,
+        isDemo: true,
+        points,
+        stats: {
+          open: Number(open.toFixed(2)),
+          close: Number(close.toFixed(2)),
+          high: Number(high.toFixed(2)),
+          low: Number(low.toFixed(2)),
+          change: Number(change.toFixed(2)),
+          pct: Number(pct.toFixed(2)),
+          startTs: points[0].t,
+          endTs: points[points.length - 1].t,
+          count: points.length
+        }
+      };
+    }
+
+    function formatChartDateLabel(ts, range) {
+      const d = new Date(ts);
+      if (range === '1d') {
+        return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+      if (range === '5d' || range === '1w') {
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' ' +
+               d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+      if (range === '1m' || range === '6m' || range === '1y') {
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' });
+      }
+      return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    }
+
+    function renderStockHistoryChart(data) {
+      const inst = findAnyMarketInstrument(data.symbol);
+      const currSym = (data.currency === 'INR' || inst.currency === '₹') ? '₹' : '$';
+      const exch = getExchangeInfo(data.symbol);
+      const up = data.stats.change >= 0;
+      const sign = up ? '+' : '';
+      const lineColor = up ? '#0d7a4b' : '#c22d2d';
+      const fillTop = up ? 'rgba(13, 122, 75, 0.14)' : 'rgba(194, 45, 45, 0.12)';
+      const fillBottom = up ? 'rgba(13, 122, 75, 0.0)' : 'rgba(194, 45, 45, 0.0)';
+
+      const rangeLabels = {
+        '1d': 'past 1 day', '5d': 'past 5 days', '1w': 'past 1 week',
+        '1m': 'past 1 month', '6m': 'past 6 months', '1y': 'past 1 year',
+        '5y': 'past 5 years', '20y': 'past 20 years', 'max': 'all available history'
+      };
+
+      document.getElementById('chartStockSymbol').textContent = data.symbol;
+      document.getElementById('chartStockName').textContent = data.name || inst.name;
+      const exchEl = document.getElementById('chartStockExchange');
+      exchEl.textContent = exch.label;
+      exchEl.className = `px-2 py-0.5 rounded text-[10px] font-semibold ${exch.badgeClass}`;
+
+      const srcEl = document.getElementById('chartDataSourceBadge');
+      if (data.isDemo) {
+        srcEl.textContent = 'Demo Historical Series';
+        srcEl.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-[#fef6ec] text-[#9a4d0e] border border-[#f4d6b0]';
+      } else {
+        srcEl.textContent = `● Live Historical (${data.stats.count} pts)`;
+        srcEl.className = 'px-2 py-0.5 rounded text-[10px] font-semibold bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]';
+      }
+
+      document.getElementById('chartStockPrice').textContent = `${currSym}${data.stats.close.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const retEl = document.getElementById('chartStockReturn');
+      retEl.textContent = `${sign}${currSym}${Math.abs(data.stats.change).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${data.stats.pct.toFixed(2)}%)`;
+      retEl.className = `text-xs sm:text-sm font-semibold font-mono-num ${up ? 'text-[#0d7a4b]' : 'text-[#c22d2d]'}`;
+      document.getElementById('chartPeriodLabel').textContent = rangeLabels[data.range] || data.range.toUpperCase();
+
+      document.getElementById('chartStatOpen').textContent = `${currSym}${data.stats.open.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('chartStatHigh').textContent = `${currSym}${data.stats.high.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('chartStatLow').textContent = `${currSym}${data.stats.low.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const dStart = new Date(data.stats.startTs).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+      const dEnd = new Date(data.stats.endTs).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+      document.getElementById('chartStatSpan').textContent = dStart === dEnd
+        ? new Date(data.stats.endTs).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+        : `${dStart} – ${dEnd}`;
+
+      document.querySelectorAll('#chartTimeframeBar .tf-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tf === data.range);
+      });
+
+      const canvasEl = document.getElementById('stockHistoryChart');
+      if (!canvasEl || typeof Chart === 'undefined') return;
+      const ctx = canvasEl.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 300);
+      grad.addColorStop(0, fillTop);
+      grad.addColorStop(1, fillBottom);
+
+      const labels = data.points.map(pt => formatChartDateLabel(pt.t, data.range));
+      const prices = data.points.map(pt => pt.p);
+
+      if (stockHistoryChartInstance) {
+        stockHistoryChartInstance.destroy();
+      }
+
+      stockHistoryChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: data.symbol,
+            data: prices,
+            borderColor: lineColor,
+            backgroundColor: grad,
+            fill: true,
+            borderWidth: 2,
+            tension: 0.15,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointHoverBackgroundColor: lineColor,
+            pointHoverBorderColor: '#ffffff',
+            pointHoverBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#e5e7eb',
+              bodyColor: '#ffffff',
+              padding: 10,
+              cornerRadius: 6,
+              displayColors: false,
+              callbacks: {
+                label: (ctxItem) => `${currSym}${Number(ctxItem.parsed.y).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: {
+                color: '#64748b',
+                font: { size: 10, family: 'IBM Plex Mono' },
+                maxTicksLimit: 8,
+                maxRotation: 0
+              },
+              grid: { display: false }
+            },
+            y: {
+              position: 'right',
+              ticks: {
+                color: '#64748b',
+                font: { size: 10, family: 'IBM Plex Mono' },
+                callback: (val) => `${currSym}${Number(val).toLocaleString()}`
+              },
+              grid: { color: 'rgba(15, 23, 42, 0.06)' }
+            }
+          }
+        }
+      });
+    }
+
+    async function loadStockChart(symbol, range = null, shouldScroll = false) {
+      const sym = (symbol || globalMarketsState.selectedSymbol || 'RELIANCE.NS').toUpperCase();
+      const rng = (range || globalMarketsState.selectedRange || '1y').toLowerCase();
+      globalMarketsState.selectedSymbol = sym;
+      globalMarketsState.selectedRange = rng;
+
+      renderEquitiesTable();
+
+      if (shouldScroll) {
+        const panel = document.getElementById('stockChartPanel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      const cacheKey = `${sym}_${rng}`;
+      if (globalMarketsState.historyCache[cacheKey]) {
+        renderStockHistoryChart(globalMarketsState.historyCache[cacheKey]);
+        return;
+      }
+
+      const canCallNetlify = window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent');
+      const inst = findAnyMarketInstrument(sym);
+
+      if (!canCallNetlify) {
+        const demo = generateDemoHistory(inst, rng);
+        globalMarketsState.historyCache[cacheKey] = demo;
+        renderStockHistoryChart(demo);
+        return;
+      }
+
+      const overlay = document.getElementById('chartLoadingOverlay');
+      if (overlay) overlay.classList.remove('hidden');
+
+      try {
+        const res = await fetch(`/.netlify/functions/quotes?history=${encodeURIComponent(sym)}&range=${encodeURIComponent(rng)}`);
+        if (!res.ok) throw new Error('History fetch failed');
+        const data = await res.json();
+        if (!data || !Array.isArray(data.points) || data.points.length === 0) throw new Error('Empty series');
+        data.isDemo = false;
+        globalMarketsState.historyCache[cacheKey] = data;
+        renderStockHistoryChart(data);
+      } catch (err) {
+        const demo = generateDemoHistory(inst, rng);
+        renderStockHistoryChart(demo);
+      } finally {
+        if (overlay) overlay.classList.add('hidden');
+      }
+    }
+
+    function routeEquityToExecution(symbol) {
+      const st = findAnyMarketInstrument(symbol);
+      if (!st) return;
+      const exch = getExchangeInfo(st.symbol);
+      if (!state.instruments.some(i => i.symbol === st.symbol)) {
+        state.instruments.unshift({
+          symbol: st.symbol,
+          asset: 'Equities',
+          bid: Number((st.price * 0.9998).toFixed(2)),
+          ask: Number((st.price * 1.0002).toFixed(2)),
+          decimals: 2,
+          depth: exch.code === 'US' ? '$320M' : '₹250Cr',
+          venues: exch.code === 'BSE' ? 'BSE Lit + Block' : exch.code === 'NSE' ? 'NSE Lit + Dark' : 'NYSE/NASDAQ Sweep',
+          dailyVol: 0.012
+        });
+        populateInstrumentSelect();
+      }
+      state.selectedInstrument = st.symbol;
+      document.getElementById('orderInstrument').value = st.symbol;
+      renderMarketTable();
+      updateOrderEstimate();
+      switchTab('trading');
+      showToast('Loaded in Router', `${st.symbol} (${st.name}) ready for execution.`, 'cyan');
+    }
 
     function updateMarketClocks() {
       const now = new Date();
@@ -1653,8 +2049,8 @@
         const indEl = document.getElementById('indiaMarketStatus');
         indEl.textContent = istOpen ? '● NSE/BSE OPEN' : '○ MARKET CLOSED';
         indEl.className = istOpen
-          ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
-          : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+          ? 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]'
+          : 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#f1f3f6] text-[#64748b] border border-[#e2e4e9]';
 
         const estParts = new Intl.DateTimeFormat('en-US', {
           timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false
@@ -1668,8 +2064,8 @@
         const usEl = document.getElementById('usMarketStatus');
         usEl.textContent = estOpen ? '● NYSE/NASDAQ OPEN' : '○ MARKET CLOSED';
         usEl.className = estOpen
-          ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
-          : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+          ? 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]'
+          : 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#f1f3f6] text-[#64748b] border border-[#e2e4e9]';
       } catch (e) {}
     }
 
@@ -1678,16 +2074,26 @@
         const el = document.getElementById(targetId);
         el.innerHTML = list.map(idx => {
           const up = idx.change >= 0;
-          const cls = up ? 'text-emerald-400' : 'text-rose-400';
+          const cls = up ? 'text-[#0d7a4b]' : 'text-[#c22d2d]';
           const sign = up ? '+' : '';
+          const active = globalMarketsState.selectedSymbol === idx.symbol;
           return `
-            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div class="text-[11px] text-slate-400 font-semibold">${idx.name}</div>
-              <div class="text-base sm:text-lg font-bold text-white font-mono-num mt-0.5">${idx.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            <button data-index-chart="${idx.symbol}" class="text-left p-3 rounded-lg bg-[#f8f9fb] border ${active ? 'border-[#1b365d] ring-1 ring-[#1b365d]/20' : 'border-[#e2e4e9] hover:border-[#b8c4d4]'} transition w-full">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] text-[#4b5563] font-semibold">${idx.name}</span>
+                <span class="text-[10px] text-[#1b365d] font-medium">Chart</span>
+              </div>
+              <div class="text-base sm:text-lg font-bold text-[#111827] font-mono-num mt-0.5">${idx.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
               <div class="text-[11px] font-mono-num font-semibold ${cls} mt-0.5">${sign}${idx.change.toFixed(2)} (${sign}${idx.pct.toFixed(2)}%)</div>
-            </div>
+            </button>
           `;
         }).join('');
+        el.querySelectorAll('[data-index-chart]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            loadStockChart(btn.dataset.indexChart, globalMarketsState.selectedRange, true);
+            renderIndices();
+          });
+        });
       };
       renderBox(globalMarketsState.indices.india, 'indiaIndicesGrid');
       renderBox(globalMarketsState.indices.us, 'usIndicesGrid');
@@ -1697,13 +2103,14 @@
       const tbody = document.getElementById('equitiesTableBody');
       const q = globalMarketsState.search.trim().toLowerCase();
       const rows = globalMarketsState.stocks.filter(st => {
-        const matchMkt = globalMarketsState.filter === 'ALL' || st.market === globalMarketsState.filter;
+        const exch = getExchangeInfo(st.symbol).code;
+        const matchMkt = globalMarketsState.filter === 'ALL' || exch === globalMarketsState.filter;
         const matchQ = !q || st.symbol.toLowerCase().includes(q) || st.name.toLowerCase().includes(q);
         return matchMkt && matchQ;
       });
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500 font-sans">No match in watchlist. Click <strong>+ Lookup Ticker</strong> to fetch any NSE (.NS) or US symbol.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-[#64748b] font-sans">No match in watchlist. Click <strong>Search Live</strong> to fetch any NSE India, BSE India, or US stock.</td></tr>`;
         return;
       }
 
@@ -1711,49 +2118,51 @@
       rows.forEach(st => {
         const up = st.change >= 0;
         const sign = up ? '+' : '';
-        const color = up ? 'text-emerald-400' : 'text-rose-400';
-        const pill = up ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        const color = up ? 'text-[#0d7a4b]' : 'text-[#c22d2d]';
+        const pill = up ? 'bg-[#eaf7f0] text-[#0d7a4b] border-[#bbe5ce]' : 'bg-[#fdf0f0] text-[#c22d2d] border-[#f2c6c6]';
+        const exch = getExchangeInfo(st.symbol);
+        const isSelected = globalMarketsState.selectedSymbol.toUpperCase() === st.symbol.toUpperCase();
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/55 transition';
+        tr.className = `${isSelected ? 'bg-[#eef3f9]/80' : 'hover:bg-[#f8f9fb]'} transition cursor-pointer`;
         tr.innerHTML = `
-          <td class="py-2.5 px-2 font-bold text-white">${st.symbol}</td>
-          <td class="py-2.5 px-2 font-sans text-slate-300">${st.name}</td>
-          <td class="py-2.5 px-2 font-sans"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${st.market === 'IN' ? 'bg-amber-500/15 text-amber-300' : 'bg-cyan-500/15 text-cyan-300'}">${st.market === 'IN' ? 'NSE India' : 'US Market'}</span></td>
-          <td class="py-2.5 px-2 text-right text-white font-semibold">${st.currency}${st.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-          <td class="py-2.5 px-2 text-right ${color}">${sign}${st.change.toFixed(2)}</td>
-          <td class="py-2.5 px-2 text-right"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${pill}">${sign}${st.pct.toFixed(2)}%</span></td>
-          <td class="py-2.5 px-2 text-right font-sans">
-            <button data-trade-eq="${st.symbol}" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 text-[11px] font-medium transition">Trade →</button>
+          <td class="py-2.5 px-2.5 font-bold text-[#111827]">${st.symbol}</td>
+          <td class="py-2.5 px-2.5 font-sans text-[#374151]">${st.name}</td>
+          <td class="py-2.5 px-2.5 font-sans"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${exch.badgeClass}">${exch.label}</span></td>
+          <td class="py-2.5 px-2.5 text-right text-[#111827] font-semibold">${st.currency}${st.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+          <td class="py-2.5 px-2.5 text-right ${color}">${sign}${st.change.toFixed(2)}</td>
+          <td class="py-2.5 px-2.5 text-right"><span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${pill}">${sign}${st.pct.toFixed(2)}%</span></td>
+          <td class="py-2.5 px-2.5 text-right font-sans whitespace-nowrap">
+            <button data-chart-eq="${st.symbol}" class="px-2 py-1 rounded-md ${isSelected ? 'bg-[#1b365d] text-white border-[#1b365d]' : 'bg-white hover:bg-[#eef3f9] text-[#1b365d] border-[#c5d5e8]'} border text-[11px] font-semibold mr-1 transition">Chart</button>
+            <button data-trade-eq="${st.symbol}" class="px-2 py-1 rounded-md bg-[#f8f9fb] hover:bg-[#e8edf5] text-[#374151] border border-[#d5d9e2] text-[11px] font-medium transition">Trade →</button>
           </td>
         `;
+        tr.addEventListener('click', (e) => {
+          if (e.target.closest('[data-trade-eq]')) return;
+          loadStockChart(st.symbol, globalMarketsState.selectedRange, true);
+        });
         tbody.appendChild(tr);
       });
 
       tbody.querySelectorAll('[data-trade-eq]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const st = globalMarketsState.stocks.find(x => x.symbol === btn.dataset.tradeEq);
-          if (!st) return;
-          if (!state.instruments.some(i => i.symbol === st.symbol)) {
-            state.instruments.unshift({
-              symbol: st.symbol,
-              asset: 'Equities',
-              bid: Number((st.price * 0.9998).toFixed(2)),
-              ask: Number((st.price * 1.0002).toFixed(2)),
-              decimals: 2,
-              depth: st.market === 'IN' ? '₹250Cr' : '$320M',
-              venues: st.market === 'IN' ? 'NSE Lit + Dark' : 'NYSE/NASDAQ Sweep',
-              dailyVol: 0.012
-            });
-            populateInstrumentSelect();
-          }
-          state.selectedInstrument = st.symbol;
-          document.getElementById('orderInstrument').value = st.symbol;
-          renderMarketTable();
-          updateOrderEstimate();
-          switchTab('trading');
-          showToast('Loaded in Router', `${st.symbol} (${st.name}) ready for execution.`, 'cyan');
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          routeEquityToExecution(btn.dataset.tradeEq);
         });
       });
+    }
+
+    function markLiveConnectedUI() {
+      globalMarketsState.liveConnected = true;
+      const badge = document.getElementById('marketFeedModeBadge');
+      if (badge) {
+        badge.textContent = '● Live Public Feed (Delayed)';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce]';
+      }
+      const hdr = document.getElementById('headerFeedBadge');
+      if (hdr) {
+        hdr.textContent = 'Live Market Feed';
+        hdr.className = 'hidden xl:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#eaf7f0] text-[#0d7a4b] border border-[#bbe5ce] shrink-0';
+      }
     }
 
     async function syncLiveQuotes(customSymbols = null) {
@@ -1764,7 +2173,7 @@
       ];
       if (!canCallNetlify) {
         if (!customSymbols) {
-          showToast('Demo Feed Active', 'Deploy the included Netlify folder to fetch real live NSE & US quotes.', 'amber');
+          showToast('Demo Feed Active', 'Deploy the included Netlify folder to fetch real live NSE, BSE & US quotes.', 'amber');
         }
         return false;
       }
@@ -1790,12 +2199,12 @@
             foundStock.pct = q.pct;
             if (q.name) foundStock.name = q.name;
           } else {
-            const isIn = q.symbol.endsWith('.NS') || q.symbol.endsWith('.BO');
+            const exch = getExchangeInfo(q.symbol);
             globalMarketsState.stocks.unshift({
               symbol: q.symbol.toUpperCase(),
               name: q.name || q.symbol.toUpperCase(),
-              market: isIn ? 'IN' : 'US',
-              currency: isIn ? '₹' : '$',
+              market: exch.code,
+              currency: exch.code === 'US' ? '$' : '₹',
               price: q.price,
               change: q.change,
               pct: q.pct
@@ -1803,13 +2212,10 @@
           }
         });
 
-        globalMarketsState.liveConnected = true;
-        const badge = document.getElementById('marketFeedModeBadge');
-        badge.textContent = '● Live Public Feed (Delayed)';
-        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+        markLiveConnectedUI();
         renderIndices();
         renderEquitiesTable();
-        showToast('Live Quotes Synced', `Updated ${data.quotes.length} India & US market quotes.`, 'emerald');
+        showToast('Live Quotes Synced', `Updated ${data.quotes.length} India (NSE/BSE) & US quotes.`, 'emerald');
         return true;
       } catch (err) {
         if (!customSymbols) {
@@ -1846,9 +2252,8 @@
           return;
         }
 
-        let addedCount = 0;
         data.quotes.forEach(q => {
-          const isIn = q.symbol.endsWith('.NS') || q.symbol.endsWith('.BO') || q.currency === 'INR';
+          const exch = getExchangeInfo(q.symbol);
           const existing = globalMarketsState.stocks.find(st => st.symbol.toUpperCase() === q.symbol.toUpperCase());
           if (existing) {
             existing.price = q.price;
@@ -1859,30 +2264,29 @@
             globalMarketsState.stocks.unshift({
               symbol: q.symbol.toUpperCase(),
               name: q.name || q.symbol.toUpperCase(),
-              market: isIn ? 'IN' : 'US',
-              currency: isIn ? '₹' : '$',
+              market: exch.code,
+              currency: (exch.code === 'US' && q.currency !== 'INR') ? '$' : '₹',
               price: q.price,
               change: q.change,
               pct: q.pct
             });
-            addedCount++;
           }
         });
 
-        globalMarketsState.liveConnected = true;
-        const badge = document.getElementById('marketFeedModeBadge');
-        badge.textContent = '● Live Public Feed (Delayed)';
-        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+        markLiveConnectedUI();
 
-        // Keep filter showing matched results cleanly
         globalMarketsState.filter = 'ALL';
         document.querySelectorAll('.mfilter-btn').forEach(b => {
           const active = b.dataset.mfilter === 'ALL';
           b.className = active
-            ? 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-            : 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white';
+            ? 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1b365d] text-white border border-[#1b365d]'
+            : 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f8f9fb] text-[#374151] border border-[#d5d9e2] hover:text-[#111827]';
         });
         renderEquitiesTable();
+        // Automatically load the top matched stock into the 20Y chart
+        if (data.quotes[0] && data.quotes[0].symbol) {
+          loadStockChart(data.quotes[0].symbol, globalMarketsState.selectedRange, false);
+        }
         showToast('Live Search Complete', `Loaded ${data.quotes.length} live quote${data.quotes.length > 1 ? 's' : ''} for "${raw}".`, 'emerald');
       } catch (err) {
         showToast('Search Unavailable', 'Make sure the updated netlify/functions/quotes.js is committed on GitHub.', 'amber');
@@ -1966,14 +2370,14 @@
       });
       document.getElementById('sideBuyBtn').addEventListener('click', () => {
         state.orderSide = 'BUY';
-        document.getElementById('sideBuyBtn').className = 'py-2 rounded-lg text-sm font-bold bg-emerald-500 text-slate-950 transition';
-        document.getElementById('sideSellBtn').className = 'py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition';
+        document.getElementById('sideBuyBtn').className = 'py-2 rounded-lg text-sm font-bold bg-[#0d7a4b] text-white transition';
+        document.getElementById('sideSellBtn').className = 'py-2 rounded-lg text-sm font-bold text-[#64748b] hover:text-[#111827] transition';
         updateOrderEstimate();
       });
       document.getElementById('sideSellBtn').addEventListener('click', () => {
         state.orderSide = 'SELL';
-        document.getElementById('sideSellBtn').className = 'py-2 rounded-lg text-sm font-bold bg-rose-500 text-white transition';
-        document.getElementById('sideBuyBtn').className = 'py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition';
+        document.getElementById('sideSellBtn').className = 'py-2 rounded-lg text-sm font-bold bg-[#c22d2d] text-white transition';
+        document.getElementById('sideBuyBtn').className = 'py-2 rounded-lg text-sm font-bold text-[#64748b] hover:text-[#111827] transition';
         updateOrderEstimate();
       });
       document.getElementById('executeOrderBtn').addEventListener('click', executeOrder);
@@ -2013,11 +2417,19 @@
           document.querySelectorAll('.mfilter-btn').forEach(b => {
             const active = b.dataset.mfilter === globalMarketsState.filter;
             b.className = active
-              ? 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-              : 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white';
+              ? 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1b365d] text-white border border-[#1b365d]'
+              : 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f8f9fb] text-[#374151] border border-[#d5d9e2] hover:text-[#111827]';
           });
           renderEquitiesTable();
         });
+      });
+      document.querySelectorAll('#chartTimeframeBar .tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          loadStockChart(globalMarketsState.selectedSymbol, btn.dataset.tf, false);
+        });
+      });
+      document.getElementById('chartTradeBtn').addEventListener('click', () => {
+        routeEquityToExecution(globalMarketsState.selectedSymbol);
       });
       document.getElementById('stockSearchInput').addEventListener('input', (e) => {
         globalMarketsState.search = e.target.value;
@@ -2050,6 +2462,7 @@
       updateMarketClocks();
       renderIndices();
       renderEquitiesTable();
+      loadStockChart('RELIANCE.NS', '1y', false);
       syncLiveQuotes();
       renderBeat();
       renderMarketTable();

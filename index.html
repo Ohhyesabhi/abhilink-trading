@@ -631,8 +631,8 @@
         </div>
 
         <!-- Interactive Native SVG Graph (Zero External CDN Dependency) -->
-        <div id="stockChartSvgWrap" class="relative h-[260px] sm:h-[330px] w-full rounded-xl bg-[#fcfbf8] dark:bg-[#0e1626] border border-[#efeae0] dark:border-[#1e2d44] p-2 sm:p-4 select-none">
-          <svg id="stockHistorySvg" class="w-full h-full overflow-visible" viewBox="0 0 800 300" preserveAspectRatio="none"></svg>
+        <div id="stockChartSvgWrap" style="min-height:260px;height:300px;width:100%;" class="relative w-full rounded-xl bg-[#fcfbf8] dark:bg-[#0e1626] border border-[#efeae0] dark:border-[#1e2d44] p-2 sm:p-4 select-none">
+          <svg id="stockHistorySvg" width="100%" height="100%" style="display:block;width:100%;height:100%;" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet"></svg>
           <div id="chartHoverTooltip" class="hidden pointer-events-none absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-[#152c4e] dark:bg-[#f7f5f0] text-white dark:text-[#0b1220] text-xs font-mono-num shadow-md"></div>
           <div id="chartLoadingOverlay" class="hidden absolute inset-0 bg-white/75 dark:bg-[#121c2d]/80 backdrop-blur-[1px] flex items-center justify-center rounded-xl text-xs font-semibold text-[#152c4e] dark:text-[#d4b06a]">
             Loading historical series...
@@ -794,54 +794,32 @@
             <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9a7228] dark:text-[#d4b06a]">Contact &amp; Creator</span>
             <h2 class="serif-title text-2xl sm:text-3xl font-bold text-[#141923] dark:text-white">Built by Abhishek Khatri</h2>
             <p class="text-sm text-[#475061] dark:text-slate-300 max-w-2xl">
-              Explore my independent equity research, valuation models, and source code—or connect directly below.
+              Explore my independent equity research and valuation models, or connect on LinkedIn.
             </p>
           </div>
           <span class="text-xs font-medium text-[#6c7484] dark:text-slate-400">Bengaluru, India</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer"
-             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#152c4e] dark:bg-[#d4b06a] text-white dark:text-[#0b1220] flex items-center justify-center shrink-0">
-              <i data-lucide="book-open" class="w-4 h-4"></i>
+             class="group p-5 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-[#152c4e] dark:bg-[#d4b06a] text-white dark:text-[#0b1220] flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
               <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">Research Portfolio</div>
-              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">DCF, Comps &amp; VaR Desk</div>
+              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">abhishek-khatri-research-desk.netlify.app</div>
             </div>
           </a>
 
           <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer"
-             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
+             class="group p-5 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
               <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">LinkedIn</div>
               <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">Abhishek Khatri</div>
-            </div>
-          </a>
-
-          <a href="https://github.com/Ohhyesabhi/abhilink-trading" target="_blank" rel="noopener noreferrer"
-             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#141923] dark:bg-[#223149] text-white flex items-center justify-center shrink-0">
-              <i data-lucide="github" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">GitHub</div>
-              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">Ohhyesabhi / abhilink</div>
-            </div>
-          </a>
-
-          <a href="mailto:abhishekkhatri4861@outlook.com"
-             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#0d7a4b] text-white flex items-center justify-center shrink-0">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">Email</div>
-              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">abhishekkhatri4861@outlook.com</div>
             </div>
           </a>
         </div>
@@ -1348,13 +1326,20 @@
       const tip = document.getElementById('chartHoverTooltip');
       if (!svg || !data.points || !data.points.length) return;
 
-      const pts = data.points;
+      const rawPts = Array.isArray(data.points) ? data.points : [];
+      const pts = rawPts
+        .map(p => ({
+          t: p.t ?? p.time ?? p.date,
+          close: Number(p.p ?? p.close ?? p.c ?? p.price ?? p.value)
+        }))
+        .filter(p => Number.isFinite(p.close) && p.close > 0);
+      if (!pts.length) return;
       const W = 800, H = 300;
       const padL = 12, padR = 82, padT = 18, padB = 34;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
-      const vals = pts.map(p => Number(p.close));
+      const vals = pts.map(p => p.close);
       let minV = Math.min(...vals), maxV = Math.max(...vals);
       if (maxV === minV) { maxV += 1; minV -= 1; }
       const rangeV = maxV - minV;
@@ -1596,7 +1581,7 @@
     });
 
     // ---------- BOOT ----------
-    if (window.lucide) if (window.lucide) lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
     updateProgressUI();
     updateVaR(1000000);
     updateMarketClocks();

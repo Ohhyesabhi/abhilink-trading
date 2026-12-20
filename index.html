@@ -172,6 +172,34 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .panel-fade { animation: panelFade 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Quiet Hover/Tap "What & Why" Micro-Popover */
+    #infoPopover {
+      position: fixed; z-index: 70; max-width: 270px; pointer-events: none;
+      background: var(--ink); color: var(--bg);
+      padding: 10px 13px; border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      font-size: 12px; line-height: 1.45;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    #infoPopover.show { opacity: 1; transform: translateY(0); }
+
+    /* Quiet Scroll-Follow Section Guide Pill */
+    #scrollGuidePill {
+      position: fixed; bottom: 16px; right: 16px; z-index: 45; max-width: 310px;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--rule); border-radius: 999px;
+      padding: 8px 14px; font-size: 11.5px; line-height: 1.3;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      display: flex; align-items: center; gap: 8px;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    @media (max-width: 640px) {
+      #scrollGuidePill { left: 12px; right: 12px; bottom: 12px; max-width: none; border-radius: 14px; }
+    }
+    [data-tip] { cursor: help; }
+    button[data-tip] { cursor: pointer; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#13294b] selection:text-white dark:selection:bg-[#d8b878] dark:selection:text-[#0b111c]">
@@ -332,16 +360,16 @@
 
             <!-- Period Stats Strip -->
             <div class="grid grid-cols-3 gap-4 pt-4 hairline-t text-xs">
-              <div>
-                <div class="text-[#525b6a] dark:text-slate-400">Period Open</div>
+              <div data-tip-title="Period Open" data-tip="The starting price at the beginning of your selected timeframe. Helps you see total progress from start to now.">
+                <div class="text-[#525b6a] dark:text-slate-400 underline decoration-dotted underline-offset-4">Period Open</div>
                 <div id="chartStatOpen" class="font-num font-semibold text-sm mt-0.5">—</div>
               </div>
-              <div>
-                <div class="text-[#525b6a] dark:text-slate-400">Period High</div>
+              <div data-tip-title="Period High" data-tip="The highest price reached in this timeframe. Shows peak optimism and where rallies stalled.">
+                <div class="text-[#525b6a] dark:text-slate-400 underline decoration-dotted underline-offset-4">Period High</div>
                 <div id="chartStatHigh" class="font-num font-semibold text-sm mt-0.5">—</div>
               </div>
-              <div>
-                <div class="text-[#525b6a] dark:text-slate-400">Period Low</div>
+              <div data-tip-title="Period Low" data-tip="The lowest price hit in this timeframe. Shows real downside pain investors had to sit through.">
+                <div class="text-[#525b6a] dark:text-slate-400 underline decoration-dotted underline-offset-4">Period Low</div>
                 <div id="chartStatLow" class="font-num font-semibold text-sm mt-0.5">—</div>
               </div>
             </div>
@@ -355,13 +383,13 @@
                 <button id="clearShockBtn" type="button" class="hidden text-xs underline text-[#525b6a] dark:text-slate-400">Reset</button>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" data-shock="oil" class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
+                <button type="button" data-shock="oil" data-tip-title="Crude Oil +10% Shock" data-tip="Simulates an oil spike. Raises inflation and input costs for India (tyres, paints, airlines) while helping energy producers." class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
                   Crude Oil +10%
                 </button>
-                <button type="button" data-shock="rates" class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
+                <button type="button" data-shock="rates" data-tip-title="US Fed +25 bps Hike" data-tip="Simulates higher US interest rates. Makes global borrowing costlier and pulls foreign money out of growth stocks." class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
                   US Fed +25 bps
                 </button>
-                <button type="button" data-shock="crash" class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
+                <button type="button" data-shock="crash" data-tip-title="Global Risk-Off Day" data-tip="Simulates a sudden market panic where funds sell liquid stocks together to raise cash." class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
                   Global Risk-Off Day
                 </button>
               </div>
@@ -467,15 +495,15 @@
             </div>
 
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-vol="0.010" class="vol-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Calm (1.0%)</button>
-              <button type="button" data-vol="0.015" class="vol-btn tap-pill active px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Normal (1.5%)</button>
-              <button type="button" data-vol="0.025" class="vol-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Volatile (2.5%)</button>
-              <button type="button" data-vol="0.040" class="vol-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Crisis (4.0%)</button>
+              <button type="button" data-vol="0.010" data-tip-title="Calm Market (1.0%/day)" data-tip="Quiet, steady market days—typical of large defensive blue-chips in normal conditions." class="vol-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Calm (1.0%)</button>
+              <button type="button" data-vol="0.015" data-tip-title="Normal Market (1.5%/day)" data-tip="Standard everyday swings for major Indian and US index stocks." class="vol-btn tap-pill active px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Normal (1.5%)</button>
+              <button type="button" data-vol="0.025" data-tip-title="Volatile Market (2.5%/day)" data-tip="Earnings weeks, election results, or high-beta tech stocks with sharper daily moves." class="vol-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Volatile (2.5%)</button>
+              <button type="button" data-vol="0.040" data-tip-title="Crisis Regime (4.0%/day)" data-tip="Stress events like 2008 or 2020 where bad-day losses jump 3–4× overnight." class="vol-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Crisis (4.0%)</button>
             </div>
 
             <div class="pt-5 hairline-t flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <div class="text-xs text-[#525b6a] dark:text-slate-400">Estimated 1-Day Bad-Day Risk (95% VaR)</div>
+                <div data-tip-title="95% 1-Day Value at Risk" data-tip="Your expected worst 1-day loss on 19 out of 20 normal days. Used by desks to cap position size before buying." class="text-xs text-[#525b6a] dark:text-slate-400 underline decoration-dotted underline-offset-4 inline-block">Estimated 1-Day Bad-Day Risk (95% VaR)</div>
                 <div id="varLossDisplay" class="font-num text-3xl sm:text-4xl font-semibold text-[#b42318] dark:text-red-400 mt-1">₹24,675</div>
               </div>
               <p id="varPlainEnglish" class="text-xs text-[#525b6a] dark:text-slate-400 sm:max-w-xs sm:text-right leading-relaxed"></p>
@@ -540,10 +568,10 @@
                   <th class="py-3 pr-3 font-medium">Trade</th>
                   <th class="py-3 px-2 font-medium">Symbol</th>
                   <th class="py-3 px-2 font-medium">Side</th>
-                  <th class="py-3 px-2 font-medium">Desk Qty</th>
-                  <th class="py-3 px-2 font-medium">Clearing Qty</th>
-                  <th class="py-3 px-2 font-medium">Amount</th>
-                  <th class="py-3 px-2 font-medium">Clearing Check</th>
+                  <th data-tip-title="Desk Quantity" data-tip="The number of shares your trading desk believes it bought or sold." class="py-3 px-2 font-medium underline decoration-dotted underline-offset-4">Desk Qty</th>
+                  <th data-tip-title="Clearing Quantity" data-tip="The number of shares confirmed by the exchange clearing house (NSE/BSE or DTCC). Must match Desk Qty before T+1." class="py-3 px-2 font-medium underline decoration-dotted underline-offset-4">Clearing Qty</th>
+                  <th data-tip-title="Trade Amount" data-tip="Total trade value (Desk Qty × Unit Price) showing the real capital at stake." class="py-3 px-2 font-medium underline decoration-dotted underline-offset-4">Amount</th>
+                  <th data-tip-title="T+1 Clearing Check" data-tip="Flags any mismatch between your desk and the clearing house—plus the exact money exposure until fixed." class="py-3 px-2 font-medium underline decoration-dotted underline-offset-4">Clearing Check</th>
                   <th class="py-3 pl-2 text-right font-medium">Status</th>
                 </tr>
               </thead>
@@ -692,10 +720,10 @@
       selectedRange: '1y',
       historyCache: {},
       indices: [
-        { symbol: '^NSEI', name: 'NIFTY 50', region: 'India', price: 25728.55, change: 61.85, pct: 0.24, currency: '' },
-        { symbol: '^BSESN', name: 'SENSEX', region: 'India', price: 83654.40, change: 117.10, pct: 0.14, currency: '' },
-        { symbol: '^GSPC', name: 'S&P 500', region: 'US', price: 7301.33, change: 105.12, pct: 1.46, currency: '' },
-        { symbol: '^IXIC', name: 'NASDAQ', region: 'US', price: 24888.18, change: 468.90, pct: 1.92, currency: '' }
+        { symbol: '^NSEI', name: 'NIFTY 50', region: 'India', price: 25728.55, change: 61.85, pct: 0.24, currency: '', tip: 'India’s top 50 NSE companies. Tap to load its chart—shows the overall mood of Indian equities.' },
+        { symbol: '^BSESN', name: 'SENSEX', region: 'India', price: 83654.40, change: 117.10, pct: 0.14, currency: '', tip: '30 flagship BSE companies. India’s oldest benchmark for large-cap market health.' },
+        { symbol: '^GSPC', name: 'S&P 500', region: 'US', price: 7301.33, change: 105.12, pct: 1.46, currency: '', tip: '500 largest US companies. Global risk barometer—moves here ripple into India at 9:15 AM IST.' },
+        { symbol: '^IXIC', name: 'NASDAQ', region: 'US', price: 24888.18, change: 468.90, pct: 1.92, currency: '', tip: 'US tech-heavy index. Directly impacts Indian IT stocks (TCS, Infosys) and global growth sentiment.' }
       ],
       stocks: [
         { symbol: 'MRF.NS', name: 'MRF Limited', region: 'INDIA', exchange: 'NSE', price: 131825.00, change: 1135.00, pct: 0.87, currency: '₹' },
@@ -740,7 +768,7 @@
         const up = idx.pct >= 0;
         const sign = up ? '+' : '';
         return `
-          <button type="button" onclick="loadStockChart('${idx.symbol}', marketState.selectedRange)" class="tap-pill text-left group">
+          <button type="button" onclick="loadStockChart('${idx.symbol}', marketState.selectedRange)" data-tip-title="${idx.name} (${idx.region})" data-tip="${idx.tip}" class="tap-pill text-left group">
             <div class="text-[11px] uppercase tracking-wider text-[#525b6a] dark:text-slate-400 group-hover:text-[#111827] dark:group-hover:text-white transition">${idx.name} · ${idx.region}</div>
             <div class="font-num text-lg sm:text-xl font-semibold mt-1">${idx.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div class="font-num text-xs font-medium ${up ? 'text-[#0f764a] dark:text-emerald-400' : 'text-[#b42318] dark:text-red-400'}">${sign}${idx.pct.toFixed(2)}%</div>
@@ -1459,6 +1487,91 @@
     renderRecon();
     loadStockChart('MRF.NS', '1y');
     fetchLiveQuotes();
+  </script>
+
+  <!-- Floating "What & Why" Micro-Popover -->
+  <div id="infoPopover" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Quiet Scroll-Follow Section Guide Pill -->
+  <div id="scrollGuidePill">
+    <span class="w-2 h-2 rounded-full bg-[#8c6723] dark:bg-[#d8b878] shrink-0"></span>
+    <span id="scrollGuideText" class="flex-1"><strong>AbhiLINK:</strong> Hover or tap any index, metric, or header for a quick plain-English explanation.</span>
+    <button type="button" onclick="document.getElementById('scrollGuidePill').style.display='none'" aria-label="Hide guide" class="opacity-60 hover:opacity-100 text-xs px-1">×</button>
+  </div>
+
+  <script>
+    // ---------- UNIVERSAL HOVER / TAP "WHAT & WHY" POPOVER ----------
+    (function () {
+      const pop = document.getElementById('infoPopover');
+      let hideTimer = null;
+
+      function positionPop(target) {
+        const r = target.getBoundingClientRect();
+        const pw = pop.offsetWidth || 260;
+        const ph = pop.offsetHeight || 70;
+        let left = r.left + r.width / 2 - pw / 2;
+        left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
+        let top = r.top - ph - 10;
+        if (top < 12) top = r.bottom + 10;
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+      }
+
+      function showPop(el) {
+        clearTimeout(hideTimer);
+        const title = el.getAttribute('data-tip-title') || '';
+        const body = el.getAttribute('data-tip') || '';
+        if (!body) return;
+        pop.innerHTML = (title ? `<div style="font-weight:600;margin-bottom:2px;color:#d8b878">${title}</div>` : '') + `<div>${body}</div>`;
+        pop.classList.add('show');
+        positionPop(el);
+      }
+
+      function hidePop(delay = 80) {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => pop.classList.remove('show'), delay);
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        const el = e.target.closest('[data-tip]');
+        if (el) showPop(el);
+      });
+      document.addEventListener('mouseout', (e) => {
+        const el = e.target.closest('[data-tip]');
+        if (el) hidePop(80);
+      });
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-tip]');
+        if (el) {
+          showPop(el);
+          hidePop(3200);
+        } else {
+          hidePop(0);
+        }
+      });
+
+      // ---------- SCROLL-FOLLOW SECTION GUIDE ----------
+      const guideText = document.getElementById('scrollGuideText');
+      const sectionNotes = [
+        { id: 'top', html: '<strong>Overview:</strong> Tap any index (NIFTY, SENSEX, S&amp;P 500, NASDAQ) to see what it tracks and open its graph.' },
+        { id: 'markets', html: '<strong>Live Markets:</strong> Search any Indian or US stock, switch 1m–20Y, and test how macro shocks move it.' },
+        { id: 'playbook', html: '<strong>5-Step Guide:</strong> Tap steps 01–05 to learn how desks think from news speed to T+1 discipline.' },
+        { id: 'risk', html: '<strong>Risk &amp; T+1:</strong> Slide position size to feel bad-day VaR, then edit Desk vs. Clearing Qty to catch breaks.' },
+        { id: 'contact', html: '<strong>Creator:</strong> Built by Abhishek Khatri — explore the Research Portfolio or connect on LinkedIn.' }
+      ];
+      const guideObserver = new IntersectionObserver((entries) => {
+        entries.forEach(ent => {
+          if (ent.isIntersecting) {
+            const match = sectionNotes.find(s => s.id === ent.target.id);
+            if (match && guideText) guideText.innerHTML = match.html;
+          }
+        });
+      }, { rootMargin: '-35% 0px -45% 0px' });
+      sectionNotes.forEach(s => {
+        const node = document.getElementById(s.id);
+        if (node) guideObserver.observe(node);
+      });
+    })();
   </script>
 </body>
 </html>

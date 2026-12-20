@@ -659,8 +659,8 @@
             <button data-mfilter="US" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white">US Markets</button>
           </div>
           <div class="flex-1 flex gap-2">
-            <input id="stockSearchInput" type="text" placeholder="Filter watchlist or enter any ticker (e.g., WIPRO.NS, DLF.NS, NFLX)..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
-            <button id="addTickerBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white whitespace-nowrap transition">+ Lookup Ticker</button>
+            <input id="stockSearchInput" type="text" placeholder="Search any Indian or US company name or ticker (e.g., Zomato, Tata Motors, Tesla, DLF)..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            <button id="addTickerBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white whitespace-nowrap transition">Search Live</button>
           </div>
         </div>
 
@@ -1819,32 +1819,76 @@
       }
     }
 
-    async function lookupCustomTicker() {
+    let searchDebounceTimer = null;
+
+    async function searchLiveByNameOrTicker(queryOverride = null) {
       const input = document.getElementById('stockSearchInput');
-      const raw = input.value.trim().toUpperCase();
+      const raw = (queryOverride !== null ? queryOverride : input.value).trim();
       if (!raw) return;
-      const ok = await syncLiveQuotes([raw]);
-      if (!ok) {
-        if (!globalMarketsState.stocks.some(st => st.symbol === raw)) {
-          const isIn = raw.endsWith('.NS') || raw.endsWith('.BO');
-          globalMarketsState.stocks.unshift({
-            symbol: raw,
-            name: `${raw.replace(/\.(NS|BO)$/,'')} (Demo)`,
-            market: isIn ? 'IN' : 'US',
-            currency: isIn ? '₹' : '$',
-            price: isIn ? 1450.00 : 125.00,
-            change: isIn ? 12.50 : 1.45,
-            pct: isIn ? 0.87 : 1.17
-          });
-          globalMarketsState.search = '';
-          input.value = '';
-          renderEquitiesTable();
-          showToast('Ticker Added (Demo)', `Added ${raw}. Deploy with netlify/functions/quotes.js for real live prices.`, 'cyan');
+
+      const canCallNetlify = window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent');
+      if (!canCallNetlify) {
+        showToast('Demo Mode', 'Live company name search runs automatically on your Netlify site.', 'amber');
+        return;
+      }
+
+      const btn = document.getElementById('addTickerBtn');
+      const origText = btn.textContent;
+      btn.textContent = 'Searching...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`/.netlify/functions/quotes?q=${encodeURIComponent(raw)}`);
+        if (!res.ok) throw new Error('Search failed');
+        const data = await res.json();
+        if (!data || !Array.isArray(data.quotes) || data.quotes.length === 0) {
+          showToast('No Match Found', `No NSE/BSE or US equity found for "${raw}". Try another name or symbol.`, 'amber');
+          return;
         }
-      } else {
-        globalMarketsState.search = '';
-        input.value = '';
+
+        let addedCount = 0;
+        data.quotes.forEach(q => {
+          const isIn = q.symbol.endsWith('.NS') || q.symbol.endsWith('.BO') || q.currency === 'INR';
+          const existing = globalMarketsState.stocks.find(st => st.symbol.toUpperCase() === q.symbol.toUpperCase());
+          if (existing) {
+            existing.price = q.price;
+            existing.change = q.change;
+            existing.pct = q.pct;
+            if (q.name) existing.name = q.name;
+          } else {
+            globalMarketsState.stocks.unshift({
+              symbol: q.symbol.toUpperCase(),
+              name: q.name || q.symbol.toUpperCase(),
+              market: isIn ? 'IN' : 'US',
+              currency: isIn ? '₹' : '$',
+              price: q.price,
+              change: q.change,
+              pct: q.pct
+            });
+            addedCount++;
+          }
+        });
+
+        globalMarketsState.liveConnected = true;
+        const badge = document.getElementById('marketFeedModeBadge');
+        badge.textContent = '● Live Public Feed (Delayed)';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+
+        // Keep filter showing matched results cleanly
+        globalMarketsState.filter = 'ALL';
+        document.querySelectorAll('.mfilter-btn').forEach(b => {
+          const active = b.dataset.mfilter === 'ALL';
+          b.className = active
+            ? 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+            : 'mfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white';
+        });
         renderEquitiesTable();
+        showToast('Live Search Complete', `Loaded ${data.quotes.length} live quote${data.quotes.length > 1 ? 's' : ''} for "${raw}".`, 'emerald');
+      } catch (err) {
+        showToast('Search Unavailable', 'Make sure the updated netlify/functions/quotes.js is committed on GitHub.', 'amber');
+      } finally {
+        btn.textContent = origText;
+        btn.disabled = false;
       }
     }
 
@@ -1978,8 +2022,25 @@
       document.getElementById('stockSearchInput').addEventListener('input', (e) => {
         globalMarketsState.search = e.target.value;
         renderEquitiesTable();
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        const val = e.target.value.trim();
+        if (val.length >= 3) {
+          const hasLocal = globalMarketsState.stocks.some(st =>
+            st.symbol.toLowerCase().includes(val.toLowerCase()) ||
+            st.name.toLowerCase().includes(val.toLowerCase())
+          );
+          if (!hasLocal) {
+            searchDebounceTimer = setTimeout(() => searchLiveByNameOrTicker(val), 550);
+          }
+        }
       });
-      document.getElementById('addTickerBtn').addEventListener('click', lookupCustomTicker);
+      document.getElementById('stockSearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchLiveByNameOrTicker();
+        }
+      });
+      document.getElementById('addTickerBtn').addEventListener('click', () => searchLiveByNameOrTicker());
       document.getElementById('refreshLiveQuotesBtn').addEventListener('click', () => syncLiveQuotes());
 
       // Initial renders

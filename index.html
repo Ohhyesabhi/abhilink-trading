@@ -483,7 +483,7 @@
           </div>
         </div>
 
-        <!-- 4B. T+1 Settlement Discipline -->
+        <!-- 4B. T+1 Settlement Discipline (Fully Interactive) -->
         <div class="paper-panel rounded-2xl p-6 sm:p-8 space-y-6 reveal">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-1">
@@ -491,21 +491,54 @@
                 ◆ Practice Simulation · T+1 Settlement
               </p>
               <h3 class="font-editorial text-2xl sm:text-3xl font-medium">A trade isn’t finished when you click Buy.</h3>
+              <p class="text-xs text-[#525b6a] dark:text-slate-400">Add any stock, edit Desk Qty vs. Clearing Qty directly in the table, resolve breaks, and export your live audit CSV.</p>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5 shrink-0">
               <span id="reconStatusPill" class="font-num text-xs font-medium px-3 py-1 rounded-full bg-[#fef2f2] dark:bg-red-950/50 text-[#b42318] dark:text-red-300">1 Open Break</span>
-              <button id="exportReconCsvBtn" type="button" class="tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">Export CSV</button>
+              <button id="exportReconCsvBtn" type="button" class="tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">Export CSV</button>
             </div>
           </div>
+
+          <!-- Interactive Add Trade Form -->
+          <form id="addReconForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 p-4 rounded-xl bg-[#f6f3ec] dark:bg-[#172234] items-end">
+            <div class="col-span-2 sm:col-span-4">
+              <label for="reconSymInput" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Stock Symbol</label>
+              <input id="reconSymInput" type="text" value="MRF.NS" placeholder="e.g. KOTAKBANK.NS, AAPL"
+                class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none focus:border-[#13294b]" />
+            </div>
+            <div class="col-span-1 sm:col-span-2">
+              <label for="reconSideInput" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Side</label>
+              <select id="reconSideInput" class="w-full px-2.5 py-2 rounded-lg text-xs bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none">
+                <option value="Buy">Buy</option>
+                <option value="Sell">Sell</option>
+              </select>
+            </div>
+            <div class="col-span-1 sm:col-span-2">
+              <label for="reconDeskQty" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Desk Qty</label>
+              <input id="reconDeskQty" type="number" min="1" value="50"
+                class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none" />
+            </div>
+            <div class="col-span-1 sm:col-span-2">
+              <label for="reconClearQty" class="block text-[11px] font-medium text-[#525b6a] dark:text-slate-400 mb-1">Clearing Qty</label>
+              <input id="reconClearQty" type="number" min="0" value="45"
+                class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none" />
+            </div>
+            <div class="col-span-1 sm:col-span-2">
+              <button type="submit" class="tap-pill w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">+ Add Trade</button>
+            </div>
+          </form>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr class="hairline-b text-[11px] uppercase tracking-wider text-[#525b6a] dark:text-slate-400">
-                  <th class="py-3 pr-4 font-medium">Trade</th>
-                  <th class="py-3 px-3 font-medium">Symbol</th>
-                  <th class="py-3 px-3 font-medium">Clearing Check</th>
-                  <th class="py-3 pl-3 text-right font-medium">Status</th>
+                  <th class="py-3 pr-3 font-medium">Trade</th>
+                  <th class="py-3 px-2 font-medium">Symbol</th>
+                  <th class="py-3 px-2 font-medium">Side</th>
+                  <th class="py-3 px-2 font-medium">Desk Qty</th>
+                  <th class="py-3 px-2 font-medium">Clearing Qty</th>
+                  <th class="py-3 px-2 font-medium">Clearing Check</th>
+                  <th class="py-3 pl-2 text-right font-medium">Status</th>
                 </tr>
               </thead>
               <tbody id="reconTableBody" class="divide-y divide-[#efeae0] dark:divide-[#1c2940]"></tbody>
@@ -990,6 +1023,7 @@
       const sym = (symbol || marketState.selectedSymbol || 'MRF.NS').toUpperCase();
       const rng = (range || marketState.selectedRange || '1y').toLowerCase();
       marketState.selectedSymbol = sym;
+      const rSym = document.getElementById('reconSymInput'); if (rSym) rSym.value = sym;
       marketState.selectedRange = rng;
       renderWatchlist();
 
@@ -1263,41 +1297,115 @@
       updateVaR();
     }));
 
-    // ---------- T+1 RECONCILIATION ----------
+    // ---------- T+1 RECONCILIATION (EDITABLE & DYNAMIC) ----------
+    let reconSeq = 9045;
     const reconTrades = [
-      { id: 'TRD-9041', sym: 'MRF.NS · Buy 5', check: 'NSE Clearing Matched', status: 'Settled T+1', ok: true },
-      { id: 'TRD-9042', sym: 'TCS.NS · Buy 120', check: 'NSE Clearing Matched', status: 'Settled T+1', ok: true },
-      { id: 'TRD-9043', sym: 'HDFCBANK.NS · Buy 250', check: 'Clearing reports 240 (10 sh break)', status: 'Flagged', ok: false },
-      { id: 'TRD-9044', sym: 'AAPL · Sell 40', check: 'DTCC T+1 Matched', status: 'Settled T+1', ok: true }
+      { id: 'TRD-9041', sym: 'MRF.NS', side: 'Buy', deskQty: 5, clearQty: 5, resolved: false },
+      { id: 'TRD-9042', sym: 'TCS.NS', side: 'Buy', deskQty: 120, clearQty: 120, resolved: false },
+      { id: 'TRD-9043', sym: 'HDFCBANK.NS', side: 'Buy', deskQty: 250, clearQty: 240, resolved: false },
+      { id: 'TRD-9044', sym: 'AAPL', side: 'Sell', deskQty: 40, clearQty: 40, resolved: false }
     ];
+
+    function evalReconRow(t) {
+      const diff = Number(t.deskQty) - Number(t.clearQty);
+      const house = /\.(NS|BO)$/i.test(t.sym) ? 'NSE/BSE Clearing' : 'DTCC Clearing';
+      if (diff === 0) {
+        return {
+          ok: true,
+          diff: 0,
+          check: t.resolved ? `Amended & Matched (${house})` : `${house} Matched`,
+          status: t.resolved ? 'Resolved' : 'Settled T+1'
+        };
+      }
+      return {
+        ok: false,
+        diff,
+        check: `${house} reports ${t.clearQty} (${Math.abs(diff)} sh break)`,
+        status: 'Flagged'
+      };
+    }
+
     function renderRecon() {
-      const open = reconTrades.filter(t => !t.ok).length;
+      const evaluated = reconTrades.map(t => ({ ...t, ...evalReconRow(t) }));
+      const open = evaluated.filter(t => !t.ok).length;
       const pill = document.getElementById('reconStatusPill');
-      pill.textContent = open === 0 ? '100% Reconciled' : `${open} Open Break`;
+      pill.textContent = open === 0 ? '100% Reconciled' : `${open} Open ${open === 1 ? 'Break' : 'Breaks'}`;
       pill.className = open === 0
         ? 'font-num text-xs font-medium px-3 py-1 rounded-full bg-[#ecfdf5] dark:bg-emerald-950/50 text-[#0f764a] dark:text-emerald-300'
         : 'font-num text-xs font-medium px-3 py-1 rounded-full bg-[#fef2f2] dark:bg-red-950/50 text-[#b42318] dark:text-red-300';
 
-      document.getElementById('reconTableBody').innerHTML = reconTrades.map((t, i) => `
+      document.getElementById('reconTableBody').innerHTML = evaluated.map((t, i) => `
         <tr>
-          <td class="py-3.5 pr-4 font-num font-medium">${t.id}</td>
-          <td class="py-3.5 px-3 font-medium">${t.sym}</td>
-          <td class="py-3.5 px-3 text-[#525b6a] dark:text-slate-400">${t.check}</td>
-          <td class="py-3.5 pl-3 text-right">
-            ${t.ok
-              ? `<span class="font-num text-xs text-[#0f764a] dark:text-emerald-400">${t.status}</span>`
-              : `<button type="button" onclick="resolveBreak(${i})" class="tap-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#b42318] text-white">Resolve</button>`}
+          <td class="py-3 pr-3 font-num font-medium whitespace-nowrap">${t.id}</td>
+          <td class="py-3 px-2 font-num font-semibold whitespace-nowrap">${t.sym}</td>
+          <td class="py-3 px-2">
+            <select onchange="updateReconField(${i}, 'side', this.value)" class="px-2 py-1 rounded-md text-xs bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]">
+              <option value="Buy" ${t.side === 'Buy' ? 'selected' : ''}>Buy</option>
+              <option value="Sell" ${t.side === 'Sell' ? 'selected' : ''}>Sell</option>
+            </select>
+          </td>
+          <td class="py-3 px-2">
+            <input type="number" min="1" value="${t.deskQty}" onchange="updateReconField(${i}, 'deskQty', this.value)"
+              class="w-20 px-2 py-1 rounded-md text-xs font-num bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]" />
+          </td>
+          <td class="py-3 px-2">
+            <input type="number" min="0" value="${t.clearQty}" onchange="updateReconField(${i}, 'clearQty', this.value)"
+              class="w-20 px-2 py-1 rounded-md text-xs font-num bg-[#f6f3ec] dark:bg-[#172234] border border-[#ddd6c8] dark:border-[#223047]" />
+          </td>
+          <td class="py-3 px-2 text-xs text-[#525b6a] dark:text-slate-400">${t.check}</td>
+          <td class="py-3 pl-2 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              ${t.ok
+                ? `<span class="font-num text-xs font-medium text-[#0f764a] dark:text-emerald-400">${t.status}${t.resolved ? ' ✓' : ''}</span>`
+                : `<button type="button" onclick="resolveBreak(${i})" class="tap-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#b42318] text-white">Resolve</button>`}
+              <button type="button" onclick="removeReconRow(${i})" title="Remove row" class="text-xs text-[#525b6a] hover:text-[#b42318] px-1">×</button>
+            </div>
           </td>
         </tr>`).join('');
     }
-    window.resolveBreak = (i) => {
-      reconTrades[i].ok = true;
-      reconTrades[i].check = 'Amended & Matched with Clearing';
-      reconTrades[i].status = 'Resolved ✓';
+
+    window.updateReconField = (i, field, val) => {
+      if (!reconTrades[i]) return;
+      if (field === 'side') {
+        reconTrades[i].side = val === 'Sell' ? 'Sell' : 'Buy';
+      } else {
+        const n = Math.max(0, Math.round(Number(val) || 0));
+        reconTrades[i][field] = n;
+        reconTrades[i].resolved = false;
+      }
       renderRecon();
     };
+
+    window.resolveBreak = (i) => {
+      if (!reconTrades[i]) return;
+      reconTrades[i].clearQty = reconTrades[i].deskQty;
+      reconTrades[i].resolved = true;
+      renderRecon();
+    };
+
+    window.removeReconRow = (i) => {
+      reconTrades.splice(i, 1);
+      renderRecon();
+    };
+
+    document.getElementById('addReconForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sym = (document.getElementById('reconSymInput').value || '').trim().toUpperCase();
+      if (!sym) return;
+      const side = document.getElementById('reconSideInput').value;
+      const deskQty = Math.max(1, Math.round(Number(document.getElementById('reconDeskQty').value) || 1));
+      const clearQty = Math.max(0, Math.round(Number(document.getElementById('reconClearQty').value) || 0));
+      reconTrades.unshift({ id: `TRD-${reconSeq++}`, sym, side, deskQty, clearQty, resolved: false });
+      renderRecon();
+    });
+
     document.getElementById('exportReconCsvBtn').addEventListener('click', () => {
-      const csv = 'TradeID,Symbol,Check,Status\n' + reconTrades.map(t => `${t.id},"${t.sym}","${t.check}",${t.status}`).join('\n');
+      const header = 'TradeID,Symbol,Side,DeskQty,ClearingQty,BreakQty,ClearingCheck,Status';
+      const rows = reconTrades.map(t => {
+        const ev = evalReconRow(t);
+        return `${t.id},"${t.sym}",${t.side},${t.deskQty},${t.clearQty},${ev.diff},"${ev.check}","${ev.status}"`;
+      });
+      const csv = [header, ...rows].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
       a.download = 'abhilink_t1_audit.csv';

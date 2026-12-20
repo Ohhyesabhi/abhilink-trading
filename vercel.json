@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/.netlify/functions/quotes",
+      "destination": "/api/quotes"
+    }
+  ]
+}

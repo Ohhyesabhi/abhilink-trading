@@ -197,8 +197,8 @@
           Install App
         </button>
         <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" class="tap-pill w-9 h-9 rounded-full border border-[#ddd6c8] dark:border-[#223047] flex items-center justify-center text-sm hover:border-[#13294b] dark:hover:border-[#d8b878]">
-          <span class="dark:hidden">☾</span>
-          <span class="hidden dark:inline">☀</span>
+          <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
       </div>
     </div>
@@ -577,7 +577,7 @@
           <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">2-Minute Overview</div>
           <h3 class="font-editorial text-xl font-medium">How Institutional Desks Actually Think</h3>
         </div>
-        <button id="closeOverviewBtn" type="button" class="tap-pill w-8 h-8 rounded-full border border-[#ddd6c8] dark:border-[#223047] flex items-center justify-center text-sm" aria-label="Close">✕</button>
+        <button id="closeOverviewBtn" type="button" class="tap-pill w-8 h-8 rounded-full border border-[#ddd6c8] dark:border-[#223047] flex items-center justify-center text-sm" aria-label="Close"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="overviewVideoWrap" class="rounded-xl overflow-hidden bg-[#0b111c] aspect-video">
         <video id="overviewVideo" class="w-full h-full object-contain" controls playsinline preload="metadata" src="overview-video.mp4"></video>
@@ -1044,31 +1044,75 @@
       } catch (e) {}
     }
 
+    let searchResultsCache = [];
+    window.selectSearchResult = (idx) => {
+      const r = searchResultsCache[idx];
+      if (!r) return;
+      document.getElementById('liveSearchResults').classList.add('hidden');
+      const symU = r.symbol.toUpperCase();
+      if (!marketState.stocks.some(s => s.symbol.toUpperCase() === symU)) {
+        const isIn = symU.endsWith('.NS') || symU.endsWith('.BO');
+        marketState.stocks.unshift({
+          symbol: r.symbol,
+          name: r.name || r.symbol,
+          region: isIn ? 'INDIA' : 'US',
+          exchange: symU.endsWith('.BO') ? 'BSE' : (symU.endsWith('.NS') ? 'NSE' : (r.exchange || 'US')),
+          price: typeof r.price === 'number' ? r.price : 0,
+          change: typeof r.change === 'number' ? r.change : 0,
+          pct: typeof r.pct === 'number' ? r.pct : 0,
+          currency: r.currency === 'INR' || isIn ? '₹' : '$'
+        });
+      }
+      document.getElementById('stockSearchInput').value = '';
+      renderWatchlist();
+      loadStockChart(r.symbol, marketState.selectedRange || '1y');
+    };
+
     async function runLiveSearch() {
       const q = document.getElementById('stockSearchInput').value.trim();
       const box = document.getElementById('liveSearchResults');
       if (!q) { box.classList.add('hidden'); return; }
       if (!canCallNetlify()) {
-        box.innerHTML = `<div class="text-xs text-[#525b6a] dark:text-slate-400">Live exchange-wide search connects automatically on your deployed Netlify URL.</div>`;
+        box.innerHTML = `<div class="text-xs text-[#525b6a] dark:text-slate-400">Live exchange-wide search across all NSE, BSE &amp; US stocks connects automatically on your deployed Netlify URL.</div>`;
         box.classList.remove('hidden');
         return;
       }
-      box.innerHTML = `<div class="text-xs text-[#525b6a]">Searching NSE, BSE &amp; US exchanges for <strong>${q}</strong>…</div>`;
+      box.innerHTML = `<div class="text-xs text-[#525b6a] dark:text-slate-400">Searching all NSE, BSE &amp; US stocks for <strong>${q}</strong>…</div>`;
       box.classList.remove('hidden');
       try {
         const res = await fetch(`/.netlify/functions/quotes?q=${encodeURIComponent(q)}`);
         const data = await res.json();
-        const list = data.results || [];
-        if (!list.length) { box.innerHTML = `<div class="text-xs text-[#525b6a]">No matching stocks found for "${q}".</div>`; return; }
-        box.innerHTML = `<div class="flex items-center justify-between text-xs text-[#525b6a] pb-2 hairline-b"><span>Tap any result to load its live graph</span><button type="button" onclick="document.getElementById('liveSearchResults').classList.add('hidden')" class="underline">Close</button></div>` +
-          list.slice(0, 6).map(r => `
-            <button type="button" onclick="document.getElementById('liveSearchResults').classList.add('hidden');loadStockChart('${r.symbol}','1y')"
-              class="w-full py-2.5 px-2 flex items-center justify-between text-left hover:bg-[#f6f3ec] dark:hover:bg-[#172234] rounded-lg transition">
-              <div><div class="text-sm font-medium">${r.name || r.symbol}</div><div class="font-num text-[11px] text-[#525b6a]">${r.symbol} · ${r.exchange || ''}</div></div>
-              <span class="text-xs font-medium text-[#8c6723] dark:text-[#d8b878]">Open →</span>
-            </button>`).join('');
+        const list = Array.isArray(data.quotes) ? data.quotes : (Array.isArray(data.results) ? data.results : []);
+        searchResultsCache = list;
+        if (!list.length) {
+          box.innerHTML = `<div class="text-xs text-[#525b6a] dark:text-slate-400">No matching Indian or US stocks found for "${q}". Try a company name or ticker (e.g. Kotak, Tata, Zomato, Tesla).</div>`;
+          return;
+        }
+        box.innerHTML = `<div class="flex items-center justify-between text-xs text-[#525b6a] dark:text-slate-400 pb-2 hairline-b"><span>${list.length} live matches across NSE, BSE &amp; US — tap to open</span><button type="button" onclick="document.getElementById('liveSearchResults').classList.add('hidden')" class="underline">Close</button></div>` +
+          list.slice(0, 8).map((r, idx) => {
+            const isIn = r.currency === 'INR' || /\.(NS|BO)$/i.test(r.symbol);
+            const curr = isIn ? '₹' : '$';
+            const hasPrice = typeof r.price === 'number';
+            const up = (r.pct || 0) >= 0;
+            const pctStr = typeof r.pct === 'number' ? `${up ? '+' : ''}${r.pct.toFixed(2)}%` : '';
+            return `
+            <button type="button" onclick="selectSearchResult(${idx})"
+              class="w-full py-2.5 px-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#f6f3ec] dark:hover:bg-[#172234] rounded-xl transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-[#f6f3ec] dark:bg-[#172234] border border-[#e6dfd2] dark:border-[#223047] flex items-center justify-center overflow-hidden shrink-0">${getLogoHtml(r.symbol, 28)}</div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">${r.name || r.symbol}</div>
+                  <div class="font-num text-[11px] text-[#525b6a] dark:text-slate-400">${r.symbol} · ${r.exchange || (isIn ? 'India' : 'US')}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                ${hasPrice ? `<div class="font-num text-sm font-semibold">${curr}${r.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>` : ''}
+                ${pctStr ? `<div class="font-num text-[11px] font-medium ${up ? 'text-[#0f764a] dark:text-emerald-400' : 'text-[#b42318] dark:text-red-400'}">${pctStr}</div>` : '<span class="text-xs font-medium text-[#8c6723] dark:text-[#d8b878]">Open →</span>'}
+              </div>
+            </button>`;
+          }).join('');
       } catch (e) {
-        box.innerHTML = `<div class="text-xs text-[#b42318]">Could not reach live search right now.</div>`;
+        box.innerHTML = `<div class="text-xs text-[#b42318]">Could not reach live search right now. Please try again.</div>`;
       }
     }
 
@@ -1086,7 +1130,17 @@
       activeShock = null;
       if (lastChartPayload) renderStockChart(lastChartPayload, null);
     });
-    document.getElementById('stockSearchInput').addEventListener('input', renderWatchlist);
+    let searchTimer = null;
+    document.getElementById('stockSearchInput').addEventListener('input', () => {
+      renderWatchlist();
+      clearTimeout(searchTimer);
+      const q = document.getElementById('stockSearchInput').value.trim();
+      if (q.length >= 2) {
+        searchTimer = setTimeout(runLiveSearch, 350);
+      } else {
+        document.getElementById('liveSearchResults').classList.add('hidden');
+      }
+    });
     document.getElementById('stockSearchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') runLiveSearch(); });
     document.getElementById('liveSearchBtn').addEventListener('click', runLiveSearch);
 

@@ -308,7 +308,7 @@
         <div data-tip-title="Why Abhishek Built AbhiLINK" data-tip="Created to replace stock-tip culture with real institutional process: research first, risk second, settlement discipline always." class="paper-panel rounded-2xl p-5 space-y-2">
           <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">02 · Why I Built It</div>
           <p class="text-xs sm:text-[13px] text-[#374151] dark:text-slate-300 leading-relaxed">
-            Most people discover markets through stock tips, Instagram Reels, or YouTube Shorts—platforms built for entertainment, not your downside risk. I built AbhiLINK as a quiet place to step past the noise and practice how real desks research, size risk, and settle trades.
+            Most people learn markets from tips, Reels, or Shorts—built for entertainment, not risk. I built AbhiLINK to practice how real desks research, size downside, and settle trades.
           </p>
         </div>
 
@@ -430,6 +430,19 @@
               </div>
             </div>
 
+            <!-- Quiet 52-Week High / Low Range Bar (Indian Market Only) -->
+            <div id="week52Wrap" data-tip-title="52-Week High & Low Range (India)" data-tip="Shows where today’s price sits between the past year’s lowest and highest levels. Institutions check this to avoid buying blindly near peak euphoria." class="hidden pt-4 hairline-t space-y-2">
+              <div class="flex items-center justify-between text-[11px] text-[#525b6a] dark:text-slate-400">
+                <span class="underline decoration-dotted underline-offset-4">52W Low: <strong id="w52Low" class="font-num text-[#111827] dark:text-white">—</strong></span>
+                <span id="w52PctLabel" class="font-num text-[11px] text-[#8c6723] dark:text-[#d8b878] font-medium">52-Week Position</span>
+                <span class="underline decoration-dotted underline-offset-4">52W High: <strong id="w52High" class="font-num text-[#111827] dark:text-white">—</strong></span>
+              </div>
+              <div class="relative h-1.5 rounded-full bg-[#efeae0] dark:bg-[#1c2940]">
+                <div id="w52Fill" class="h-full rounded-full bg-[#13294b]/30 dark:bg-[#d8b878]/35" style="width:50%"></div>
+                <div id="w52Dot" class="w-3 h-3 rounded-full bg-[#8c6723] dark:bg-[#d8b878] border-2 border-white dark:border-[#111927] absolute top-1/2 -translate-y-1/2 -translate-x-1/2 shadow-sm" style="left:50%"></div>
+              </div>
+            </div>
+
             <!-- TACTILE "HOW THIS STOCK REACTS" STRESS SIMULATOR -->
             <div class="pt-5 hairline-t space-y-3.5">
               <div class="flex items-center justify-between flex-wrap gap-2">
@@ -465,6 +478,7 @@
               <div class="flex items-center gap-1">
                 <button type="button" data-mkt="ALL" data-tip-title="All Watchlist Stocks" data-tip="Shows both Indian (NSE/BSE) and US (NYSE/NASDAQ) stocks together." class="mkt-filter tap-pill active px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">All</button>
                 <button type="button" data-mkt="INDIA" data-tip-title="India Equities (NSE/BSE)" data-tip="Filters your watchlist to Indian stocks priced in ₹ (INR)." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">India</button>
+                <button type="button" data-mkt="IN_MOVERS" data-tip-title="India Gainers → Losers" data-tip="Sorts Indian NSE/BSE watchlist stocks from top session gainer to top loser so you can study sector rotation without chasing hype." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">IN Movers</button>
                 <button type="button" data-mkt="US" data-tip-title="US Equities (NYSE/NASDAQ)" data-tip="Filters your watchlist to US stocks priced in $ (USD)." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">US</button>
               </div>
             </div>
@@ -780,9 +794,10 @@
       selectedSymbol: 'MRF.NS',
       selectedRange: '1y',
       historyCache: {},
+      yearRangeCache: {},
       indices: [
         { symbol: '^NSEI', name: 'NIFTY 50', region: 'India', price: 25728.55, change: 61.85, pct: 0.24, currency: '', tip: 'India’s top 50 NSE companies. Tap to load its chart—shows the overall mood of Indian equities.' },
-        { symbol: '^BSESN', name: 'SENSEX', region: 'India', price: 83654.40, change: 117.10, pct: 0.14, currency: '', tip: '30 flagship BSE companies. India’s oldest benchmark for large-cap market health.' },
+        { symbol: '^BSESN', name: 'BSE SENSEX', region: 'India', price: 83654.40, change: 117.10, pct: 0.14, currency: '', tip: 'India’s oldest stock market benchmark tracking 30 largest BSE-listed companies. Tap to open its live chart.' },
         { symbol: '^GSPC', name: 'S&P 500', region: 'US', price: 7301.33, change: 105.12, pct: 1.46, currency: '', tip: '500 largest US companies. Global risk barometer—moves here ripple into India at 9:15 AM IST.' },
         { symbol: '^IXIC', name: 'NASDAQ', region: 'US', price: 24888.18, change: 468.90, pct: 1.92, currency: '', tip: 'US tech-heavy index. Directly impacts Indian IT stocks (TCS, Infosys) and global growth sentiment.' }
       ],
@@ -829,7 +844,7 @@
         const up = idx.pct >= 0;
         const sign = up ? '+' : '';
         return `
-          <button type="button" onclick="loadStockChart('${idx.symbol}', marketState.selectedRange)" data-tip-title="${idx.name} (${idx.region})" data-tip="${idx.tip}" class="tap-pill text-left group">
+          <button type="button" onclick="loadStockChart('${idx.symbol}', marketState.selectedRange)" data-tip-title="${idx.name} (${idx.region})" data-tip="${idx.tip}" data-pop-tap="true" class="tap-pill text-left group">
             <div class="text-[11px] uppercase tracking-wider text-[#525b6a] dark:text-slate-400 group-hover:text-[#111827] dark:group-hover:text-white transition">${idx.name} · ${idx.region}</div>
             <div class="font-num text-lg sm:text-xl font-semibold mt-1">${idx.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div class="font-num text-xs font-medium ${up ? 'text-[#0f764a] dark:text-emerald-400' : 'text-[#b42318] dark:text-red-400'}">${sign}${idx.pct.toFixed(2)}%</div>
@@ -839,22 +854,34 @@
 
     function renderWatchlist() {
       const q = document.getElementById('stockSearchInput').value.trim().toLowerCase();
-      const rows = marketState.stocks.filter(st => {
-        if (marketState.filter !== 'ALL' && st.region !== marketState.filter) return false;
+      const isInMovers = marketState.filter === 'IN_MOVERS';
+      let rows = marketState.stocks.filter(st => {
+        if (isInMovers) {
+          if (st.region !== 'INDIA') return false;
+        } else if (marketState.filter !== 'ALL' && st.region !== marketState.filter) {
+          return false;
+        }
         if (q && !st.symbol.toLowerCase().includes(q) && !st.name.toLowerCase().includes(q)) return false;
         return true;
       });
+      if (isInMovers) {
+        rows = [...rows].sort((a, b) => (b.pct || 0) - (a.pct || 0));
+      }
       const body = document.getElementById('watchlistBody');
       if (!rows.length) {
         body.innerHTML = `<div class="p-6 text-xs text-[#525b6a] dark:text-slate-400">No local match. Tap <strong>Search</strong> to query all NSE, BSE &amp; US companies.</div>`;
         return;
       }
-      body.innerHTML = rows.map(st => {
+      const moversBanner = isInMovers
+        ? `<div class="px-5 py-2 text-[11px] bg-[#f6f3ec] dark:bg-[#172234] text-[#525b6a] dark:text-slate-400 flex items-center justify-between"><span>Indian Gainers → Losers (NSE/BSE)</span><span class="font-num">${rows.length} stocks</span></div>`
+        : '';
+      body.innerHTML = moversBanner + rows.map(st => {
         const up = st.pct >= 0;
         const sign = up ? '+' : '';
         const isSel = st.symbol.toUpperCase() === marketState.selectedSymbol.toUpperCase();
         return `
           <button type="button" onclick="loadStockChart('${st.symbol}', marketState.selectedRange)"
+            data-tip-title="${st.name} (${st.exchange})" data-tip="Click to load ${st.symbol}’s live chart, test macro shocks on it, and sync its live price to T+1 Settlement."
             class="stock-row ${isSel ? 'active' : ''} w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#faf8f3] dark:hover:bg-[#152031]">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-lg bg-[#f6f3ec] dark:bg-[#172234] border border-[#e6dfd2] dark:border-[#223047] flex items-center justify-center overflow-hidden shrink-0">
@@ -985,6 +1012,33 @@
       document.getElementById('chartStatOpen').textContent = `${curr}${open.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
       document.getElementById('chartStatHigh').textContent = `${curr}${high.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
       document.getElementById('chartStatLow').textContent = `${curr}${low.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+
+      // Update 52-Week High / Low Range Bar for Indian market stocks & indices only
+      const w52Wrap = document.getElementById('week52Wrap');
+      const symU = String(data.symbol || '').toUpperCase();
+      const isIndianAsset = symU.endsWith('.NS') || symU.endsWith('.BO') || symU === '^NSEI' || symU === '^BSESN';
+      if (data.range === '1y' && high > 0 && low > 0) {
+        marketState.yearRangeCache[symU] = { low52: low, high52: high };
+      }
+      if (w52Wrap) {
+        if (isIndianAsset) {
+          const cached52 = marketState.yearRangeCache[symU];
+          const lo52 = cached52 ? cached52.low52 : low;
+          const hi52 = cached52 ? cached52.high52 : high;
+          const span52 = Math.max(hi52 - lo52, 0.0001);
+          const posPct = Math.max(0, Math.min(100, ((close - lo52) / span52) * 100));
+          document.getElementById('w52Low').textContent = `${curr}${lo52.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+          document.getElementById('w52High').textContent = `${curr}${hi52.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+          document.getElementById('w52PctLabel').textContent = cached52
+            ? `${Math.round(posPct)}% of 52W range`
+            : `Tap 1Y for exact 52W range`;
+          document.getElementById('w52Fill').style.width = `${posPct.toFixed(1)}%`;
+          document.getElementById('w52Dot').style.left = `${posPct.toFixed(1)}%`;
+          w52Wrap.classList.remove('hidden');
+        } else {
+          w52Wrap.classList.add('hidden');
+        }
+      }
       const fmtD = ts => new Date(ts).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
       document.getElementById('chartSpanText').textContent = `${fmtD(pts[0].t)} – ${fmtD(pts[pts.length - 1].t)}`;
       document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === data.range));
@@ -1166,7 +1220,8 @@
             const q = map[item.symbol.toUpperCase()];
             if (q && typeof q.price === 'number') {
               item.price = q.price; item.change = q.change || 0; item.pct = q.pct || 0;
-              if (q.name) item.name = q.name;
+              // Keep curated index labels (e.g. BSE SENSEX, NASDAQ) instead of legacy feed names
+              if (q.name && !String(item.symbol).startsWith('^')) item.name = q.name;
             }
           });
           document.getElementById('feedStatusText').textContent = 'Live Delayed Feed Connected';
@@ -1762,8 +1817,22 @@
       document.addEventListener('click', (e) => {
         const el = e.target.closest('[data-tip]');
         if (el) {
-          // On mobile/touch, update only the quiet bottom guide bar (no overlapping bubble)
-          showPop(el, false);
+          const forcePop = el.getAttribute('data-pop-tap') === 'true';
+          if (forcePop) {
+            const title = el.getAttribute('data-tip-title') || '';
+            const body = el.getAttribute('data-tip') || '';
+            if (explainOn && body) {
+              clearTimeout(hideTimer);
+              narrate((title ? `<strong>${title}:</strong> ` : '') + body, 5000);
+              pop.innerHTML = (title ? `<div style="font-weight:600;margin-bottom:2px;color:#d8b878">${title}</div>` : '') + `<div>${body}</div>`;
+              pop.classList.add('show');
+              positionPop(el);
+              hidePop(3400);
+            }
+          } else {
+            // On mobile/touch, update only the quiet bottom guide bar (no overlapping bubble)
+            showPop(el, false);
+          }
         } else {
           hidePop(0);
         }
@@ -1820,7 +1889,7 @@
         {
           selector: '#welcomeGuide',
           title: 'What AbhiLINK Is & Why I Built It',
-          body: 'AbhiLINK is a 100% free, no-login market learning workspace built by Abhishek Khatri. Most people start with stock tips, Reels, or Shorts—platforms built for entertainment, not your risk. This is a calm space to teach yourself real research, downside risk, and T+1 discipline.'
+          body: 'AbhiLINK is a free, no-login learning workspace by Abhishek Khatri. Most people learn markets from tips, Reels, or Shorts—built for entertainment, not risk. Here you practice real research, downside sizing, and T+1 discipline.'
         },
         {
           selector: '#indexTape',

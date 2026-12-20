@@ -651,6 +651,28 @@
             </table>
           </div>
         </div>
+
+        <!-- 4C. Method & Limits (Institutional Transparency) -->
+        <div id="methodLimits" class="paper-panel rounded-2xl p-6 sm:p-8 space-y-4 reveal">
+          <div class="space-y-1">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8c6723] dark:text-[#d8b878]">Method &amp; Limits</p>
+            <h3 class="font-editorial text-2xl font-medium">What is real, what is modeled, and where the math stops.</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-[13px] text-[#374151] dark:text-slate-300 leading-relaxed">
+            <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-4 space-y-1.5">
+              <div class="font-semibold text-[#111827] dark:text-white">1. Parametric 95% VaR Limits</div>
+              <p>Uses normal-distribution math (<span class="font-num">1.645 × σ × Position</span>). Real crashes like 2008 or 2020 have <strong>fat tails</strong>—actual 1-day losses can exceed 95% VaR by 2–4× when liquidity vanishes.</p>
+            </div>
+            <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-4 space-y-1.5">
+              <div class="font-semibold text-[#111827] dark:text-white">2. Real Data vs. Simulations</div>
+              <p>Quotes and historical charts are <strong>delayed public market feeds</strong> (NSE, BSE, NYSE, NASDAQ). Macro shock curves and the T+1 blotter are <strong>practice simulations</strong> built solely to teach process.</p>
+            </div>
+            <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-4 space-y-1.5">
+              <div class="font-semibold text-[#111827] dark:text-white">3. Educational Scope</div>
+              <p>If an external feed fails or returns invalid data, numbers fall back safely to <strong>—</strong> rather than corrupting displays. Nothing on AbhiLINK is investment advice or a live brokerage execution tool.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -885,6 +907,11 @@
     let activeShock = null;
 
     function baseTicker(sym) { return String(sym || '').replace(/^\^/, '').replace(/\.(NS|BO)$/i, '').toUpperCase(); }
+    function safeFmt(val, curr = '', maxDec = 2, minDec = 0) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '—';
+      return `${curr}${n.toLocaleString(curr === '₹' ? 'en-IN' : undefined, { minimumFractionDigits: minDec, maximumFractionDigits: maxDec })}`;
+    }
     function getLogoHtml(sym, size = 36) {
       const base = baseTicker(sym);
       const dom = DOMAIN_MAP[base];
@@ -1095,9 +1122,9 @@
       retEl.textContent = `${sign}${curr}${Math.abs(change).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${Math.abs(pct).toFixed(2)}%) · ${data.range.toUpperCase()}`;
       retEl.className = `font-num text-xs font-medium mt-0.5 ${up ? 'text-[#0f764a] dark:text-emerald-400' : 'text-[#b42318] dark:text-red-400'}`;
 
-      document.getElementById('chartStatOpen').textContent = `${curr}${open.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-      document.getElementById('chartStatHigh').textContent = `${curr}${high.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-      document.getElementById('chartStatLow').textContent = `${curr}${low.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+      document.getElementById('chartStatOpen').textContent = safeFmt(open, curr, 2, 0);
+      document.getElementById('chartStatHigh').textContent = safeFmt(high, curr, 2, 0);
+      document.getElementById('chartStatLow').textContent = safeFmt(low, curr, 2, 0);
 
       // Update 52-Week High / Low Range Bar for Indian market stocks & indices only
       const w52Wrap = document.getElementById('week52Wrap');

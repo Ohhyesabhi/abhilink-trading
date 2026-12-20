@@ -185,21 +185,41 @@
     }
     #infoPopover.show { opacity: 1; transform: translateY(0); }
 
-    /* Quiet Scroll-Follow Section Guide Pill */
+    /* Quiet Scroll-Follow & Live Action Guide Bar */
     #scrollGuidePill {
-      position: fixed; bottom: 16px; right: 16px; z-index: 45; max-width: 310px;
+      position: fixed; bottom: 16px; right: 16px; z-index: 45; max-width: 460px;
       background: var(--surface); color: var(--ink);
-      border: 1px solid var(--rule); border-radius: 999px;
-      padding: 8px 14px; font-size: 11.5px; line-height: 1.3;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--rule); border-radius: 16px;
+      padding: 9px 12px; font-size: 12px; line-height: 1.35;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      display: flex; align-items: center; gap: 9px;
       transition: opacity 220ms ease, transform 220ms ease;
     }
     @media (max-width: 640px) {
-      #scrollGuidePill { left: 12px; right: 12px; bottom: 12px; max-width: none; border-radius: 14px; }
+      #scrollGuidePill { left: 10px; right: 10px; bottom: 10px; max-width: none; border-radius: 14px; }
     }
     [data-tip] { cursor: help; }
-    button[data-tip] { cursor: pointer; }
+    button[data-tip], a[data-tip], input[data-tip], select[data-tip] { cursor: pointer; }
+    input[type="text"][data-tip], input[type="number"][data-tip] { cursor: text; }
+
+    /* Quiet Editorial 60-Second Guided Tour */
+    .tour-spotlight {
+      outline: 2px solid var(--brass) !important;
+      outline-offset: 6px;
+      border-radius: 16px;
+      box-shadow: 0 0 0 6px rgba(140, 103, 35, 0.14);
+      transition: box-shadow 260ms ease, outline-color 260ms ease;
+    }
+    #tourCard {
+      position: fixed; bottom: 76px; left: 20px; z-index: 75; max-width: 390px;
+      background: var(--surface); color: var(--ink);
+      border: 1.5px solid var(--brass); border-radius: 18px;
+      padding: 18px 20px; box-shadow: 0 18px 44px rgba(0,0,0,0.22);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    @media (max-width: 640px) {
+      #tourCard { left: 10px; right: 10px; bottom: 74px; max-width: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#13294b] selection:text-white dark:selection:bg-[#d8b878] dark:selection:text-[#0b111c]">
@@ -214,17 +234,21 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#525b6a] dark:text-slate-400">
-        <a href="#markets" class="hover:text-[#111827] dark:hover:text-white transition">Markets</a>
-        <a href="#playbook" class="hover:text-[#111827] dark:hover:text-white transition">5-Step Guide</a>
-        <a href="#risk" class="hover:text-[#111827] dark:hover:text-white transition">Risk &amp; T+1</a>
-        <a href="#contact" class="hover:text-[#111827] dark:hover:text-white transition">Contact</a>
+        <a href="#welcomeGuide" data-tip-title="New Here? Start Here" data-tip="Read in 30 seconds what AbhiLINK is, why Abhishek created it, and how to use each section." class="hover:text-[#111827] dark:hover:text-white transition">Start Here</a>
+        <a href="#markets" data-tip-title="Live Markets & Shock Lab" data-tip="Search real Indian (NSE/BSE) & US stocks, inspect 1m–20Y charts, and test macro shocks." class="hover:text-[#111827] dark:hover:text-white transition">Markets</a>
+        <a href="#playbook" data-tip-title="5-Step Institutional Guide" data-tip="Five short lessons explaining how real desks move from world news to T+1 discipline." class="hover:text-[#111827] dark:hover:text-white transition">5-Step Guide</a>
+        <a href="#risk" data-tip-title="Risk & T+1 Settlement" data-tip="Measure bad-day loss with 95% VaR and practice catching clearing house trade breaks." class="hover:text-[#111827] dark:hover:text-white transition">Risk &amp; T+1</a>
+        <a href="#contact" data-tip-title="Creator & Research Portfolio" data-tip="Learn about Abhishek Khatri, open his full Research Portfolio, or connect on LinkedIn." class="hover:text-[#111827] dark:hover:text-white transition">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="installAppBtn" type="button" class="hidden tap-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">
+        <button id="headerTourBtn" type="button" data-tip-title="60-Second Guided Tour" data-tip="New to AbhiLINK? Click for a calm 6-stop walkthrough explaining every section step by step." class="tap-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[#c9c0ae] dark:border-[#2b3c58] hover:border-[#13294b] dark:hover:border-[#d8b878] text-[#111827] dark:text-white">
+          60s Tour
+        </button>
+        <button id="installAppBtn" type="button" data-tip-title="Install AbhiLINK App" data-tip="Save AbhiLINK to your phone or desktop home screen like a native app—free and offline-ready." class="hidden tap-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">
           Install App
         </button>
-        <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" class="tap-pill w-9 h-9 rounded-full border border-[#ddd6c8] dark:border-[#223047] flex items-center justify-center text-sm hover:border-[#13294b] dark:hover:border-[#d8b878]">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" data-tip-title="Light / Dark Theme" data-tip="Switch between Heritage Ivory (daylight reading) and Midnight Navy (low-light reading)." class="tap-pill w-9 h-9 rounded-full border border-[#ddd6c8] dark:border-[#223047] flex items-center justify-center text-sm hover:border-[#13294b] dark:hover:border-[#d8b878]">
           <svg class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
@@ -249,28 +273,59 @@
           Most apps hand you a price chart and a Buy button. AbhiLINK lets you feel how markets actually react—connecting global news, 20-year stock history, plain-English downside risk, and T+1 settlement discipline.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#markets" class="tap-pill px-6 py-3.5 rounded-full bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c] text-sm font-semibold inline-flex items-center gap-2 hover:opacity-90">
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#markets" data-tip-title="Jump to Live Markets" data-tip="Inspect real delayed Indian & US stocks, 1m–20Y charts, and macro shock simulations." class="tap-pill px-6 py-3.5 rounded-full bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c] text-sm font-semibold inline-flex items-center gap-2 hover:opacity-90">
             <span>Explore Live Markets</span>
             <span aria-hidden="true">→</span>
           </a>
-          <button id="openOverviewBtn" type="button" class="tap-pill px-6 py-3.5 rounded-full border border-[#c9c0ae] dark:border-[#2b3c58] text-sm font-semibold text-[#111827] dark:text-white hover:border-[#13294b] dark:hover:border-[#d8b878] inline-flex items-center gap-2">
+          <button id="startTourHeroBtn" type="button" data-tip-title="New Visitor? Start Here" data-tip="Takes 60 seconds: walks you through what AbhiLINK is, why it was built, and how to use each tool." class="tap-pill px-5 py-3.5 rounded-full border border-[#8c6723] dark:border-[#d8b878] text-sm font-semibold text-[#8c6723] dark:text-[#d8b878] hover:bg-[#8c6723]/10 inline-flex items-center gap-2">
+            <span>New Here? 60-Sec Tour</span>
+          </button>
+          <button id="openOverviewBtn" type="button" data-tip-title="Watch 2-Min Overview" data-tip="Plays a short explainer video showing the real AbhiLINK workflow using MRF.NS." class="tap-pill px-5 py-3.5 rounded-full border border-[#c9c0ae] dark:border-[#2b3c58] text-sm font-semibold text-[#111827] dark:text-white hover:border-[#13294b] dark:hover:border-[#d8b878] inline-flex items-center gap-2">
             <span aria-hidden="true">▶</span>
-            <span>Watch Overview Video</span>
+            <span>Watch Video</span>
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-xs text-[#525b6a] dark:text-slate-400">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-[#525b6a] dark:text-slate-400">
           <span>No login required</span>
           <span>·</span>
           <span>Real delayed NSE / BSE &amp; US data</span>
           <span>·</span>
-          <span>Zero real money at risk</span>
+          <span>Hover or tap anything for instant explanations</span>
+        </div>
+      </div>
+
+      <!-- First-Time Visitor Orientation: What, Why, How -->
+      <div id="welcomeGuide" class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 reveal scroll-mt-20">
+        <div data-tip-title="What This Website Is" data-tip="A free practice desk built for self-learners—zero brokerage account, zero login, zero real money at risk." class="paper-panel rounded-2xl p-5 space-y-2">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">01 · What Is AbhiLINK?</div>
+          <p class="text-xs sm:text-[13px] text-[#374151] dark:text-slate-300 leading-relaxed">
+            A free, open-access market learning workspace. You can inspect <strong>real delayed Indian &amp; US stocks</strong>, test how macro news moves prices, calculate bad-day risk, and practice T+1 trade settlement—without risking real money.
+          </p>
+        </div>
+
+        <div data-tip-title="Why Abhishek Built AbhiLINK" data-tip="Created to replace stock-tip culture with real institutional process: research first, risk second, settlement discipline always." class="paper-panel rounded-2xl p-5 space-y-2">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">02 · Why I Built It</div>
+          <p class="text-xs sm:text-[13px] text-[#374151] dark:text-slate-300 leading-relaxed">
+            Most people enter markets through tips and hype—never seeing how institutional desks actually research, size downside risk, and settle trades. I built this so anyone willing to teach themselves can practice the real process.
+          </p>
+        </div>
+
+        <div data-tip-title="How to Navigate" data-tip="Click any step below to jump straight there—or hover/tap anything on the page to get a plain-English explanation." class="paper-panel rounded-2xl p-5 space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">03 · How to Use It</div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11.5px]">
+            <a href="#markets" class="px-2.5 py-1.5 rounded-lg bg-[#f6f3ec] dark:bg-[#172234] hover:border-[#8c6723] border border-transparent font-medium">1. Stock &amp; 20Y Chart</a>
+            <a href="#shockReactionBox" class="px-2.5 py-1.5 rounded-lg bg-[#f6f3ec] dark:bg-[#172234] hover:border-[#8c6723] border border-transparent font-medium">2. Macro Shock Test</a>
+            <a href="#playbook" class="px-2.5 py-1.5 rounded-lg bg-[#f6f3ec] dark:bg-[#172234] hover:border-[#8c6723] border border-transparent font-medium">3. 5-Step Playbook</a>
+            <a href="#risk" class="px-2.5 py-1.5 rounded-lg bg-[#f6f3ec] dark:bg-[#172234] hover:border-[#8c6723] border border-transparent font-medium">4. VaR &amp; T+1 Breaks</a>
+          </div>
+          <p class="text-[11px] text-[#525b6a] dark:text-slate-400">Move your cursor over—or tap—any button, metric, or stock to see what it means.</p>
         </div>
       </div>
 
       <!-- Quiet Live Index Tape -->
-      <div class="mt-14 pt-6 hairline-t grid grid-cols-2 lg:grid-cols-4 gap-6 reveal" id="indexTape"></div>
+      <div class="mt-12 pt-6 hairline-t grid grid-cols-2 lg:grid-cols-4 gap-6 reveal" id="indexTape"></div>
     </section>
 
     <!-- 2. INTERACTIVE MARKET & REACTION DESK (THE CENTERPIECE) -->
@@ -281,7 +336,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
           <div class="space-y-2">
             <div class="flex items-center gap-2.5 text-xs font-medium">
-              <span class="inline-flex items-center gap-1.5 text-[#0f764a] dark:text-emerald-400">
+              <span data-tip-title="Real Market Data (Delayed)" data-tip="Actual market quotes and historical candles from NSE, BSE, NYSE & NASDAQ—clearly separated from Practice Simulations." class="inline-flex items-center gap-1.5 text-[#0f764a] dark:text-emerald-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                 Real Market Data
               </span>
@@ -294,8 +349,9 @@
           <!-- Clean Search -->
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <input id="stockSearchInput" type="text" placeholder="Search stock (MRF, TCS, Apple)..."
+              data-tip-title="Live Indian & US Stock Search" data-tip="Type any company name or ticker (like Kotak, Tata, Nvidia) to pull real quotes and add it to your watchlist."
               class="w-full sm:w-64 px-4 py-2.5 rounded-full text-sm bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none focus:border-[#13294b] dark:focus:border-[#d8b878]" />
-            <button id="liveSearchBtn" type="button" class="tap-pill px-4 py-2.5 rounded-full text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c] shrink-0">
+            <button id="liveSearchBtn" type="button" data-tip-title="Run Live Search" data-tip="Searches NSE, BSE, NYSE & NASDAQ and lets you tap any result to load its full chart." class="tap-pill px-4 py-2.5 rounded-full text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c] shrink-0">
               Search
             </button>
           </div>
@@ -335,16 +391,16 @@
             <!-- Timeframes -->
             <div class="flex items-center justify-between flex-wrap gap-3">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" data-tf="1min" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1m</button>
-                <button type="button" data-tf="5min" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">5m</button>
-                <button type="button" data-tf="1h" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1H</button>
-                <button type="button" data-tf="1d" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1D</button>
-                <button type="button" data-tf="1w" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1W</button>
-                <button type="button" data-tf="1m" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1M</button>
-                <button type="button" data-tf="1y" class="tf-btn tap-pill active px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1Y</button>
-                <button type="button" data-tf="5y" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">5Y</button>
-                <button type="button" data-tf="20y" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">20Y</button>
-                <button type="button" data-tf="max" class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">MAX</button>
+                <button type="button" data-tf="1min" data-tip-title="1-Minute Intraday" data-tip="Shows minute-by-minute trading noise from the latest session—great for seeing short-term volatility." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1m</button>
+                <button type="button" data-tf="5min" data-tip-title="5-Minute Intraday" data-tip="Shows clean 5-minute intraday swings across market hours (e.g. 09:15–15:25 IST)." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">5m</button>
+                <button type="button" data-tf="1h" data-tip-title="1-Hour Swing View" data-tip="Hourly candles over recent sessions—smooths out minute noise to show short-term trend." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1H</button>
+                <button type="button" data-tf="1d" data-tip-title="1-Day Session" data-tip="Full single-day price movement from opening bell to close." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1D</button>
+                <button type="button" data-tf="1w" data-tip-title="1-Week View" data-tip="Tracks how the stock digested the past week's news and sector flows." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1W</button>
+                <button type="button" data-tf="1m" data-tip-title="1-Month View" data-tip="Captures monthly momentum, earnings reactions, and short-term pullbacks." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1M</button>
+                <button type="button" data-tf="1y" data-tip-title="1-Year Trend" data-tip="Shows four quarters of earnings and the stock's full 52-week high/low range." class="tf-btn tap-pill active px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">1Y</button>
+                <button type="button" data-tf="5y" data-tip-title="5-Year Cycle" data-tip="Reveals how the business handled rate hikes, sector rotations, and multi-year compounding." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">5Y</button>
+                <button type="button" data-tf="20y" data-tip-title="20-Year Institutional Lens" data-tip="Zooms out across 2008, 2020, and full economic cycles—how institutional analysts separate real compounders from fads." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">20Y</button>
+                <button type="button" data-tf="max" data-tip-title="All-Time History" data-tip="Every available historical price point since listing—shows true long-term survival and drawdowns." class="tf-btn tap-pill px-2.5 py-1 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">MAX</button>
               </div>
               <span id="chartSpanText" class="font-num text-[11px] text-[#525b6a] dark:text-slate-400"></span>
             </div>
@@ -404,9 +460,9 @@
             <div class="px-5 py-4 hairline-b flex items-center justify-between gap-2">
               <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#525b6a] dark:text-slate-400">Watchlist</span>
               <div class="flex items-center gap-1">
-                <button type="button" data-mkt="ALL" class="mkt-filter tap-pill active px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">All</button>
-                <button type="button" data-mkt="INDIA" class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">India</button>
-                <button type="button" data-mkt="US" class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">US</button>
+                <button type="button" data-mkt="ALL" data-tip-title="All Watchlist Stocks" data-tip="Shows both Indian (NSE/BSE) and US (NYSE/NASDAQ) stocks together." class="mkt-filter tap-pill active px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">All</button>
+                <button type="button" data-mkt="INDIA" data-tip-title="India Equities (NSE/BSE)" data-tip="Filters your watchlist to Indian stocks priced in ₹ (INR)." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">India</button>
+                <button type="button" data-mkt="US" data-tip-title="US Equities (NYSE/NASDAQ)" data-tip="Filters your watchlist to US stocks priced in $ (USD)." class="mkt-filter tap-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-transparent">US</button>
               </div>
             </div>
             <div id="watchlistBody" class="divide-y divide-[#efeae0] dark:divide-[#1c2940] max-h-[540px] overflow-y-auto"></div>
@@ -433,23 +489,23 @@
 
         <!-- Minimal Chapter Strip -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 reveal" id="stepTabs">
-          <button type="button" data-step="1" class="step-pill tap-pill active px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
+          <button type="button" data-step="1" data-tip-title="Step 01 · Market Speed" data-tip="Why you cannot out-click institutional algorithms—and why human edge lies in patience and process." class="step-pill tap-pill active px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
             <div class="text-[11px] font-num opacity-70">01</div>
             <div class="text-xs font-semibold mt-0.5">Market Speed</div>
           </button>
-          <button type="button" data-step="2" class="step-pill tap-pill px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
+          <button type="button" data-step="2" data-tip-title="Step 02 · World News" data-tip="How US Fed rates, crude oil, and global flows ripple into Indian stocks overnight." class="step-pill tap-pill px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
             <div class="text-[11px] font-num opacity-70">02</div>
             <div class="text-xs font-semibold mt-0.5">World News</div>
           </button>
-          <button type="button" data-step="3" class="step-pill tap-pill px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
+          <button type="button" data-step="3" data-tip-title="Step 03 · 20-Year Lens" data-tip="Why zooming out across 20 years reveals real business resilience instead of 1-day noise." class="step-pill tap-pill px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
             <div class="text-[11px] font-num opacity-70">03</div>
             <div class="text-xs font-semibold mt-0.5">20-Year Lens</div>
           </button>
-          <button type="button" data-step="4" class="step-pill tap-pill px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
+          <button type="button" data-step="4" data-tip-title="Step 04 · Downside VaR" data-tip="How desks calculate bad-day loss BEFORE buying—never after a crash." class="step-pill tap-pill px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
             <div class="text-[11px] font-num opacity-70">04</div>
             <div class="text-xs font-semibold mt-0.5">Downside VaR</div>
           </button>
-          <button type="button" data-step="5" class="step-pill tap-pill col-span-2 sm:col-span-1 px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
+          <button type="button" data-step="5" data-tip-title="Step 05 · T+1 Discipline" data-tip="What happens after you click Buy: matching desk records against the clearing house before T+1." class="step-pill tap-pill col-span-2 sm:col-span-1 px-4 py-3 rounded-xl border border-[#ddd6c8] dark:border-[#223047] text-left">
             <div class="text-[11px] font-num opacity-70">05</div>
             <div class="text-xs font-semibold mt-0.5">T+1 Discipline</div>
           </button>
@@ -486,7 +542,7 @@
                 <label for="varSlider" class="text-xs font-medium text-[#525b6a] dark:text-slate-400">Practice Position Size</label>
                 <span id="varPosDisplay" class="font-num text-lg font-semibold">₹10,00,000</span>
               </div>
-              <input id="varSlider" type="range" min="50000" max="5000000" step="50000" value="1000000" class="w-full" />
+              <input id="varSlider" type="range" min="50000" max="5000000" step="50000" value="1000000" data-tip-title="Position Size Slider" data-tip="Drag left or right to change your hypothetical investment (₹50K to ₹50L) and watch 1-day bad-day risk scale live." class="w-full" />
               <div class="flex justify-between font-num text-[11px] text-[#525b6a] dark:text-slate-400">
                 <span>₹50,000</span>
                 <span>₹25,00,000</span>
@@ -523,7 +579,7 @@
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
               <span id="reconStatusPill" class="font-num text-xs font-medium px-3 py-1 rounded-full bg-[#fef2f2] dark:bg-red-950/50 text-[#b42318] dark:text-red-300">1 Open Break</span>
-              <button id="exportReconCsvBtn" type="button" class="tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">Export CSV</button>
+              <button id="exportReconCsvBtn" type="button" data-tip-title="Export T+1 Audit CSV" data-tip="Downloads your live table—including quantities, trade amounts, and break exposure—as an Excel-ready CSV file." class="tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">Export CSV</button>
             </div>
           </div>
 
@@ -557,7 +613,7 @@
                 class="w-full px-3 py-2 rounded-lg text-xs font-num bg-white dark:bg-[#111927] border border-[#ddd6c8] dark:border-[#223047] focus:outline-none" />
             </div>
             <div class="col-span-2 sm:col-span-2">
-              <button type="submit" class="tap-pill w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">+ Add Trade</button>
+              <button type="submit" data-tip-title="Add Practice Trade" data-tip="Adds your custom trade into the T+1 settlement table below. Set Desk Qty ≠ Clearing Qty to trigger a live break!" class="tap-pill w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">+ Add Trade</button>
             </div>
           </form>
 
@@ -598,6 +654,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer"
+             data-tip-title="Abhishek's Research Portfolio" data-tip="Opens Abhishek Khatri's equity research desk featuring full 3-statement DCF models, trading comps, and credit scorecards."
              class="paper-panel tap-pill rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-[#13294b] dark:hover:border-[#d8b878]">
             <div>
               <div class="text-base font-semibold">Research Portfolio</div>
@@ -607,6 +664,7 @@
           </a>
 
           <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer"
+             data-tip-title="Connect on LinkedIn" data-tip="Opens Abhishek Khatri's LinkedIn profile to connect, share feedback on AbhiLINK, or discuss market process."
              class="paper-panel tap-pill rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-[#13294b] dark:hover:border-[#d8b878]">
             <div>
               <div class="text-base font-semibold">LinkedIn</div>
@@ -1404,7 +1462,7 @@
             <div class="inline-flex items-center gap-2">
               ${t.ok
                 ? `<span class="font-num text-xs font-medium text-[#0f764a] dark:text-emerald-400">${t.status}${t.resolved ? ' ✓' : ''}</span>`
-                : `<button type="button" onclick="resolveBreak(${i})" class="tap-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#b42318] text-white">Resolve</button>`}
+                : `<button type="button" onclick="resolveBreak(${i})" data-tip-title="Resolve Clearing Break" data-tip="Reconciles Clearing Qty to match Desk Qty—simulating how operations teams clear a mismatch before T+1 deadline." class="tap-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#b42318] text-white">Resolve</button>`}
               <button type="button" onclick="removeReconRow(${i})" title="Remove row" class="text-xs text-[#525b6a] hover:text-[#b42318] px-1">×</button>
             </div>
           </td>
@@ -1492,18 +1550,75 @@
   <!-- Floating "What & Why" Micro-Popover -->
   <div id="infoPopover" role="tooltip" aria-hidden="true"></div>
 
-  <!-- Quiet Scroll-Follow Section Guide Pill -->
+  <!-- Quiet Scroll-Follow & Live Action Guide Bar -->
   <div id="scrollGuidePill">
     <span class="w-2 h-2 rounded-full bg-[#8c6723] dark:bg-[#d8b878] shrink-0"></span>
-    <span id="scrollGuideText" class="flex-1"><strong>AbhiLINK:</strong> Hover or tap any index, metric, or header for a quick plain-English explanation.</span>
+    <span id="scrollGuideText" class="flex-1"><strong>Welcome to AbhiLINK:</strong> Hover or tap anything—or take the 60s Tour—to understand every tool in plain English.</span>
+    <button id="pillTourBtn" type="button" class="shrink-0 px-2 py-1 rounded-full text-[11px] font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">Tour</button>
+    <button id="toggleExplainBtn" type="button" title="Toggle hover/tap explanations" class="shrink-0 px-2 py-1 rounded-full text-[11px] font-medium border border-[#ddd6c8] dark:border-[#223047]">Tips: ON</button>
     <button type="button" onclick="document.getElementById('scrollGuidePill').style.display='none'" aria-label="Hide guide" class="opacity-60 hover:opacity-100 text-xs px-1">×</button>
   </div>
 
+  <!-- Interactive 6-Stop Guided Tour Card -->
+  <div id="tourCard" class="hidden" role="dialog" aria-label="AbhiLINK Guided Tour">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <span id="tourStepLabel" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">Step 1 of 6</span>
+      <button id="tourCloseBtn" type="button" aria-label="Close tour" class="text-xs opacity-60 hover:opacity-100 px-1">Close ×</button>
+    </div>
+    <h4 id="tourTitle" class="font-editorial text-xl font-medium leading-snug mb-1.5"></h4>
+    <p id="tourBody" class="text-xs sm:text-[13px] text-[#374151] dark:text-slate-300 leading-relaxed mb-4"></p>
+    <div class="flex items-center justify-between gap-2">
+      <button id="tourPrevBtn" type="button" class="tap-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047]">← Back</button>
+      <button id="tourNextBtn" type="button" class="tap-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">Next →</button>
+    </div>
+  </div>
+
   <script>
-    // ---------- UNIVERSAL HOVER / TAP "WHAT & WHY" POPOVER ----------
+    // ---------- UNIVERSAL HOVER / TAP / ACTION LIVE NARRATOR + 60-SEC GUIDED TOUR ----------
     (function () {
       const pop = document.getElementById('infoPopover');
+      const guideText = document.getElementById('scrollGuideText');
+      const toggleBtn = document.getElementById('toggleExplainBtn');
+      let explainOn = true;
+      try {
+        if (localStorage.getItem('abhilink_explain_mode') === 'off') explainOn = false;
+      } catch (e) {}
+
       let hideTimer = null;
+      let actionResetTimer = null;
+      let currentSectionHtml = '<strong>1/5 · Welcome:</strong> Read what AbhiLINK is &amp; why Abhishek built it, or hover any index below.';
+
+      function syncExplainBtn() {
+        if (!toggleBtn) return;
+        toggleBtn.textContent = explainOn ? 'Tips: ON' : 'Tips: OFF';
+        toggleBtn.style.opacity = explainOn ? '1' : '0.6';
+      }
+      syncExplainBtn();
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          explainOn = !explainOn;
+          try { localStorage.setItem('abhilink_explain_mode', explainOn ? 'on' : 'off'); } catch (e) {}
+          syncExplainBtn();
+          if (!explainOn) {
+            pop.classList.remove('show');
+            if (guideText) guideText.innerHTML = '<strong>Tips paused:</strong> Tap <em>Tips: OFF</em> anytime to turn live explanations back on.';
+          } else {
+            if (guideText) guideText.innerHTML = currentSectionHtml;
+          }
+        });
+      }
+
+      function narrate(html, durationMs = 4500) {
+        if (!explainOn || !guideText) return;
+        clearTimeout(actionResetTimer);
+        guideText.innerHTML = html;
+        if (durationMs > 0) {
+          actionResetTimer = setTimeout(() => {
+            if (explainOn && guideText) guideText.innerHTML = currentSectionHtml;
+          }, durationMs);
+        }
+      }
 
       function positionPop(target) {
         const r = target.getBoundingClientRect();
@@ -1518,6 +1633,7 @@
       }
 
       function showPop(el) {
+        if (!explainOn) return;
         clearTimeout(hideTimer);
         const title = el.getAttribute('data-tip-title') || '';
         const body = el.getAttribute('data-tip') || '';
@@ -1525,6 +1641,7 @@
         pop.innerHTML = (title ? `<div style="font-weight:600;margin-bottom:2px;color:#d8b878">${title}</div>` : '') + `<div>${body}</div>`;
         pop.classList.add('show');
         positionPop(el);
+        narrate((title ? `<strong>${title}:</strong> ` : '') + body, 5000);
       }
 
       function hidePop(delay = 80) {
@@ -1550,26 +1667,137 @@
         }
       });
 
+      // Narrate live interactive actions (slider drags, T+1 edits, form submits)
+      const varSlider = document.getElementById('varSlider');
+      if (varSlider) {
+        varSlider.addEventListener('input', () => {
+          const loss = document.getElementById('varLossDisplay')?.textContent || '';
+          const pos = document.getElementById('varPosDisplay')?.textContent || '';
+          narrate(`<strong>95% VaR Updated:</strong> On a ${pos} position, a 1-in-20 bad day could cost roughly ${loss}. Size small enough to survive it.`, 4500);
+        });
+      }
+      const addReconForm = document.getElementById('addReconForm');
+      if (addReconForm) {
+        addReconForm.addEventListener('submit', () => {
+          narrate('<strong>Practice Trade Added:</strong> Check the Clearing Check column—any difference between Desk Qty and Clearing Qty flags real T+1 exposure.', 5000);
+        });
+      }
+      const reconBody = document.getElementById('reconTableBody');
+      if (reconBody) {
+        reconBody.addEventListener('change', () => {
+          narrate('<strong>T+1 Quantity Edited:</strong> Trade Amount and Break Exposure recalculated live—just like a real middle-office settlement desk.', 4500);
+        });
+      }
+
       // ---------- SCROLL-FOLLOW SECTION GUIDE ----------
-      const guideText = document.getElementById('scrollGuideText');
       const sectionNotes = [
-        { id: 'top', html: '<strong>Overview:</strong> Tap any index (NIFTY, SENSEX, S&amp;P 500, NASDAQ) to see what it tracks and open its graph.' },
-        { id: 'markets', html: '<strong>Live Markets:</strong> Search any Indian or US stock, switch 1m–20Y, and test how macro shocks move it.' },
-        { id: 'playbook', html: '<strong>5-Step Guide:</strong> Tap steps 01–05 to learn how desks think from news speed to T+1 discipline.' },
-        { id: 'risk', html: '<strong>Risk &amp; T+1:</strong> Slide position size to feel bad-day VaR, then edit Desk vs. Clearing Qty to catch breaks.' },
-        { id: 'contact', html: '<strong>Creator:</strong> Built by Abhishek Khatri — explore the Research Portfolio or connect on LinkedIn.' }
+        { id: 'welcomeGuide', html: '<strong>1/5 · Start Here:</strong> See what AbhiLINK is, why Abhishek built it, and tap any index below to open its graph.' },
+        { id: 'markets', html: '<strong>2/5 · Live Markets:</strong> Search any Indian or US stock, switch 1m–20Y, and click a Macro Shock below the chart.' },
+        { id: 'playbook', html: '<strong>3/5 · 5-Step Guide:</strong> Tap lessons 01–05 to learn how real desks think from market speed to T+1 discipline.' },
+        { id: 'risk', html: '<strong>4/5 · Risk &amp; T+1:</strong> Drag the VaR slider to feel bad-day risk, then edit Desk vs. Clearing Qty to catch breaks.' },
+        { id: 'contact', html: '<strong>5/5 · Creator:</strong> Built by Abhishek Khatri — explore his Research Portfolio or connect on LinkedIn.' }
       ];
       const guideObserver = new IntersectionObserver((entries) => {
         entries.forEach(ent => {
           if (ent.isIntersecting) {
             const match = sectionNotes.find(s => s.id === ent.target.id);
-            if (match && guideText) guideText.innerHTML = match.html;
+            if (match) {
+              currentSectionHtml = match.html;
+              if (explainOn && guideText) guideText.innerHTML = match.html;
+            }
           }
         });
-      }, { rootMargin: '-35% 0px -45% 0px' });
+      }, { rootMargin: '-28% 0px -48% 0px' });
       sectionNotes.forEach(s => {
         const node = document.getElementById(s.id);
         if (node) guideObserver.observe(node);
+      });
+
+      // ---------- 6-STOP GUIDED TOUR FOR FIRST-TIME VISITORS ----------
+      const tourStops = [
+        {
+          selector: '#welcomeGuide',
+          title: 'What AbhiLINK Is & Why I Built It',
+          body: 'AbhiLINK is a 100% free, no-login market learning workspace built by Abhishek Khatri. Most people start with stock tips and hype—this lets anyone teach themselves the real institutional process: research, downside risk, and settlement discipline.'
+        },
+        {
+          selector: '#indexTape',
+          title: 'Global Market Pulse (NIFTY to NASDAQ)',
+          body: 'Markets are connected. Before looking at a single stock, desks check NIFTY 50, SENSEX, S&P 500, and NASDAQ. Hover any index to see what it tracks, or tap it to graph its real history.'
+        },
+        {
+          selector: '#markets',
+          title: 'Live Stock Search & 1m–20Y Charts',
+          body: 'Search any Indian (NSE/BSE) or US stock, hover across the chart to inspect exact dates and prices, and switch from 1m intraday noise to 20Y cycles to see how real businesses compound.'
+        },
+        {
+          selector: '#shockReactionBox',
+          title: 'Test How Macro News Hits a Stock',
+          body: 'Click Crude Oil +10%, US Fed +25 bps, or Global Risk-Off Day to draw a simulated shock curve and read in plain English why that specific sector gains or suffers.'
+        },
+        {
+          selector: '#playbook',
+          title: 'The 5-Step Institutional Playbook',
+          body: 'Tap through steps 01 to 05 to build a repeatable checklist: Market Speed, World News, 20-Year Lens, Downside VaR, and T+1 Settlement Discipline.'
+        },
+        {
+          selector: '#risk',
+          title: 'Practice Bad-Day Risk (VaR) & T+1 Breaks',
+          body: 'Drag the VaR slider to see what a 1-in-20 bad day costs before buying, then add or edit trades in the T+1 table to catch clearing breaks and export an audit CSV. Hover or tap anything anytime for help!'
+        }
+      ];
+
+      const tourCard = document.getElementById('tourCard');
+      const tourStepLabel = document.getElementById('tourStepLabel');
+      const tourTitle = document.getElementById('tourTitle');
+      const tourBody = document.getElementById('tourBody');
+      const tourPrevBtn = document.getElementById('tourPrevBtn');
+      const tourNextBtn = document.getElementById('tourNextBtn');
+      const tourCloseBtn = document.getElementById('tourCloseBtn');
+      let tourIdx = -1;
+      let lastSpot = null;
+
+      function clearSpot() {
+        if (lastSpot) {
+          lastSpot.classList.remove('tour-spotlight');
+          lastSpot = null;
+        }
+      }
+
+      function renderTourStop(idx) {
+        clearSpot();
+        if (idx < 0 || idx >= tourStops.length) {
+          tourCard.classList.add('hidden');
+          tourIdx = -1;
+          return;
+        }
+        tourIdx = idx;
+        const stop = tourStops[idx];
+        const target = document.querySelector(stop.selector);
+        if (target) {
+          target.classList.add('tour-spotlight');
+          lastSpot = target;
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        tourStepLabel.textContent = `Step ${idx + 1} of ${tourStops.length}`;
+        tourTitle.textContent = stop.title;
+        tourBody.textContent = stop.body;
+        tourPrevBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+        tourNextBtn.textContent = idx === tourStops.length - 1 ? 'Done ✓' : 'Next →';
+        tourCard.classList.remove('hidden');
+      }
+
+      window.startGuidedTour = () => renderTourStop(0);
+
+      ['startTourHeroBtn', 'headerTourBtn', 'pillTourBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => renderTourStop(0));
+      });
+      if (tourPrevBtn) tourPrevBtn.addEventListener('click', () => renderTourStop(tourIdx - 1));
+      if (tourNextBtn) tourNextBtn.addEventListener('click', () => renderTourStop(tourIdx + 1));
+      if (tourCloseBtn) tourCloseBtn.addEventListener('click', () => renderTourStop(-1));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && tourIdx !== -1) renderTourStop(-1);
       });
     })();
   </script>

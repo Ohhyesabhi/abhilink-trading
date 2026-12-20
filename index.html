@@ -926,7 +926,7 @@
         shockHtml = `
           <line x1="${lastC[0].toFixed(1)}" y1="${lastC[1].toFixed(1)}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${sColor}" stroke-width="2.5" stroke-dasharray="5 4" />
           <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="${sColor}" stroke="${isDark ? '#111927' : '#ffffff'}" stroke-width="2" />
-          <text x="${(sx + 8).toFixed(1)}" y="${(sy + 4).toFixed(1)}" fill="${sColor}" font-size="11" font-weight="600" font-family="IBM Plex Mono, monospace">${shockPct >= 0 ? '+' : ''}${shockPct.toFixed(1)}%</text>
+          <text x="${sx.toFixed(1)}" y="${(sy - 10).toFixed(1)}" text-anchor="middle" fill="${sColor}" font-size="11" font-weight="600" font-family="IBM Plex Mono, monospace">${shockPct >= 0 ? '+' : ''}${shockPct.toFixed(1)}%</text>
         `;
       }
 
@@ -1007,9 +1007,11 @@
       }
       document.getElementById('chartLoadingOverlay').classList.remove('hidden');
       try {
-        const res = await fetch(`/.netlify/functions/quotes?history=${encodeURIComponent(sym)}&range=${encodeURIComponent(rng)}`);
+        const apiRng = (rng === '1min' || rng === '5min') ? '1d' : (rng === '1h' ? '5d' : rng);
+        const res = await fetch(`/.netlify/functions/quotes?history=${encodeURIComponent(sym)}&range=${encodeURIComponent(apiRng)}`);
         const d = await res.json();
         if (!res.ok || !d.points || !d.points.length) throw new Error('Empty');
+        d.range = rng;
         d.isDemo = false;
         marketState.historyCache[key] = d;
         renderStockChart(d, activeShock);

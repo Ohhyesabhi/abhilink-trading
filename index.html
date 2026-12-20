@@ -308,7 +308,7 @@
         <div data-tip-title="Why Abhishek Built AbhiLINK" data-tip="Created to replace stock-tip culture with real institutional process: research first, risk second, settlement discipline always." class="paper-panel rounded-2xl p-5 space-y-2">
           <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">02 · Why I Built It</div>
           <p class="text-xs sm:text-[13px] text-[#374151] dark:text-slate-300 leading-relaxed">
-            Most people enter markets through tips and hype—never seeing how institutional desks actually research, size downside risk, and settle trades. I built this so anyone willing to teach themselves can practice the real process.
+            Most people discover markets through stock tips, Instagram Reels, or YouTube Shorts—platforms built for entertainment, not your downside risk. I built AbhiLINK as a quiet place to step past the noise and practice how real desks research, size risk, and settle trades.
           </p>
         </div>
 
@@ -444,6 +444,9 @@
                 </button>
                 <button type="button" data-shock="rates" data-tip-title="US Fed +25 bps Hike" data-tip="Simulates higher US interest rates. Makes global borrowing costlier and pulls foreign money out of growth stocks." class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
                   US Fed +25 bps
+                </button>
+                <button type="button" data-shock="fx" data-tip-title="USD/INR +2% (Rupee Fall)" data-tip="Simulates a sudden 2% jump in the US Dollar vs. Indian Rupee. Hurts import-heavy firms while boosting IT & export earners." class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
+                  USD/INR +2% (Rupee Fall)
                 </button>
                 <button type="button" data-shock="crash" data-tip-title="Global Risk-Off Day" data-tip="Simulates a sudden market panic where funds sell liquid stocks together to raise cash." class="shock-btn tap-pill px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#ddd6c8] dark:border-[#223047] hover:border-[#13294b] dark:hover:border-[#d8b878]">
                   Global Risk-Off Day
@@ -762,14 +765,14 @@
     };
 
     const STOCK_PROFILES = {
-      'MRF.NS': { vol: 0.016, shocks: { oil: [-2.8, 'Rubber & petrochemical input costs rise with crude oil, pressuring tyre gross margins in the short term.'], rates: [-0.9, 'Higher US rates can soften foreign institutional flows across Indian mid/large-cap industrials.'], crash: [-4.1, 'High-ticket domestic stocks face sudden liquidity gaps on global risk-off days.'] } },
-      'RELIANCE.NS': { vol: 0.015, shocks: { oil: [1.4, 'Upstream & refining spreads can offset higher crude, making Reliance more resilient than pure oil importers.'], rates: [-1.1, 'Global rate hikes raise discount rates on capital-intensive telecom and retail expansions.'], crash: [-3.8, 'As a heavy NIFTY 50 constituent, passive ETF selling hits Reliance immediately on risk-off days.'] } },
-      'TCS.NS': { vol: 0.014, shocks: { oil: [-0.6, 'IT exporters have minimal direct oil exposure, though a weaker INR can slightly cushion dollar revenue.'], rates: [-1.8, 'Higher US rates slow US banking and enterprise tech spending—TCS’s biggest revenue engine.'], crash: [-3.2, 'Quality cash-generative IT exporters often fall less than cyclicals, but still gap down with US tech.'] } },
-      'HDFCBANK.NS': { vol: 0.014, shocks: { oil: [-1.7, 'Higher oil raises Indian inflation risk, keeping domestic funding costs tighter for banks.'], rates: [-1.3, 'Global yield spikes tighten FII liquidity in India’s largest private-sector bank.'], crash: [-3.9, 'Large liquid financials act as an ATM for foreign funds de-risking emerging markets.'] } },
-      'INFY.NS': { vol: 0.015, shocks: { oil: [-0.5, 'Low direct oil sensitivity; USD/INR moves matter more than crude prices.'], rates: [-2.0, 'US rate hikes tighten discretionary client budgets across North America and Europe.'], crash: [-3.4, 'Tracks NASDAQ sentiment closely when global growth fears spike.'] } },
-      'AAPL': { vol: 0.016, shocks: { oil: [-0.9, 'Higher energy prices squeeze consumer discretionary spending and global supply-chain freight.'], rates: [-1.6, 'Higher Treasury yields reduce the present value of long-duration mega-cap cash flows.'], crash: [-3.6, 'Even defensive mega-caps see swift de-leveraging on global risk-off sessions.'] } },
-      'NVDA': { vol: 0.031, shocks: { oil: [-1.2, 'Data-center power costs and macro inflation fears weigh on high-multiple semiconductors.'], rates: [-3.2, 'High-growth AI leaders are highly sensitive to discount-rate jumps and yield spikes.'], crash: [-6.4, 'High-beta momentum leaders experience outsized drawdowns when funds cut gross exposure.'] } },
-      'MSFT': { vol: 0.015, shocks: { oil: [-0.6, 'Enterprise cloud contracts insulate revenue, though macro sentiment softens.'], rates: [-1.7, 'Long-duration software valuations reprice immediately when 10-year yields jump.'], crash: [-3.3, 'Index-wide selling hits mega-cap tech first because of deep liquidity.'] } }
+      'MRF.NS': { vol: 0.016, shocks: { oil: [-2.8, 'Rubber & petrochemical input costs rise with crude oil, pressuring tyre gross margins in the short term.'], rates: [-0.9, 'Higher US rates can soften foreign institutional flows across Indian mid/large-cap industrials.'], fx: [-1.6, 'A weaker Rupee makes imported natural rubber and crude-linked chemicals costlier, squeezing tyre margins.'], crash: [-4.1, 'High-ticket domestic stocks face sudden liquidity gaps on global risk-off days.'] } },
+      'RELIANCE.NS': { vol: 0.015, shocks: { oil: [1.4, 'Upstream & refining spreads can offset higher crude, making Reliance more resilient than pure oil importers.'], rates: [-1.1, 'Global rate hikes raise discount rates on capital-intensive telecom and retail expansions.'], fx: [0.9, 'Refining and petrochemical exports are dollar-linked, giving Reliance a partial natural hedge when the Rupee falls.'], crash: [-3.8, 'As a heavy NIFTY 50 constituent, passive ETF selling hits Reliance immediately on risk-off days.'] } },
+      'TCS.NS': { vol: 0.014, shocks: { oil: [-0.6, 'IT exporters have minimal direct oil exposure, though a weaker INR can slightly cushion dollar revenue.'], rates: [-1.8, 'Higher US rates slow US banking and enterprise tech spending—TCS’s biggest revenue engine.'], fx: [2.1, 'Over 80% of revenue is billed in USD/foreign currencies while most costs are in INR—a 2% Rupee fall directly lifts operating margins.'], crash: [-3.2, 'Quality cash-generative IT exporters often fall less than cyclicals, but still gap down with US tech.'] } },
+      'HDFCBANK.NS': { vol: 0.014, shocks: { oil: [-1.7, 'Higher oil raises Indian inflation risk, keeping domestic funding costs tighter for banks.'], rates: [-1.3, 'Global yield spikes tighten FII liquidity in India’s largest private-sector bank.'], fx: [-1.2, 'Rapid Rupee weakness often triggers foreign institutional (FII) outflows from India’s most liquid private banks.'], crash: [-3.9, 'Large liquid financials act as an ATM for foreign funds de-risking emerging markets.'] } },
+      'INFY.NS': { vol: 0.015, shocks: { oil: [-0.5, 'Low direct oil sensitivity; USD/INR moves matter more than crude prices.'], rates: [-2.0, 'US rate hikes tighten discretionary client budgets across North America and Europe.'], fx: [2.2, 'Dollar-denominated North America and Europe IT contracts convert into more Rupees, giving Infosys a direct earnings tailwind.'], crash: [-3.4, 'Tracks NASDAQ sentiment closely when global growth fears spike.'] } },
+      'AAPL': { vol: 0.016, shocks: { oil: [-0.9, 'Higher energy prices squeeze consumer discretionary spending and global supply-chain freight.'], rates: [-1.6, 'Higher Treasury yields reduce the present value of long-duration mega-cap cash flows.'], fx: [-0.8, 'A surging US Dollar reduces the dollar value of Apple’s large international iPhone and Services revenue.'], crash: [-3.6, 'Even defensive mega-caps see swift de-leveraging on global risk-off sessions.'] } },
+      'NVDA': { vol: 0.031, shocks: { oil: [-1.2, 'Data-center power costs and macro inflation fears weigh on high-multiple semiconductors.'], rates: [-3.2, 'High-growth AI leaders are highly sensitive to discount-rate jumps and yield spikes.'], fx: [-0.5, 'Global AI chip contracts stay dollar-priced, though a stronger USD slightly tightens overseas enterprise capex.'], crash: [-6.4, 'High-beta momentum leaders experience outsized drawdowns when funds cut gross exposure.'] } },
+      'MSFT': { vol: 0.015, shocks: { oil: [-0.6, 'Enterprise cloud contracts insulate revenue, though macro sentiment softens.'], rates: [-1.7, 'Long-duration software valuations reprice immediately when 10-year yields jump.'], fx: [-0.9, 'Roughly half of Microsoft’s cloud and software revenue is non-US, creating a translation headwind when the Dollar jumps.'], crash: [-3.3, 'Index-wide selling hits mega-cap tech first because of deep liquidity.'] } }
     };
 
     const marketState = {
@@ -915,6 +918,7 @@
         shocks: {
           oil: [-1.4, 'Higher energy costs pressure input margins and raise broad inflation expectations.'],
           rates: [-1.5, 'Higher global yields compress equity multiples across both India and US benchmarks.'],
+          fx: [-0.9, 'A sudden 2% jump in USD/INR raises import bills and tightens foreign flows—hurting importers while helping dollar-earning exporters.'],
           crash: [-4.0, 'On broad risk-off sessions, correlations jump toward 1 and liquid stocks gap lower together.']
         }
       };
@@ -986,7 +990,7 @@
       document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === data.range));
 
       // Compute optional simulated shock extension
-      const prof = STOCK_PROFILES[data.symbol.toUpperCase()] || { shocks: { oil: [-1.4], rates: [-1.5], crash: [-4.0] } };
+      const prof = STOCK_PROFILES[data.symbol.toUpperCase()] || { shocks: { oil: [-1.4], rates: [-1.5], fx: [-0.9], crash: [-4.0] } };
       const shockPct = shockKey && prof.shocks[shockKey] ? prof.shocks[shockKey][0] : null;
       const shockTarget = shockPct !== null ? close * (1 + shockPct / 100) : null;
 
@@ -1250,9 +1254,66 @@
       document.querySelectorAll('.mkt-filter').forEach(x => x.classList.toggle('active', x === b));
       renderWatchlist();
     }));
+    const SHOCK_META = {
+      oil: {
+        label: 'Crude Oil +10%',
+        what: 'Crude oil spikes 10% in a short burst. Because India imports over 80% of its crude, higher oil immediately raises inflation, freight, and raw-material costs across tyres, paints, and aviation—while helping upstream energy producers.'
+      },
+      rates: {
+        label: 'US Fed +25 bps',
+        what: 'The US Federal Reserve raises interest rates by 0.25%. Global borrowing becomes costlier, US Treasury yields rise, and foreign institutional investors often pull capital out of high-multiple growth and emerging-market stocks.'
+      },
+      fx: {
+        label: 'USD/INR +2% (Rupee Fall)',
+        what: 'The US Dollar strengthens 2% against the Indian Rupee. Export earners billed in USD (like Indian IT & pharma) get a direct margin boost, while import-heavy firms and FII-heavy banks face cost and outflow pressure.'
+      },
+      crash: {
+        label: 'Global Risk-Off Day',
+        what: 'A sudden panic session where global funds sell liquid equities across countries simultaneously to raise cash. Correlations jump toward 1—even strong businesses gap down temporarily.'
+      }
+    };
+
+    window.openShockPopup = (sym, shockKey) => {
+      const modal = document.getElementById('shockPopupModal');
+      if (!modal || !shockKey) return;
+      const inst = findInstrument(sym);
+      const meta = SHOCK_META[shockKey] || { label: shockKey, what: 'Macro stress scenario.' };
+      const prof = STOCK_PROFILES[sym.toUpperCase()] || {
+        vol: 0.018,
+        shocks: {
+          oil: [-1.4, 'Higher energy costs pressure input margins and raise broad inflation expectations.'],
+          rates: [-1.5, 'Higher global yields compress equity multiples across both India and US benchmarks.'],
+          fx: [-0.9, 'A sudden 2% jump in USD/INR raises import bills and tightens foreign flows—hurting importers while helping dollar-earning exporters.'],
+          crash: [-4.0, 'On broad risk-off sessions, correlations jump toward 1 and liquid stocks gap lower together.']
+        }
+      };
+      const [pctMove, reason] = prof.shocks[shockKey] || [-1.2, 'Simulated macro sensitivity.'];
+      const rupeeImpact = Math.round(1000000 * (pctMove / 100));
+      const sign = pctMove >= 0 ? '+' : '';
+      const isPos = pctMove >= 0;
+      const badgeCls = isPos
+        ? 'bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#0f764a] dark:text-emerald-300'
+        : 'bg-[#fef2f2] dark:bg-red-950/60 text-[#b42318] dark:text-red-300';
+
+      document.getElementById('shockPopTitle').textContent = `${meta.label} → ${inst.name}`;
+      const badge = document.getElementById('shockPopBadge');
+      badge.className = `font-num text-xs font-semibold px-3 py-1 rounded-full inline-block ${badgeCls}`;
+      badge.textContent = `Modeled 1-Day Move: ${sign}${pctMove.toFixed(1)}% (${sign}₹${Math.abs(rupeeImpact).toLocaleString('en-IN')} on ₹10,00,000)`;
+      document.getElementById('shockPopWhat').textContent = meta.what;
+      document.getElementById('shockPopWhy').textContent = reason;
+      modal.classList.remove('hidden');
+    };
+
+    window.closeShockPopup = () => {
+      const modal = document.getElementById('shockPopupModal');
+      if (modal) modal.classList.add('hidden');
+    };
+
     document.querySelectorAll('.shock-btn').forEach(b => b.addEventListener('click', () => {
-      activeShock = (activeShock === b.dataset.shock) ? null : b.dataset.shock;
+      activeShock = b.dataset.shock;
+      const sym = lastChartPayload ? lastChartPayload.symbol : marketState.activeSymbol;
       if (lastChartPayload) renderStockChart(lastChartPayload, activeShock);
+      window.openShockPopup(sym, activeShock);
     }));
     document.getElementById('clearShockBtn').addEventListener('click', () => {
       activeShock = null;
@@ -1547,6 +1608,36 @@
     fetchLiveQuotes();
   </script>
 
+  <!-- Macro Shock Breakdown Popup (opens on every shock button click) -->
+  <div id="shockPopupModal" class="hidden fixed inset-0 z-[80] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeShockPopup()">
+    <div class="paper-panel rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8c6723] dark:text-[#d8b878]">◆ Practice Simulation · Macro Shock</div>
+          <h4 id="shockPopTitle" class="font-editorial text-2xl font-medium leading-snug mt-1"></h4>
+        </div>
+        <button type="button" onclick="closeShockPopup()" aria-label="Close popup" class="text-sm opacity-60 hover:opacity-100 px-1.5 py-0.5">×</button>
+      </div>
+      <div>
+        <span id="shockPopBadge"></span>
+      </div>
+      <div class="space-y-3 text-xs sm:text-[13px] leading-relaxed text-[#374151] dark:text-slate-300">
+        <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#525b6a] dark:text-slate-400 mb-1">What This Factor Is</div>
+          <p id="shockPopWhat"></p>
+        </div>
+        <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#525b6a] dark:text-slate-400 mb-1">Why It Moves This Stock</div>
+          <p id="shockPopWhy"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <span class="text-[11px] text-[#525b6a] dark:text-slate-400">Dashed line added on the chart.</span>
+        <button type="button" onclick="closeShockPopup()" class="tap-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">View on Chart</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating "What & Why" Micro-Popover -->
   <div id="infoPopover" role="tooltip" aria-hidden="true"></div>
 
@@ -1729,7 +1820,7 @@
         {
           selector: '#welcomeGuide',
           title: 'What AbhiLINK Is & Why I Built It',
-          body: 'AbhiLINK is a 100% free, no-login market learning workspace built by Abhishek Khatri. Most people start with stock tips and hype—this lets anyone teach themselves the real institutional process: research, downside risk, and settlement discipline.'
+          body: 'AbhiLINK is a 100% free, no-login market learning workspace built by Abhishek Khatri. Most people start with stock tips, Reels, or Shorts—platforms built for entertainment, not your risk. This is a calm space to teach yourself real research, downside risk, and T+1 discipline.'
         },
         {
           selector: '#indexTape',
@@ -1744,7 +1835,7 @@
         {
           selector: '#shockReactionBox',
           title: 'Test How Macro News Hits a Stock',
-          body: 'Click Crude Oil +10%, US Fed +25 bps, or Global Risk-Off Day to draw a simulated shock curve and read in plain English why that specific sector gains or suffers.'
+          body: 'Click Crude Oil +10%, US Fed +25 bps, USD/INR +2% (Rupee Fall), or Global Risk-Off Day to open a plain-English shock breakdown and draw a simulated curve on the graph.'
         },
         {
           selector: '#playbook',
@@ -1808,7 +1899,7 @@
       if (tourNextBtn) tourNextBtn.addEventListener('click', () => renderTourStop(tourIdx + 1));
       if (tourCloseBtn) tourCloseBtn.addEventListener('click', () => renderTourStop(-1));
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && tourIdx !== -1) renderTourStop(-1);
+        if (e.key === 'Escape') { if (tourIdx !== -1) renderTourStop(-1); if (window.closeShockPopup) window.closeShockPopup(); }
       });
     })();
   </script>

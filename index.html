@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#152c4e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AbhiLINK" />
   <title>AbhiLINK — Institutional Market Process &amp; Risk Learning Sandbox</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
@@ -10,7 +15,6 @@
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
@@ -193,6 +197,12 @@
           <span id="headerProgressText">0 / 5 Lessons</span>
         </a>
 
+        <!-- Install App Button (shown when installable) -->
+        <button id="installAppBtn" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#152c4e] dark:bg-[#d4b06a] text-white dark:text-[#0b1220] hover:opacity-95 transition whitespace-nowrap">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Install App</span>
+        </button>
+
         <!-- Dark Mode Toggle -->
         <button id="themeToggleBtn" class="p-2 rounded-lg bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] text-[#152c4e] dark:text-[#d4b06a] hover:border-[#9a7228] transition" aria-label="Toggle dark mode" title="Switch Light / Dark Mode">
           <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
@@ -213,20 +223,21 @@
         <a href="#live-markets" class="mob-nav-link px-3 py-2.5 rounded-lg bg-white dark:bg-[#121c2d] border border-[#e5e0d5] dark:border-[#223149] flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-[#0d7a4b] dark:text-emerald-400"></i> Live Markets</a>
         <a href="#risk-lab" class="mob-nav-link px-3 py-2.5 rounded-lg bg-white dark:bg-[#121c2d] border border-[#e5e0d5] dark:border-[#223149] flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-[#9a7228] dark:text-[#d4b06a]"></i> Risk Lab (VaR)</a>
         <a href="#desk-sandbox" class="mob-nav-link px-3 py-2.5 rounded-lg bg-white dark:bg-[#121c2d] border border-[#e5e0d5] dark:border-[#223149] flex items-center gap-2"><i data-lucide="git-branch" class="w-4 h-4 text-[#152c4e] dark:text-sky-400"></i> T+1 Sandbox</a>
+        <a href="#contact" class="mob-nav-link col-span-2 px-3 py-2.5 rounded-lg bg-white dark:bg-[#121c2d] border border-[#e5e0d5] dark:border-[#223149] flex items-center gap-2"><i data-lucide="user-round" class="w-4 h-4 text-[#9a7228] dark:text-[#d4b06a]"></i> Contact, LinkedIn &amp; Research Portfolio</a>
       </div>
       <div class="flex items-center justify-between text-[11px] pt-1 text-[#6c7484] dark:text-slate-400">
         <span id="mobileProgressText" class="font-semibold text-[#152c4e] dark:text-[#d4b06a]">Completed 0 of 5 lessons</span>
-        <button id="openOverviewBtnMob" class="underline font-medium">Watch 90s Overview</button>
+        <button id="openOverviewBtnMob" class="underline font-medium">Watch Overview Video</button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 pt-6 pb-24 sm:py-9 sm:pb-16 space-y-10 sm:space-y-14">
+  <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-8 pb-24 sm:py-12 sm:pb-20 space-y-16 sm:space-y-24">
 
     <!-- 1. HERO SECTION (First 10 Seconds Clarity) -->
     <section class="classic-card accent-top rounded-2xl p-6 sm:p-10 lg:p-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-8 space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] bg-[#faf8f4] dark:bg-[#162236] text-[#9a7228] dark:text-[#d4b06a] border border-[#e5e0d5] dark:border-[#223149]">
             <span>Process Over Tips</span>
@@ -250,7 +261,7 @@
             </a>
             <button id="openOverviewBtn" class="px-5 py-3 rounded-xl bg-[#faf8f4] dark:bg-[#162236] text-[#152c4e] dark:text-slate-100 border border-[#d4cdbe] dark:border-[#2c3f61] text-sm font-semibold hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition inline-flex items-center gap-2">
               <i data-lucide="play-circle" class="w-4 h-4 text-[#9a7228] dark:text-[#d4b06a]"></i>
-              <span>Watch 90-Second Overview</span>
+              <span>Watch Overview Video</span>
             </button>
           </div>
 
@@ -293,7 +304,7 @@
     </section>
 
     <!-- 2. 5-STEP INTERACTIVE GUIDED LEARNING PATH -->
-    <section id="guided-path" class="scroll-mt-24 space-y-5">
+    <section id="guided-path" class="scroll-mt-24 space-y-7">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9a7228] dark:text-[#d4b06a]">Guided Learning Path</span>
@@ -312,7 +323,7 @@
       </div>
 
       <!-- 5-Step Selector Pills -->
-      <div id="stepNavBar" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <div id="stepNavBar" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <button data-step="1" class="step-pill active px-3 py-2.5 rounded-xl border border-[#e5e0d5] dark:border-[#223149] bg-white dark:bg-[#121c2d] text-left text-xs font-medium flex items-center justify-between gap-2">
           <span class="truncate"><strong>1.</strong> Market Speed</span>
           <span class="step-check text-[11px] opacity-60">○</span>
@@ -534,7 +545,7 @@
     </section>
 
     <!-- 3. REAL MARKET DATA ZONE (Live Delayed NSE/BSE + US Quotes & 20-Year Charts) -->
-    <section id="live-markets" class="scroll-mt-24 space-y-5">
+    <section id="live-markets" class="scroll-mt-24 space-y-7">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#eaf7f0] dark:bg-emerald-950/60 text-[#0d7a4b] dark:text-emerald-300 border border-[#bbe5ce] dark:border-emerald-800">
@@ -608,14 +619,27 @@
           </div>
         </div>
 
-        <div class="relative h-64 sm:h-72 w-full">
-          <canvas id="stockHistoryCanvas"></canvas>
+        <!-- Quick Stock Switcher -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-medium text-[#6c7484] dark:text-slate-400 mr-1">Quick view:</span>
+          <button type="button" onclick="loadStockChart('MRF.NS', marketState.selectedRange, false)" class="px-3 py-1 rounded-full text-xs font-medium bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition">MRF</button>
+          <button type="button" onclick="loadStockChart('RELIANCE.NS', marketState.selectedRange, false)" class="px-3 py-1 rounded-full text-xs font-medium bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition">Reliance</button>
+          <button type="button" onclick="loadStockChart('TCS.NS', marketState.selectedRange, false)" class="px-3 py-1 rounded-full text-xs font-medium bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition">TCS</button>
+          <button type="button" onclick="loadStockChart('AAPL', marketState.selectedRange, false)" class="px-3 py-1 rounded-full text-xs font-medium bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition">Apple</button>
+          <button type="button" onclick="loadStockChart('NVDA', marketState.selectedRange, false)" class="px-3 py-1 rounded-full text-xs font-medium bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition">NVIDIA</button>
+          <button type="button" onclick="loadStockChart('^NSEI', marketState.selectedRange, false)" class="px-3 py-1 rounded-full text-xs font-medium bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition">NIFTY 50</button>
+        </div>
+
+        <!-- Interactive Native SVG Graph (Zero External CDN Dependency) -->
+        <div id="stockChartSvgWrap" class="relative h-[260px] sm:h-[330px] w-full rounded-xl bg-[#fcfbf8] dark:bg-[#0e1626] border border-[#efeae0] dark:border-[#1e2d44] p-2 sm:p-4 select-none">
+          <svg id="stockHistorySvg" class="w-full h-full overflow-visible" viewBox="0 0 800 300" preserveAspectRatio="none"></svg>
+          <div id="chartHoverTooltip" class="hidden pointer-events-none absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-[#152c4e] dark:bg-[#f7f5f0] text-white dark:text-[#0b1220] text-xs font-mono-num shadow-md"></div>
           <div id="chartLoadingOverlay" class="hidden absolute inset-0 bg-white/75 dark:bg-[#121c2d]/80 backdrop-blur-[1px] flex items-center justify-center rounded-xl text-xs font-semibold text-[#152c4e] dark:text-[#d4b06a]">
             Loading historical series...
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[#e5e0d5] dark:border-[#223149] text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#e5e0d5] dark:border-[#223149] text-xs">
           <div class="rounded-lg p-2.5 bg-[#faf8f4] dark:bg-[#162236]"><span class="text-[10px] uppercase text-[#6c7484] dark:text-slate-400 block">Period Open</span><span id="chartStatOpen" class="font-mono-num font-bold">—</span></div>
           <div class="rounded-lg p-2.5 bg-[#faf8f4] dark:bg-[#162236]"><span class="text-[10px] uppercase text-[#6c7484] dark:text-slate-400 block">Period High</span><span id="chartStatHigh" class="font-mono-num font-bold">—</span></div>
           <div class="rounded-lg p-2.5 bg-[#faf8f4] dark:bg-[#162236]"><span class="text-[10px] uppercase text-[#6c7484] dark:text-slate-400 block">Period Low</span><span id="chartStatLow" class="font-mono-num font-bold">—</span></div>
@@ -659,7 +683,7 @@
     </section>
 
     <!-- 4. INTERACTIVE RISK LAB (Plain-English Value at Risk) -->
-    <section id="risk-lab" class="scroll-mt-24 space-y-5">
+    <section id="risk-lab" class="scroll-mt-24 space-y-7">
       <div>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#fef6ec] dark:bg-amber-950/50 text-[#9a4d0e] dark:text-amber-300 border border-[#f4d6b0] dark:border-amber-800">◆ Practice Simulation</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#141923] dark:text-white mt-1.5">Downside Risk (95% VaR) in Plain English</h2>
@@ -726,13 +750,13 @@
     </section>
 
     <!-- 5. T+1 RECONCILIATION & PRACTICE SANDBOX -->
-    <section id="desk-sandbox" class="scroll-mt-24 space-y-5">
+    <section id="desk-sandbox" class="scroll-mt-24 space-y-7">
       <div>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#fef6ec] dark:bg-amber-950/50 text-[#9a4d0e] dark:text-amber-300 border border-[#f4d6b0] dark:border-amber-800">◆ Practice Simulation</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#141923] dark:text-white mt-1.5">T+1 Settlement Reconciliation &amp; Audit Sandbox</h2>
       </div>
 
-      <div class="classic-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="classic-card rounded-2xl p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="serif-title text-xl font-bold text-[#141923] dark:text-white">Catch Trade Mismatches Before T+1 Settlement</h3>
@@ -761,6 +785,69 @@
       </div>
     </section>
 
+
+    <!-- 5. CONTACT & RESEARCH PORTFOLIO -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="classic-card rounded-2xl p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e5e0d5] dark:border-[#223149] pb-5">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9a7228] dark:text-[#d4b06a]">Contact &amp; Creator</span>
+            <h2 class="serif-title text-2xl sm:text-3xl font-bold text-[#141923] dark:text-white">Built by Abhishek Khatri</h2>
+            <p class="text-sm text-[#475061] dark:text-slate-300 max-w-2xl">
+              Explore my independent equity research, valuation models, and source code—or connect directly below.
+            </p>
+          </div>
+          <span class="text-xs font-medium text-[#6c7484] dark:text-slate-400">Bengaluru, India</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://abhishek-khatri-research-desk.netlify.app/" target="_blank" rel="noopener noreferrer"
+             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#152c4e] dark:bg-[#d4b06a] text-white dark:text-[#0b1220] flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">Research Portfolio</div>
+              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">DCF, Comps &amp; VaR Desk</div>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/abhishek-khatri-70a184230" target="_blank" rel="noopener noreferrer"
+             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">LinkedIn</div>
+              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">Abhishek Khatri</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/Ohhyesabhi/abhilink-trading" target="_blank" rel="noopener noreferrer"
+             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#141923] dark:bg-[#223149] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">GitHub</div>
+              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">Ohhyesabhi / abhilink</div>
+            </div>
+          </a>
+
+          <a href="mailto:abhishekkhatri4861@outlook.com"
+             class="group p-4 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149] hover:border-[#152c4e] dark:hover:border-[#d4b06a] transition flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#0d7a4b] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[#141923] dark:text-white group-hover:underline">Email</div>
+              <div class="text-xs text-[#6c7484] dark:text-slate-400 truncate mt-0.5">abhishekkhatri4861@outlook.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Permanent Honesty & Educational Footer -->
@@ -782,18 +869,21 @@
   </footer>
 
   <!-- 90-Second Visual Overview Modal -->
-  <div id="overviewModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="classic-card rounded-2xl max-w-xl w-full p-6 space-y-4 fade-in">
+  <div id="overviewModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="classic-card rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 fade-in my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-[#e5e0d5] dark:border-[#223149] pb-3">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#9a7228] dark:text-[#d4b06a]">90-Second Overview</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#9a7228] dark:text-[#d4b06a]">2-Minute Video Overview</span>
           <h3 class="serif-title text-xl font-bold text-[#141923] dark:text-white">How Institutional Desks Actually Work</h3>
         </div>
         <button id="closeOverviewBtn" class="p-1.5 rounded-lg hover:bg-[#faf8f4] dark:hover:bg-[#162236]" aria-label="Close overview">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="space-y-3 text-xs sm:text-sm text-[#475061] dark:text-slate-300 leading-relaxed">
+      <div id="overviewVideoWrap" class="rounded-xl overflow-hidden bg-[#0b1220] border border-[#e5e0d5] dark:border-[#223149] aspect-video shadow-sm">
+        <video id="overviewVideo" class="w-full h-full object-contain" controls playsinline preload="metadata" src="overview-video.mp4"></video>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#475061] dark:text-slate-300 leading-relaxed">
         <div class="p-3 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149]"><strong>1. Milliseconds:</strong> Global news reprices exchanges and risk engines in &lt; 185 ms—faster than a human blink.</div>
         <div class="p-3 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149]"><strong>2. World News First:</strong> Central banks, oil, currencies, and geopolitics drive markets before any single stock tip.</div>
         <div class="p-3 rounded-xl bg-[#faf8f4] dark:bg-[#162236] border border-[#e5e0d5] dark:border-[#223149]"><strong>3. 20-Year Context:</strong> Study how businesses behave across real booms and crashes—knowing history never guarantees the future.</div>
@@ -810,7 +900,7 @@
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('abhilink_theme', isDark ? 'dark' : 'light'); } catch (e) {}
-      if (stockChartInstance) renderStockChart(lastChartPayload);
+      if (lastChartPayload) renderStockChart(lastChartPayload);
     });
 
     // ---------- MOBILE MENU ----------
@@ -820,8 +910,19 @@
 
     // ---------- OVERVIEW MODAL ----------
     const overviewModal = document.getElementById('overviewModal');
+    const overviewVideo = document.getElementById('overviewVideo');
+    const overviewVideoWrap = document.getElementById('overviewVideoWrap');
+    if (overviewVideo) {
+      overviewVideo.addEventListener('error', () => {
+        if (overviewVideoWrap) overviewVideoWrap.classList.add('hidden');
+      });
+    }
     const openOv = () => overviewModal.classList.remove('hidden');
-    const closeOv = () => overviewModal.classList.add('hidden');
+    const closeOv = () => {
+      overviewModal.classList.add('hidden');
+      if (overviewVideo) { try { overviewVideo.pause(); } catch (e) {} }
+    };
+    overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) closeOv(); });
     document.getElementById('openOverviewBtn').addEventListener('click', openOv);
     document.getElementById('openOverviewBtnMob').addEventListener('click', () => { mobileMenu.classList.add('hidden'); openOv(); });
     document.getElementById('closeOverviewBtn').addEventListener('click', closeOv);
@@ -1243,27 +1344,105 @@
 
       document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b.dataset.tf === data.range));
 
-      const ctx = document.getElementById('stockHistoryCanvas').getContext('2d');
-      if (stockChartInstance) stockChartInstance.destroy();
-      const grad = ctx.createLinearGradient(0, 0, 0, 260);
-      grad.addColorStop(0, up ? 'rgba(13,122,75,0.18)' : 'rgba(180,35,24,0.16)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      const svg = document.getElementById('stockHistorySvg');
+      const tip = document.getElementById('chartHoverTooltip');
+      if (!svg || !data.points || !data.points.length) return;
 
-      stockChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: data.points.map(pt => new Date(pt.t).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: data.range === '1d' ? undefined : '2-digit' })),
-          datasets: [{ data: data.points.map(pt => pt.close), borderColor: lineColor, backgroundColor: grad, borderWidth: 2, fill: true, pointRadius: 0, tension: 0.18 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
-          scales: {
-            x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: isDark ? '#94a3b8' : '#6c7484', font: { size: 10 } } },
-            y: { position: 'right', grid: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(21,44,78,0.06)' }, ticks: { color: isDark ? '#94a3b8' : '#6c7484', font: { size: 10 } } }
-          }
+      const pts = data.points;
+      const W = 800, H = 300;
+      const padL = 12, padR = 82, padT = 18, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = pts.map(p => Number(p.close));
+      let minV = Math.min(...vals), maxV = Math.max(...vals);
+      if (maxV === minV) { maxV += 1; minV -= 1; }
+      const rangeV = maxV - minV;
+      minV -= rangeV * 0.06;
+      maxV += rangeV * 0.06;
+
+      const xAt = i => padL + (pts.length === 1 ? plotW / 2 : (i / (pts.length - 1)) * plotW);
+      const yAt = v => padT + (1 - (v - minV) / (maxV - minV)) * plotH;
+
+      const coords = pts.map((p, i) => [xAt(i), yAt(Number(p.close))]);
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0][0].toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+      const gridColor = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(21,44,78,0.08)';
+      const textColor = isDark ? '#94a3b8' : '#6c7484';
+      const fillTop = up ? (isDark ? 'rgba(34,197,94,0.28)' : 'rgba(13,122,75,0.20)') : (isDark ? 'rgba(248,113,113,0.26)' : 'rgba(180,35,24,0.18)');
+
+      let gridHtml = '';
+      for (let g = 0; g <= 3; g++) {
+        const frac = g / 3;
+        const y = padT + frac * plotH;
+        const val = maxV - frac * (maxV - minV);
+        const label = curr + (val >= 1000 ? Math.round(val).toLocaleString() : val.toFixed(1));
+        gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridColor}" stroke-width="1" />`;
+        gridHtml += `<text x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" fill="${textColor}" font-size="11" font-family="IBM Plex Mono, monospace">${label}</text>`;
+      }
+
+      let xAxisHtml = '';
+      const tickCount = Math.min(5, pts.length);
+      for (let k = 0; k < tickCount; k++) {
+        const idx = tickCount === 1 ? 0 : Math.round((k / (tickCount - 1)) * (pts.length - 1));
+        const x = xAt(idx);
+        const dStr = new Date(pts[idx].t).toLocaleDateString('en-IN', { month: 'short', year: data.range === '1d' ? undefined : '2-digit', day: data.range === '1d' || data.range === '1m' ? '2-digit' : undefined });
+        const anchor = k === 0 ? 'start' : (k === tickCount - 1 ? 'end' : 'middle');
+        xAxisHtml += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="${textColor}" font-size="11" font-family="Inter, sans-serif">${dStr}</text>`;
+      }
+
+      const lastC = coords[coords.length - 1];
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="abhilinkAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${fillTop}" />
+            <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${xAxisHtml}
+        <path d="${areaPath}" fill="url(#abhilinkAreaGrad)" />
+        <path d="${linePath}" fill="none" stroke="${lineColor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx="${lastC[0].toFixed(1)}" cy="${lastC[1].toFixed(1)}" r="4.5" fill="${lineColor}" stroke="${isDark ? '#0e1626' : '#fcfbf8'}" stroke-width="2" />
+        <line id="svgCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${lineColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0" />
+        <circle id="svgHoverDot" cx="0" cy="0" r="5" fill="${lineColor}" stroke="${isDark ? '#0e1626' : '#ffffff'}" stroke-width="2" opacity="0" />
+        <rect id="svgHitBox" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair" />
+      `;
+
+      const hit = document.getElementById('svgHitBox');
+      const cross = document.getElementById('svgCrosshair');
+      const dot = document.getElementById('svgHoverDot');
+
+      const showAtClientX = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const ratio = Math.max(0, Math.min(1, (relX - padL) / plotW));
+        const idx = Math.round(ratio * (pts.length - 1));
+        const pt = pts[idx];
+        const [cx, cy] = coords[idx];
+        cross.setAttribute('x1', cx.toFixed(1));
+        cross.setAttribute('x2', cx.toFixed(1));
+        cross.setAttribute('opacity', '0.75');
+        dot.setAttribute('cx', cx.toFixed(1));
+        dot.setAttribute('cy', cy.toFixed(1));
+        dot.setAttribute('opacity', '1');
+        if (tip) {
+          const dt = new Date(pt.t).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+          tip.textContent = `${dt}  ·  ${curr}${Number(pt.close).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          tip.classList.remove('hidden');
         }
-      });
+      };
+      const hideHover = () => {
+        cross.setAttribute('opacity', '0');
+        dot.setAttribute('opacity', '0');
+        if (tip) tip.classList.add('hidden');
+      };
+
+      hit.onmousemove = (e) => showAtClientX(e.clientX);
+      hit.ontouchmove = (e) => { if (e.touches && e.touches[0]) showAtClientX(e.touches[0].clientX); };
+      hit.onmouseleave = hideHover;
+      hit.ontouchend = hideHover;
     }
 
     const canCallNetlify = () => window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent');
@@ -1417,7 +1596,7 @@
     });
 
     // ---------- BOOT ----------
-    if (window.lucide) lucide.createIcons();
+    if (window.lucide) if (window.lucide) lucide.createIcons();
     updateProgressUI();
     updateVaR(1000000);
     updateMarketClocks();
@@ -1427,6 +1606,27 @@
     renderRecon();
     loadStockChart('MRF.NS', '1y', false);
     fetchLiveQuotes();
+
+    // ---------- PWA INSTALL & SERVICE WORKER ----------
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) { installBtn.classList.remove('hidden'); installBtn.classList.add('inline-flex'); }
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+    }
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:' && !window.location.hostname.includes('googleusercontent')) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>

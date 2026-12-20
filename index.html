@@ -654,9 +654,11 @@
       <!-- Zerodha-Style Interactive Stock Historical Chart (Up to 20 Years & MAX) -->
       <div id="stockChartPanel" class="glass-panel rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 pb-3 border-b border-[#e8eaef]">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 id="chartStockSymbol" class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">RELIANCE.NS</h2>
+          <div class="flex items-start gap-3.5">
+            <div id="chartStockLogo" class="w-12 h-12 rounded-xl bg-white border border-[#e2e4e9] shadow-sm flex items-center justify-center overflow-hidden shrink-0 mt-0.5"></div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="chartStockSymbol" class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">RELIANCE.NS</h2>
               <span id="chartStockExchange" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#fef6ec] text-[#9a4d0e] border border-[#f4d6b0]">NSE India</span>
               <span id="chartDataSourceBadge" class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#f1f3f6] text-[#4b5563] border border-[#e2e4e9]">Historical Chart</span>
             </div>
@@ -665,6 +667,7 @@
               <span id="chartStockPrice" class="text-2xl sm:text-3xl font-bold text-[#111827] font-mono-num">₹1,298.50</span>
               <span id="chartStockReturn" class="text-xs sm:text-sm font-semibold font-mono-num text-[#0d7a4b]">+16.40 (+1.28%)</span>
               <span id="chartPeriodLabel" class="text-[11px] text-[#6b7280]">past 1Y</span>
+            </div>
             </div>
           </div>
 
@@ -1715,6 +1718,7 @@
       },
       stocks: [
         { symbol: 'RELIANCE.NS', name: 'Reliance Industries', market: 'NSE', currency: '₹', price: 1246.00, change: 2.00, pct: 0.16 },
+        { symbol: 'MRF.NS', name: 'MRF Limited', market: 'NSE', currency: '₹', price: 131825.00, change: 1135.00, pct: 0.87 },
         { symbol: 'TCS.NS', name: 'Tata Consultancy Services', market: 'NSE', currency: '₹', price: 2540.00, change: 44.90, pct: 1.80 },
         { symbol: 'HDFCBANK.NS', name: 'HDFC Bank', market: 'NSE', currency: '₹', price: 876.45, change: -1.05, pct: -0.12 },
         { symbol: 'INFY.NS', name: 'Infosys', market: 'NSE', currency: '₹', price: 1894.30, change: 11.20, pct: 0.59 },
@@ -1725,6 +1729,7 @@
         { symbol: 'LT.NS', name: 'Larsen & Toubro', market: 'NSE', currency: '₹', price: 3682.50, change: 41.00, pct: 1.13 },
         { symbol: 'BAJFINANCE.NS', name: 'Bajaj Finance', market: 'NSE', currency: '₹', price: 7185.00, change: -52.40, pct: -0.72 },
         { symbol: 'RELIANCE.BO', name: 'Reliance Industries (BSE)', market: 'BSE', currency: '₹', price: 1246.20, change: 2.15, pct: 0.17 },
+        { symbol: 'MRF.BO', name: 'MRF Limited (BSE)', market: 'BSE', currency: '₹', price: 131810.00, change: 1120.00, pct: 0.86 },
         { symbol: 'TCS.BO', name: 'Tata Consultancy Services (BSE)', market: 'BSE', currency: '₹', price: 2540.50, change: 45.10, pct: 1.81 },
         { symbol: 'HDFCBANK.BO', name: 'HDFC Bank (BSE)', market: 'BSE', currency: '₹', price: 876.60, change: -0.95, pct: -0.11 },
         { symbol: 'INFY.BO', name: 'Infosys (BSE)', market: 'BSE', currency: '₹', price: 1894.80, change: 11.40, pct: 0.61 },
@@ -1741,6 +1746,64 @@
     };
 
     let stockHistoryChartInstance = null;
+
+    const COMPANY_LOGO_DOMAINS = {
+      MRF: 'mrftyres.com', RELIANCE: 'ril.com', TCS: 'tcs.com', HDFCBANK: 'hdfcbank.com',
+      INFY: 'infosys.com', ICICIBANK: 'icicibank.com', SBIN: 'sbi.co.in', BHARTIARTL: 'airtel.in',
+      ITC: 'itcportal.com', LT: 'larsentoubro.com', BAJFINANCE: 'bajajfinserv.in',
+      TATAMOTORS: 'tatamotors.com', TMPV: 'tatamotors.com', TMCV: 'tatamotors.com',
+      TATASTEEL: 'tatasteel.com', MARUTI: 'marutisuzuki.com', SUNPHARMA: 'sunpharma.com',
+      WIPRO: 'wipro.com', HCLTECH: 'hcltech.com', ASIANPAINT: 'asianpaints.com',
+      TITAN: 'titancompany.in', ADANIENT: 'adani.com', ADANIPORTS: 'adaniports.com',
+      KOTAKBANK: 'kotak.com', AXISBANK: 'axisbank.com', NTPC: 'ntpc.co.in',
+      ONGC: 'ongcindia.com', COALINDIA: 'coalindia.in', ZOMATO: 'zomato.com',
+      ETERNAL: 'zomato.com', SWIGGY: 'swiggy.com', PAYTM: 'paytm.com',
+      HAL: 'hal-india.co.in', BEL: 'bel-india.in', IRCTC: 'irctc.co.in',
+      DRREDDY: 'drreddys.com', CIPLA: 'cipla.com', NESTLEIND: 'nestle.in',
+      HINDUNILVR: 'hul.co.in', ULTRACEMCO: 'ultratechcement.com', POWERGRID: 'powergrid.in',
+      M_M: 'mahindra.com', 'M&M': 'mahindra.com', BAJAJ_AUTO: 'bajajauto.com',
+      AAPL: 'apple.com', MSFT: 'microsoft.com', NVDA: 'nvidia.com',
+      GOOGL: 'google.com', GOOG: 'google.com', AMZN: 'amazon.com',
+      META: 'meta.com', TSLA: 'tesla.com', NFLX: 'netflix.com',
+      BLK: 'blackrock.com', JPM: 'jpmorganchase.com', GS: 'goldmansachs.com',
+      V: 'visa.com', MA: 'mastercard.com', WMT: 'walmart.com',
+      DIS: 'thewaltdisneycompany.com', AMD: 'amd.com', INTC: 'intel.com',
+      IBM: 'ibm.com', ORCL: 'oracle.com', CRM: 'salesforce.com',
+      '^NSEI': 'nseindia.com', '^BSESN': 'bseindia.com', '^GSPC': 'spglobal.com', '^IXIC': 'nasdaq.com'
+    };
+
+    function handleLogoError(imgEl) {
+      const nextUrl = imgEl.dataset.next;
+      if (nextUrl) {
+        imgEl.dataset.next = '';
+        imgEl.src = nextUrl;
+      } else {
+        imgEl.outerHTML = imgEl.dataset.fb || '';
+      }
+    }
+
+    function getCompanyLogoHtml(symbol, name, sizePx = 28) {
+      const sym = (symbol || '').toUpperCase();
+      const base = sym.replace(/\.(NS|BO)$/i, '');
+      const domain = COMPANY_LOGO_DOMAINS[sym] || COMPANY_LOGO_DOMAINS[base];
+      const initials = (base.replace(/[^A-Z0-9]/g, '') || 'ST').slice(0, 2);
+      const exch = getExchangeInfo(sym);
+      const bgCls = exch.code === 'NSE' ? 'bg-[#fef6ec] text-[#9a4d0e]'
+                  : exch.code === 'BSE' ? 'bg-[#f4f0f8] text-[#5b2c82]'
+                  : 'bg-[#eef3f9] text-[#1b365d]';
+      const fallback = `<span class="w-full h-full flex items-center justify-center font-bold ${bgCls}" style="font-size:${Math.max(10, Math.round(sizePx * 0.36))}px">${initials}</span>`;
+      // Primary: crisp vector/HD SVG & PNG stock logos for all NSE, BSE & US tickers
+      // Fallback: HD transparent PNG by company domain -> clean initials badge
+      const isIndex = sym.startsWith('^');
+      const primaryUrl = isIndex
+        ? (domain ? `https://api.companyenrich.com/logo/${encodeURIComponent(domain)}` : '')
+        : `https://api.dharun.dev/v1/logos/${encodeURIComponent(base)}`;
+      const secondaryUrl = (!isIndex && domain)
+        ? `https://api.companyenrich.com/logo/${encodeURIComponent(domain)}`
+        : '';
+      if (!primaryUrl) return fallback;
+      return `<img src="${primaryUrl}" alt="${base}" loading="lazy" class="w-full h-full object-contain p-1" onerror="handleLogoError(this)" data-next="${secondaryUrl}" data-fb='${fallback.replace(/'/g, "&#39;")}' />`;
+    }
 
     function findAnyMarketInstrument(symbol) {
       const sym = (symbol || '').toUpperCase();
@@ -1840,7 +1903,7 @@
       const currSym = (data.currency === 'INR' || inst.currency === '₹') ? '₹' : '$';
       const exch = getExchangeInfo(data.symbol);
       const up = data.stats.change >= 0;
-      const sign = up ? '+' : '';
+      const sign = up ? '+' : '-';
       const lineColor = up ? '#0d7a4b' : '#c22d2d';
       const fillTop = up ? 'rgba(13, 122, 75, 0.14)' : 'rgba(194, 45, 45, 0.12)';
       const fillBottom = up ? 'rgba(13, 122, 75, 0.0)' : 'rgba(194, 45, 45, 0.0)';
@@ -1852,6 +1915,8 @@
       };
 
       document.getElementById('chartStockSymbol').textContent = data.symbol;
+      const logoEl = document.getElementById('chartStockLogo');
+      if (logoEl) logoEl.innerHTML = getCompanyLogoHtml(data.symbol, data.name || inst.name, 48);
       document.getElementById('chartStockName').textContent = data.name || inst.name;
       const exchEl = document.getElementById('chartStockExchange');
       exchEl.textContent = exch.label;
@@ -1868,7 +1933,7 @@
 
       document.getElementById('chartStockPrice').textContent = `${currSym}${data.stats.close.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       const retEl = document.getElementById('chartStockReturn');
-      retEl.textContent = `${sign}${currSym}${Math.abs(data.stats.change).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${data.stats.pct.toFixed(2)}%)`;
+      retEl.textContent = `${sign}${currSym}${Math.abs(data.stats.change).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${Math.abs(data.stats.pct).toFixed(2)}%)`;
       retEl.className = `text-xs sm:text-sm font-semibold font-mono-num ${up ? 'text-[#0d7a4b]' : 'text-[#c22d2d]'}`;
       document.getElementById('chartPeriodLabel').textContent = rangeLabels[data.range] || data.range.toUpperCase();
 
@@ -2125,7 +2190,12 @@
         const tr = document.createElement('tr');
         tr.className = `${isSelected ? 'bg-[#eef3f9]/80' : 'hover:bg-[#f8f9fb]'} transition cursor-pointer`;
         tr.innerHTML = `
-          <td class="py-2.5 px-2.5 font-bold text-[#111827]">${st.symbol}</td>
+          <td class="py-2.5 px-2.5 font-bold text-[#111827]">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-white border border-[#e2e4e9] flex items-center justify-center overflow-hidden shrink-0">${getCompanyLogoHtml(st.symbol, st.name, 28)}</div>
+              <span>${st.symbol}</span>
+            </div>
+          </td>
           <td class="py-2.5 px-2.5 font-sans text-[#374151]">${st.name}</td>
           <td class="py-2.5 px-2.5 font-sans"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${exch.badgeClass}">${exch.label}</span></td>
           <td class="py-2.5 px-2.5 text-right text-[#111827] font-semibold">${st.currency}${st.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>

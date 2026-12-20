@@ -325,7 +325,7 @@
       </div>
 
       <!-- Quiet Live Index Tape -->
-      <div class="mt-12 pt-6 hairline-t grid grid-cols-2 lg:grid-cols-4 gap-6 reveal" id="indexTape"></div>
+      <div class="mt-12 pt-6 hairline-t grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 reveal" id="indexTape"></div>
     </section>
 
     <!-- 2. INTERACTIVE MARKET & REACTION DESK (THE CENTERPIECE) -->
@@ -795,10 +795,46 @@
       historyCache: {},
       yearRangeCache: {},
       indices: [
-        { symbol: '^NSEI', name: 'NIFTY 50', region: 'India', price: 25728.55, change: 61.85, pct: 0.24, currency: '', tip: 'India’s top 50 NSE companies. Tap to load its chart—shows the overall mood of Indian equities.' },
-        { symbol: '^BSESN', name: 'BSE SENSEX', region: 'India', price: 83654.40, change: 117.10, pct: 0.14, currency: '', tip: 'India’s oldest stock market benchmark tracking 30 largest BSE-listed companies. Tap to open its live chart.' },
-        { symbol: '^GSPC', name: 'S&P 500', region: 'US', price: 7301.33, change: 105.12, pct: 1.46, currency: '', tip: '500 largest US companies. Global risk barometer—moves here ripple into India at 9:15 AM IST.' },
-        { symbol: '^IXIC', name: 'NASDAQ', region: 'US', price: 24888.18, change: 468.90, pct: 1.92, currency: '', tip: 'US tech-heavy index. Directly impacts Indian IT stocks (TCS, Infosys) and global growth sentiment.' }
+        {
+          symbol: '^NSEI', name: 'NIFTY 50', exchange: 'NSE India', region: 'India',
+          price: 25728.55, change: 61.85, pct: 0.24, currency: '',
+          founded: 'Launched Apr 22, 1996 (Base: Nov 1995 = 1,000)',
+          what: 'Tracks India’s 50 largest, most liquid companies across key sectors on the National Stock Exchange (NSE).',
+          why: 'India’s primary institutional benchmark—measures overall equity health, fund performance, and foreign (FII) flows.',
+          tip: 'India’s top 50 NSE companies (founded 1996). Click for full breakdown & live chart.'
+        },
+        {
+          symbol: '^BSESN', name: 'BSE SENSEX', exchange: 'BSE India', region: 'India',
+          price: 83654.40, change: 117.10, pct: 0.14, currency: '',
+          founded: 'Launched Jan 1986 (Base: 1978–79 = 100)',
+          what: 'Tracks 30 flagship, financially sound companies listed on the Bombay Stock Exchange (Asia’s oldest exchange).',
+          why: 'India’s oldest market barometer—shows long-term blue-chip corporate strength and domestic market confidence.',
+          tip: '30 flagship BSE companies (founded 1986). Click for full breakdown & live chart.'
+        },
+        {
+          symbol: '^NSEBANK', name: 'NIFTY BANK', exchange: 'NSE India', region: 'India',
+          price: 53420.00, change: 215.40, pct: 0.40, currency: '',
+          founded: 'Launched 2003 (NSE Indices)',
+          what: 'Tracks India’s 12 largest, most liquid banking stocks—including HDFC Bank, ICICI Bank, SBI, and Kotak.',
+          why: 'Banks are the credit engine of India’s economy—NIFTY BANK reacts fastest to RBI rate moves, liquidity, and FII flows.',
+          tip: 'India’s 12 leading banks (founded 2003). Click for full breakdown & live chart.'
+        },
+        {
+          symbol: '^GSPC', name: 'S&P 500', exchange: 'US Benchmark', region: 'US',
+          price: 7301.33, change: 105.12, pct: 1.46, currency: '',
+          founded: 'Launched 1957 (Standard & Poor’s)',
+          what: 'Tracks 500 of the largest publicly traded US companies across technology, finance, healthcare, and industry.',
+          why: 'The world’s #1 risk barometer—overnight moves here set the opening mood for Indian markets at 9:15 AM IST.',
+          tip: '500 largest US companies (founded 1957). Click for full breakdown & live chart.'
+        },
+        {
+          symbol: '^IXIC', name: 'NASDAQ', exchange: 'US Tech & Growth', region: 'US',
+          price: 24888.18, change: 468.90, pct: 1.92, currency: '',
+          founded: 'Launched 1971 (First Electronic Exchange)',
+          what: 'Tracks companies on the Nasdaq exchange, heavily weighted toward global technology, AI, and high-growth leaders.',
+          why: 'Signals global tech and interest-rate appetite—sharp moves here ripple directly into Indian IT stocks like TCS and Infosys.',
+          tip: 'US tech-heavy benchmark (founded 1971). Click for full breakdown & live chart.'
+        }
       ],
       stocks: [
         { symbol: 'MRF.NS', name: 'MRF Limited', region: 'INDIA', exchange: 'NSE', price: 131825.00, change: 1135.00, pct: 0.87, currency: '₹' },
@@ -837,13 +873,44 @@
         || { symbol: s, name: s, region: s.endsWith('.NS') || s.endsWith('.BO') ? 'INDIA' : 'US', exchange: s.endsWith('.BO') ? 'BSE' : (s.endsWith('.NS') ? 'NSE' : 'US'), price: 100, change: 0, pct: 0, currency: (s.endsWith('.NS') || s.endsWith('.BO')) ? '₹' : '$' };
     }
 
+    window.openIndexPopup = (sym) => {
+      const idx = marketState.indices.find(x => x.symbol.toUpperCase() === String(sym || '').toUpperCase());
+      if (!idx) return;
+      loadStockChart(idx.symbol, marketState.selectedRange);
+      const modal = document.getElementById('indexInfoModal');
+      if (!modal) return;
+      const up = idx.pct >= 0;
+      const sign = up ? '+' : '';
+      const badgeCls = up
+        ? 'bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#0f764a] dark:text-emerald-300'
+        : 'bg-[#fef2f2] dark:bg-red-950/60 text-[#b42318] dark:text-red-300';
+      document.getElementById('idxPopEyebrow').textContent = `● Market Benchmark · ${idx.exchange || idx.region}`;
+      document.getElementById('idxPopTitle').textContent = idx.name;
+      const badge = document.getElementById('idxPopBadge');
+      badge.className = `font-num text-xs font-semibold px-3 py-1 rounded-full inline-block ${badgeCls}`;
+      badge.textContent = `${idx.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sign}${idx.pct.toFixed(2)}%)`;
+      document.getElementById('idxPopFounded').textContent = idx.founded;
+      document.getElementById('idxPopWhat').textContent = idx.what;
+      document.getElementById('idxPopWhy').textContent = idx.why;
+      modal.classList.remove('hidden');
+    };
+
+    window.closeIndexPopup = (scrollToChart = false) => {
+      const modal = document.getElementById('indexInfoModal');
+      if (modal) modal.classList.add('hidden');
+      if (scrollToChart) {
+        const m = document.getElementById('markets');
+        if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
     function renderIndexTape() {
       const el = document.getElementById('indexTape');
       el.innerHTML = marketState.indices.map(idx => {
         const up = idx.pct >= 0;
         const sign = up ? '+' : '';
         return `
-          <button type="button" onclick="loadStockChart('${idx.symbol}', marketState.selectedRange)" data-tip-title="${idx.name} (${idx.region})" data-tip="${idx.tip}" data-pop-tap="true" class="tap-pill text-left group">
+          <button type="button" onclick="openIndexPopup('${idx.symbol}')" data-tip-title="${idx.name} (${idx.region})" data-tip="${idx.tip}" class="tap-pill text-left group">
             <div class="text-[11px] uppercase tracking-wider text-[#525b6a] dark:text-slate-400 group-hover:text-[#111827] dark:group-hover:text-white transition">${idx.name} · ${idx.region}</div>
             <div class="font-num text-lg sm:text-xl font-semibold mt-1">${idx.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div class="font-num text-xs font-medium ${up ? 'text-[#0f764a] dark:text-emerald-400' : 'text-[#b42318] dark:text-red-400'}">${sign}${idx.pct.toFixed(2)}%</div>
@@ -1004,7 +1071,7 @@
       // Update 52-Week High / Low Range Bar for Indian market stocks & indices only
       const w52Wrap = document.getElementById('week52Wrap');
       const symU = String(data.symbol || '').toUpperCase();
-      const isIndianAsset = symU.endsWith('.NS') || symU.endsWith('.BO') || symU === '^NSEI' || symU === '^BSESN';
+      const isIndianAsset = symU.endsWith('.NS') || symU.endsWith('.BO') || symU === '^NSEI' || symU === '^BSESN' || symU === '^NSEBANK';
       if (data.range === '1y' && high > 0 && low > 0) {
         marketState.yearRangeCache[symU] = { low52: low, high52: high };
       }
@@ -1651,6 +1718,37 @@
     fetchLiveQuotes();
   </script>
 
+  <!-- Market Benchmark Breakdown Popup (NIFTY 50, BSE SENSEX, NIFTY BANK, S&P 500, NASDAQ) -->
+  <div id="indexInfoModal" class="hidden fixed inset-0 z-[80] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeIndexPopup(false)">
+    <div class="paper-panel rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="idxPopEyebrow" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f764a] dark:text-emerald-400">● Market Benchmark</div>
+          <h4 id="idxPopTitle" class="font-editorial text-2xl font-medium leading-snug mt-1"></h4>
+        </div>
+        <button type="button" onclick="closeIndexPopup(false)" aria-label="Close popup" class="text-sm opacity-60 hover:opacity-100 px-1.5 py-0.5">×</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="idxPopBadge"></span>
+        <span id="idxPopFounded" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#efeae0] dark:bg-[#172234] text-[#525b6a] dark:text-slate-300"></span>
+      </div>
+      <div class="space-y-3 text-xs sm:text-[13px] leading-relaxed text-[#374151] dark:text-slate-300">
+        <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#525b6a] dark:text-slate-400 mb-1">What It Is</div>
+          <p id="idxPopWhat"></p>
+        </div>
+        <div class="rounded-xl bg-[#f6f3ec] dark:bg-[#172234] p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#525b6a] dark:text-slate-400 mb-1">Why Desks Watch It</div>
+          <p id="idxPopWhy"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <span class="text-[11px] text-[#525b6a] dark:text-slate-400">Live chart loaded below.</span>
+        <button type="button" onclick="closeIndexPopup(true)" class="tap-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#13294b] dark:bg-[#d8b878] text-white dark:text-[#0b111c]">View Live Chart ↓</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Macro Shock Breakdown Popup (opens on every shock button click) -->
   <div id="shockPopupModal" class="hidden fixed inset-0 z-[80] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeShockPopup()">
     <div class="paper-panel rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
@@ -1956,7 +2054,7 @@
       if (tourNextBtn) tourNextBtn.addEventListener('click', () => renderTourStop(tourIdx + 1));
       if (tourCloseBtn) tourCloseBtn.addEventListener('click', () => renderTourStop(-1));
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { if (tourIdx !== -1) renderTourStop(-1); if (window.closeShockPopup) window.closeShockPopup(); }
+        if (e.key === 'Escape') { if (tourIdx !== -1) renderTourStop(-1); if (window.closeShockPopup) window.closeShockPopup(); if (window.closeIndexPopup) window.closeIndexPopup(false); }
       });
     })();
   </script>
